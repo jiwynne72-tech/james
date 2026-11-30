@@ -1,13 +1,15 @@
 {
+  "id": "/james/",
   "name": "James",
   "short_name": "James",
-  "description": "JW: ENGLISH RESOURCE WEBSITE",
+  "description": "James app",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#111827",
   "icons": [
     {
       "src": "jw_trans.png",
@@ -19,7 +21,13 @@
       "src": "jw_trans.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "jw_trans.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
