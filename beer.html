@@ -6,6 +6,7 @@
   <title>Wrong William, Right Pint: Why Britain Ran on Beer and Gin</title>
   <link rel="icon" type="image/png" href="jw_trans.png">
   <link rel="apple-touch-icon" href="jw_trans.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -35,7 +36,7 @@
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 24px 20px 48px 20px;
+      padding: 24px 20px 84px 20px;
     }
     .top-utility-bar {
       display: flex;
@@ -453,38 +454,61 @@
     .submit-btn:hover {
       transform: translateY(-1px);
     }
-    footer {
-      margin-top: 32px;
-      padding: 22px 16px;
-      border-top: 1px solid var(--card-border);
+    .site-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(6, 10, 18, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #1e293b;
+      padding: 12px 16px;
       text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
     }
-    .footer-inner {
+    .site-footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
+      gap: 8px;
     }
-    .footer-links {
+    .site-footer-logo {
+      height: 28px;
+      width: auto;
+      opacity: 0.85;
+    }
+    .site-footer-links {
+      font-size: 0.75rem;
+      color: #94a3b8;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
       align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-    .yt-link {
+    .site-footer-links a {
+      color: #94a3b8;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      transition: color 0.18s ease;
     }
-    footer a {
+    .site-footer-links a:hover {
       color: var(--amber);
-      text-decoration: none;
     }
-    footer a:hover {
-      text-decoration: underline;
+    .site-footer-sep {
+      color: #475569;
+    }
+    .icon-wa {
+      color: #10b981;
+    }
+    .icon-yt {
+      color: #ef4444;
+    }
+    .icon-fb {
+      color: #3b82f6;
     }
   </style>
 </head>
@@ -741,37 +765,37 @@
         <button type="submit" class="submit-btn">Send to jwenglish@outlook.it</button>
       </form>
     </section>
-
-<!-- Sticky Footer -->
-    <footer class="sticky bottom-0 z-40 bg-navy-950/95 backdrop-blur-md border-t border-slate-800 py-3">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
-            <img src="./my logo en_2.png" 
-                 onerror="this.onerror=null; this.src='./my logo en2.png';" 
-                 alt="JW English Lessons Logo" 
-                 class="h-7 w-auto opacity-85" />
-            <div class="text-xs text-slate-400 flex flex-wrap items-center justify-center gap-2">
-                <a href="mailto:jwenglish@outlook.it" class="hover:text-brand-gold transition-colors">email</a>
-                <span class="text-slate-600">|</span>
-                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors">website</a>
-                <span class="text-slate-600">|</span>
-                <a href="https://wa.me/00393515316723" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-whatsapp text-emerald-500"></i>
-                    <span>whatsapp</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-youtube text-red-500"></i>
-                    <span>youtube</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-facebook text-blue-500"></i>
-                    <span>facebook</span>
-                </a>
-            </div>
-        </div>
-    </footer>
   </div>
+
+  <!-- Sticky Footer -->
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <img src="./my logo en_2.png"
+           onerror="this.onerror=null; this.src='./my logo en2.png';"
+           alt="JW English Lessons Logo"
+           class="site-footer-logo" />
+      <div class="site-footer-links">
+        <a href="mailto:jwenglish@outlook.it">email</a>
+        <span class="site-footer-sep">|</span>
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">website</a>
+        <span class="site-footer-sep">|</span>
+        <a href="https://wa.me/00393515316723" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp icon-wa"></i>
+          <span>whatsapp</span>
+        </a>
+        <span class="site-footer-sep">|</span>
+        <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener">
+          <i class="fa-brands fa-youtube icon-yt"></i>
+          <span>youtube</span>
+        </a>
+        <span class="site-footer-sep">|</span>
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener">
+          <i class="fa-brands fa-facebook icon-fb"></i>
+          <span>facebook</span>
+        </a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     function setDifficulty(isEasy) {
@@ -843,3 +867,4 @@
   </script>
 </body>
 </html>
+```[cite: 1, 2]
