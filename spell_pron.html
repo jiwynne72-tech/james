@@ -3,36 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Why Is English Spelling & Pronunciation So Difficult? | JW Consulting</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <title>Why Is English Spelling &amp; Pronunciation So Difficult?</title>
+  <link rel="icon" type="image/png" href="jw_trans.png" />
+  <link rel="apple-touch-icon" href="jw_trans.png" />
   <style>
-    /* ==========================================================================
-       CSS VARIABLES & THEME TOKENS (DARK GLASSMORPHISM)
-       ========================================================================== */
     :root {
       --bg-deep: #070b14;
-      --bg-navy: #0d1424;
-      --glass-bg: rgba(17, 25, 44, 0.72);
-      --glass-bg-hover: rgba(24, 35, 60, 0.85);
-      --glass-border: rgba(255, 255, 255, 0.1);
-      --glass-border-highlight: rgba(56, 189, 248, 0.35);
+      --glass-bg: rgba(17, 25, 44, 0.78);
+      --glass-bg-hover: rgba(24, 35, 60, 0.9);
+      --glass-border: rgba(255, 255, 255, 0.11);
       --text-primary: #f1f5f9;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --accent-cyan: #38bdf8;
-      --accent-cyan-glow: rgba(56, 189, 248, 0.25);
       --accent-gold: #fbbf24;
-      --accent-gold-glow: rgba(251, 191, 36, 0.22);
       --accent-emerald: #34d399;
       --accent-rose: #fb7185;
-      --accent-purple: #c084fc;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 12px 36px -8px rgba(0, 0, 0, 0.55);
-      --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
     * {
@@ -42,7 +31,7 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-deep);
       background-image:
         radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 42%),
@@ -50,1604 +39,748 @@
         radial-gradient(circle at 50% 90%, rgba(192, 132, 252, 0.08) 0%, transparent 45%);
       color: var(--text-primary);
       min-height: 100vh;
-      line-height: 1.6;
-      overflow-x: hidden;
-      padding-bottom: 4rem;
+      line-height: 1.68;
+      padding: 1.75rem 1rem 3.5rem;
     }
 
-    /* ==========================================================================
-       HEADER & BRANDING BAR
-       ========================================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: rgba(7, 11, 20, 0.82);
-      border-bottom: 1px solid var(--glass-border);
-      padding: 0.85rem 1.5rem;
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
+    .container {
+      max-width: 960px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .brand-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 2px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 18px var(--accent-cyan-glow);
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .brand-badge img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand-text h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
-    }
-
-    .brand-text span {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      display: block;
-    }
-
-    .audio-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-    }
-
-    .pill-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
+    header {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
-      color: var(--text-secondary);
-      padding: 0.45rem 0.85rem;
+      border-top: 3px solid var(--accent-cyan);
+      border-radius: var(--radius-lg);
+      padding: 1.85rem 2rem;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(14px);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-cyan);
+      padding: 0.4rem 0.85rem;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all var(--transition-fast);
+      transition: all 0.2s ease;
     }
 
-    .pill-toggle:hover {
-      border-color: var(--accent-cyan);
-      color: var(--text-primary);
+    .pill-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
     }
 
-    .pill-toggle.active {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-    }
-
-    /* ==========================================================================
-       MAIN CONTAINER & LESSON NAVIGATION TABS
-       ========================================================================== */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 1.75rem 1.25rem 0;
-    }
-
-    .hero-banner {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem 2rem;
-      margin-bottom: 1.5rem;
-      box-shadow: var(--shadow-card);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-banner::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 260px;
-      height: 100%;
-      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.12), transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .hero-title {
-      font-size: clamp(1.45rem, 3vw, 2.15rem);
+    h1 {
+      font-size: clamp(1.6rem, 3.6vw, 2.3rem);
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.65rem;
+      line-height: 1.22;
+      margin-bottom: 0.55rem;
     }
 
-    .hero-subtitle {
+    header p {
       color: var(--text-secondary);
-      font-size: 0.98rem;
-      max-width: 78ch;
+      font-size: 1rem;
     }
 
-    .lesson-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.75rem;
-      margin-bottom: 1.75rem;
-    }
-
-    @media (max-width: 860px) {
-      .lesson-nav {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .lesson-nav {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .nav-tab {
-      text-align: left;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-      position: relative;
-    }
-
-    .nav-tab:hover {
-      background: var(--glass-bg-hover);
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
-    }
-
-    .nav-tab.active {
-      background: linear-gradient(145deg, rgba(19, 32, 58, 0.95), rgba(13, 22, 42, 0.95));
-      border-color: var(--accent-cyan);
-      color: var(--text-primary);
-      box-shadow: 0 8px 24px -6px var(--accent-cyan-glow);
-    }
-
-    .nav-tab-step {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-cyan);
-      margin-bottom: 0.25rem;
-      display: block;
-    }
-
-    .nav-tab.active[data-accent="gold"] {
-      border-color: var(--accent-gold);
-      box-shadow: 0 8px 24px -6px var(--accent-gold-glow);
-    }
-
-    .nav-tab[data-accent="gold"] .nav-tab-step {
-      color: var(--accent-gold);
-    }
-
-    .nav-tab-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: block;
-    }
-
-    .nav-tab-desc {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 0.2rem;
-      display: block;
-    }
-
-    /* ==========================================================================
-       LESSON PANELS & GLASS CARDS
-       ========================================================================== */
-    .lesson-panel {
-      display: none;
-      animation: fadeIn 0.32s ease forwards;
-    }
-
-    .lesson-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.25rem;
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
       margin-bottom: 1.5rem;
     }
 
-    @media (max-width: 820px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .nav-pill {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      color: #ffffff;
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.15);
     }
 
     .card {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
-      padding: 1.5rem 1.65rem;
-      box-shadow: var(--shadow-card);
-      margin-bottom: 1.5rem;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(12px);
     }
 
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .card-title {
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-    }
-
-    .badge {
+    .step-badge {
       display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
       color: var(--accent-cyan);
       border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-right: 0.5rem;
+      vertical-align: middle;
     }
 
-    .badge.gold {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--accent-gold);
-      border-color: rgba(251, 191, 36, 0.3);
+    h2 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
     }
 
-    .badge.emerald {
-      background: rgba(52, 211, 153, 0.14);
-      color: var(--accent-emerald);
-      border-color: rgba(52, 211, 153, 0.3);
+    .reading-passage p {
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+      font-size: 1.01rem;
     }
 
-    .badge.rose {
-      background: rgba(251, 113, 133, 0.14);
-      color: var(--accent-rose);
-      border-color: rgba(251, 113, 133, 0.3);
-    }
-
-    p {
-      margin-bottom: 0.85rem;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    p:last-child {
+    .reading-passage p:last-child {
       margin-bottom: 0;
     }
 
-    strong {
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       SIGNATURE DOUBLE-O SOUNDBOARD (LESSON 1)
-       ========================================================================== */
     .oo-showcase {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 0.95rem;
-      margin: 1.25rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.25rem;
     }
 
     .sound-tile {
       background: rgba(11, 18, 34, 0.85);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1rem;
+      padding: 1rem 0.85rem;
       text-align: center;
       cursor: pointer;
-      transition: all var(--transition-fast);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
+      transition: all 0.2s ease;
     }
 
     .sound-tile:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--accent-cyan);
-      background: rgba(18, 30, 56, 0.95);
     }
 
     .sound-tile.speaking {
       border-color: var(--accent-gold);
-      box-shadow: 0 0 22px var(--accent-gold-glow);
-      transform: scale(1.02);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
     }
 
     .word-big {
-      font-size: 1.55rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
+      color: #ffffff;
     }
 
-    .word-big .oo-highlight {
+    .oo-highlight {
       color: var(--accent-gold);
-      text-decoration: underline;
-      text-decoration-color: rgba(251, 191, 36, 0.45);
-      text-underline-offset: 4px;
     }
 
     .ipa-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.2rem 0.6rem;
+      padding: 0.15rem 0.5rem;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--accent-cyan);
+      margin: 0.3rem 0;
     }
 
     .sound-group-label {
       font-size: 0.76rem;
       color: var(--text-secondary);
-      margin-top: 0.2rem;
     }
 
-    .speaker-icon {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .sound-tile:hover .speaker-icon {
-      color: var(--accent-cyan);
-    }
-
-    /* Group breakdown boxes */
-    .oo-legend {
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--glass-border);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.95rem;
     }
 
-    .legend-item {
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: var(--radius-sm);
-      padding: 0.85rem 1rem;
-      border-left: 3px solid var(--accent-cyan);
-    }
-
-    .legend-item.gold { border-left-color: var(--accent-gold); }
-    .legend-item.emerald { border-left-color: var(--accent-emerald); }
-    .legend-item.rose { border-left-color: var(--accent-rose); }
-
-    .legend-item h4 {
-      font-size: 0.88rem;
-      color: var(--text-primary);
-      margin-bottom: 0.2rem;
-    }
-
-    .legend-item p {
-      font-size: 0.82rem;
-      margin: 0;
-    }
-
-    /* -OUGH Grid */
-    .ough-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 0.85rem;
-      margin-top: 1rem;
-    }
-
-    /* Timeline / Great Vowel Shift */
-    .shift-box {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 1rem;
-      background: rgba(10, 16, 30, 0.7);
-      border: 1px solid var(--glass-border);
+    .vocab-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.35rem;
-      margin-top: 1rem;
+      padding: 1rem 1.15rem;
     }
 
-    @media (max-width: 640px) {
-      .shift-box {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-
-    .shift-era {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-gold);
-      margin-bottom: 0.25rem;
-    }
-
-    .shift-arrow {
-      font-size: 1.5rem;
-      color: var(--accent-cyan);
-      font-weight: 800;
-    }
-
-    /* ==========================================================================
-       LESSON 2: MONTY PYTHON & FOSSIL LETTERS
-       ========================================================================== */
-    .python-callout {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(56, 189, 248, 0.07));
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: var(--radius-md);
-      padding: 1.35rem 1.5rem;
-      margin: 1rem 0 1.25rem;
-    }
-
-    .python-quote {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-      margin-bottom: 0.5rem;
+    .vocab-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
-      color: #03101e;
+    .vocab-term {
       font-weight: 700;
-      font-size: 0.84rem;
-      padding: 0.55rem 1rem;
-      border: none;
-      border-radius: var(--radius-sm);
+      color: var(--accent-gold);
+      font-size: 1rem;
+    }
+
+    .speak-mini {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      border-radius: 6px;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.75rem;
       cursor: pointer;
-      transition: all var(--transition-fast);
     }
 
-    .btn-action:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px var(--accent-cyan-glow);
-    }
-
-    .btn-action.gold {
-      background: linear-gradient(135deg, var(--accent-gold), #d97706);
-      color: #160d02;
-    }
-
-    .btn-action.gold:hover {
-      box-shadow: 0 6px 18px var(--accent-gold-glow);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      font-weight: 600;
-      font-size: 0.84rem;
-      padding: 0.55rem 1rem;
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: all var(--transition-fast);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .speak-mini:hover {
       border-color: var(--accent-cyan);
     }
 
-    .fossil-table-wrap {
-      overflow-x: auto;
-      margin-top: 1rem;
+    .vocab-desc {
+      font-size: 0.91rem;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .vocab-ex {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-style: italic;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.93rem;
     }
 
     th, td {
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 0.75rem;
       text-align: left;
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
     }
 
     th {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      color: var(--accent-cyan);
       font-weight: 700;
     }
 
-    tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+    tr:last-child td {
+      border-bottom: none;
     }
 
-    .silent-char {
-      color: var(--accent-rose);
-      font-weight: 800;
-      text-decoration: line-through;
-      text-decoration-thickness: 2px;
+    .quiz-item {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ==========================================================================
-       LESSON 3: SCRIBES, PRINTERS & SURVIVAL RULES
-       ========================================================================== */
-    .layer-stack {
+    .quiz-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+    }
+
+    .options {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      margin-top: 1rem;
+      gap: 0.45rem;
     }
 
-    .layer-row {
-      display: grid;
-      grid-template-columns: 165px 1fr;
-      gap: 1rem;
-      background: rgba(11, 18, 34, 0.78);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.2rem;
-      align-items: center;
-    }
-
-    @media (max-width: 600px) {
-      .layer-row {
-        grid-template-columns: 1fr;
-        gap: 0.4rem;
-      }
-    }
-
-    .layer-era {
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--accent-cyan);
-    }
-
-    .italian-bridge {
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      border-radius: var(--radius-md);
-      padding: 1.2rem 1.4rem;
-      margin-top: 1.25rem;
-    }
-
-    .italian-bridge h4 {
-      color: var(--accent-emerald);
-      font-size: 0.96rem;
-      margin-bottom: 0.4rem;
-    }
-
-    /* ==========================================================================
-       LESSON 4: INTERACTIVE PRACTICE LAB (QUIZ & SOUND SORTER)
-       ========================================================================== */
-    .quiz-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .score-pill {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid var(--accent-cyan);
-      color: var(--accent-cyan);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-    }
-
-    .quiz-prompt-box {
-      background: rgba(10, 16, 30, 0.85);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem;
-      text-align: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .quiz-target-word {
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin: 0.5rem 0;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-
-    @media (max-width: 600px) {
-      .quiz-options {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .quiz-option-btn {
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      font-weight: 600;
+    .opt-btn {
       text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
       cursor: pointer;
-      transition: all var(--transition-fast);
+      font-size: 0.92rem;
+      transition: all 0.18s ease;
     }
 
-    .quiz-option-btn:hover:not(:disabled) {
-      border-color: var(--accent-cyan);
-      background: var(--glass-bg-hover);
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
     }
 
-    .quiz-option-btn.correct {
+    .opt-btn.correct {
       background: rgba(52, 211, 153, 0.18);
       border-color: var(--accent-emerald);
-      color: var(--accent-emerald);
+      color: #ecfdf5;
     }
 
-    .quiz-option-btn.wrong {
+    .opt-btn.wrong {
       background: rgba(251, 113, 133, 0.18);
       border-color: var(--accent-rose);
-      color: var(--accent-rose);
-    }
-
-    .feedback-banner {
-      margin-top: 1.15rem;
-      padding: 1rem 1.25rem;
-      border-radius: var(--radius-md);
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .feedback-banner.show {
-      display: block;
-    }
-
-    .feedback-banner.ok {
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #d1fae5;
-    }
-
-    .feedback-banner.err {
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.35);
       color: #ffe4e6;
     }
 
-    /* Footer */
-    .footer-note {
-      text-align: center;
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--glass-border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .feedback {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 500;
     }
 
-    .footer-note a {
+    .reading-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .reading-list li {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.93rem;
+      color: #cbd5e1;
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      background: linear-gradient(135deg, var(--accent-cyan), #0284c7);
+      color: #03101e;
+      font-weight: 700;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    footer a {
       color: var(--accent-cyan);
       text-decoration: none;
     }
 
-    .footer-note a:hover {
+    footer a:hover {
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation & Audio Controls -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge"><img src="jw_trans.png" alt="JW English Lessons Logo" /></div>
-        <div class="brand-text">
-          <h1>Why Is English So Difficult to Spell &amp; Pronounce?</h1>
-          <span>Interactive Classroom Series (Lessons 1 to 3 + Practice Lab)</span>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="kicker">Student Study Guide &bull; Pronunciation &amp; Language History</div>
+        <div class="controls-row">
+          <button id="accentToggleBtn" class="pill-btn">&#127468;&#127463; Accent: UK (en-GB)</button>
+          <button class="pill-btn" onclick="readArticle()">&#128266; Listen to Reading Passage</button>
         </div>
       </div>
+      <h1>Why Is English Spelling &amp; Pronunciation So Difficult?</h1>
+      <p>Discover how medieval scribes, foreign invaders, printing presses, and the Great Vowel Shift shaped modern English.</p>
+    </header>
 
-      <div class="audio-controls">
-        <button id="accentToggleBtn" class="pill-toggle active" title="Switch pronunciation accent between UK and US">
-          <span>🇬🇧</span> <span id="accentLabel">UK English (en-GB)</span>
-        </button>
-        <button id="sfxToggleBtn" class="pill-toggle active" title="Toggle subtle UI click chimes">
-          <span>🔔</span> <span id="sfxLabel">SFX: On</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- Hero Introduction -->
-    <section class="hero-banner">
-      <div class="hero-kicker">Language Detective Series</div>
-      <h2 class="hero-title">Same Letters, Different Sounds. Silent Letters, Ancient Ghosts.</h2>
-      <p class="hero-subtitle">
-        Unlike Italian, which is largely phonetic (you write what you hear), modern English is an archaeological dig. Its pronunciation sped ahead over centuries while printing presses froze medieval spellings in stone. Click any word card across these lessons to hear it spoken aloud.
-      </p>
-    </section>
-
-    <!-- 3-Lesson + Lab Navigation -->
-    <nav class="lesson-nav" role="tablist">
-      <button class="nav-tab active" data-tab="lesson1" data-accent="cyan">
-        <span class="nav-tab-step">Lesson 01 • Pronunciation</span>
-        <span class="nav-tab-title">The Double-O Trap</span>
-        <span class="nav-tab-desc">Boom, Door, Good, Food, Loop &amp; the Great Vowel Shift</span>
-      </button>
-
-      <button class="nav-tab" data-tab="lesson2" data-accent="gold">
-        <span class="nav-tab-step">Lesson 02 • History &amp; Etymology</span>
-        <span class="nav-tab-title">Ghosts &amp; "K-ni-ggg-tt"</span>
-        <span class="nav-tab-desc">Invaders, scribes, and Monty Python's hidden truth</span>
-      </button>
-
-      <button class="nav-tab" data-tab="lesson3" data-accent="cyan">
-        <span class="nav-tab-step">Lesson 03 • Scribes &amp; Rules</span>
-        <span class="nav-tab-title">Printers &amp; Survival Rules</span>
-        <span class="nav-tab-desc">Caxton's press, handwriting hacks &amp; reliable patterns</span>
-      </button>
-
-      <button class="nav-tab" data-tab="practice" data-accent="gold">
-        <span class="nav-tab-step">Interactive Lab • Quiz</span>
-        <span class="nav-tab-title">Sound &amp; Fossil Challenge</span>
-        <span class="nav-tab-desc">Test your ear and detective skills with live audio</span>
-      </button>
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#reading">1. Reading</a>
+      <a class="nav-pill" href="#soundboard">2. Interactive Double-O Lab</a>
+      <a class="nav-pill" href="#vocabulary">3. Key Vocabulary</a>
+      <a class="nav-pill" href="#verbs">4. Key Verbs</a>
+      <a class="nav-pill" href="#quiz">5. Comprehension Test</a>
+      <a class="nav-pill" href="#further-reading">6. Further Reading</a>
+      <a class="nav-pill" href="#feedback">7. Ask a Question</a>
     </nav>
 
-    <!-- ========================================================================
-         LESSON 1: PRONUNCIATION & THE DOUBLE-O TRAP
-         ======================================================================== -->
-    <section id="lesson1" class="lesson-panel active">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3 class="card-title">1. The 4-Letter Double-O Mystery</h3>
-            <p style="margin-top: 0.35rem;">
-              Look at these five everyday 4-letter words: <strong>Boom, Door, Good, Food, Loop</strong>. Every single one has two consonants wrapping a double <strong>"oo"</strong> in the middle. Yet native speakers split them into <strong>three completely different vowel sounds</strong> (and if we add <strong>Blood</strong>, that makes four!). Click each tile to listen:
-            </p>
-          </div>
-          <button class="btn-action" id="playAllOoBtn">▶ Play All 6 in Sequence</button>
+    <!-- 1. READING SECTION -->
+    <section id="reading" class="card">
+      <h2><span class="step-badge">Reading</span> Same Letters, Different Sounds: An Archaeological Dig</h2>
+      <div class="reading-passage" id="reading-text">
+        <p>Learners coming from phonetic languages like Italian often ask why English spelling refuses to match its pronunciation. Consider five simple four-letter words: <em>boom, door, good, food,</em> and <em>loop</em>. Every one of them places a double "o" between two consonants, yet native speakers pronounce them with three different vowel sounds (and adding <em>blood</em> introduces a fourth). Rather than following a single modern design, English spelling behaves like an archaeological dig containing layers of Germanic, Viking, Norman French, Latin, and Greek history.</p>
+
+        <p>Many silent letters that frustrate students today are actually spoken fossils from centuries past. In the film <em>Monty Python and the Holy Grail</em>, a French soldier mocks King Arthur by pronouncing every letter of the word "knight" as <em>"k-ni-ggg-tt."</em> While meant as comedy, that pronunciation is historically accurate. In Old and Middle English, speakers genuinely pronounced both the initial /k/ and a throaty /x/ sound (similar to the "ch" in Scottish <em>loch</em> or German <em>Bach</em>). Literate monks simply wrote down the sounds people spoke aloud. Over time, speakers dropped those difficult consonant clusters, leaving silent letters behind like footprints in dried cement.</p>
+
+        <p>Two major historical events locked this mismatch in place. First, between 1400 and 1700, English went through the Great Vowel Shift, during which speakers gradually changed the pronunciation of every long vowel while keeping old spellings intact. Second, when William Caxton introduced the printing press to London in 1476, he hired printing technicians from Flanders (modern Belgium and the Netherlands) who brought Dutch spelling habits, such as adding a silent "h" to <em>ghost</em>. Meanwhile, medieval scribes had already replaced "u" with "o" in words like <em>love, come,</em> and <em>son</em> so that vertical quill strokes would not blur together on parchment. The silver lining for Italian learners is that keeping historical spellings makes thousands of Latin and French cognates, such as <em>nation, possible,</em> and <em>museum</em>, immediately recognizable on the page.</p>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE DOUBLE-O SOUNDBOARD -->
+    <section id="soundboard" class="card">
+      <h2><span class="step-badge">Audio Lab</span> Click Any Word to Hear the Double-O Trap</h2>
+      <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 0.75rem;">
+        Compare how the exact same double-o spelling produces four distinct vowel sounds in modern English:
+      </p>
+      <div class="oo-showcase">
+        <div class="sound-tile" data-word="Boom">
+          <div class="word-big">B<span class="oo-highlight">oo</span>m</div>
+          <div class="ipa-tag">/buːm/</div>
+          <div class="sound-group-label">Long "oo" (like moon)</div>
         </div>
-
-        <div class="oo-showcase" id="ooSoundboard">
-          <div class="sound-tile" data-word="Boom">
-            <div class="word-big">B<span class="oo-highlight">oo</span>m</div>
-            <div class="ipa-tag">/buːm/</div>
-            <div class="sound-group-label">Long "oo" (like <em>moon</em>)</div>
-            <div class="speaker-icon">🔊 Click to listen</div>
-          </div>
-
-          <div class="sound-tile" data-word="Door">
-            <div class="word-big">D<span class="oo-highlight">oo</span>r</div>
-            <div class="ipa-tag">/dɔː/</div>
-            <div class="sound-group-label">Open "or" (like <em>more</em>)</div>
-            <div class="speaker-icon">🔊 Click to listen</div>
-          </div>
-
-          <div class="sound-tile" data-word="Good">
-            <div class="word-big">G<span class="oo-highlight">oo</span>d</div>
-            <div class="ipa-tag">/ɡʊd/</div>
-            <div class="sound-group-label">Short "u" (like <em>book</em>)</div>
-            <div class="speaker-icon">🔊 Click to listen</div>
-          </div>
-
-          <div class="sound-tile" data-word="Food">
-            <div class="word-big">F<span class="oo-highlight">oo</span>d</div>
-            <div class="ipa-tag">/fuːd/</div>
-            <div class="sound-group-label">Long "oo" (like <em>boom</em>)</div>
-            <div class="speaker-icon">🔊 Click to listen</div>
-          </div>
-
-          <div class="sound-tile" data-word="Loop">
-            <div class="word-big">L<span class="oo-highlight">oo</span>p</div>
-            <div class="ipa-tag">/luːp/</div>
-            <div class="sound-group-label">Long "oo" (like <em>food</em>)</div>
-            <div class="speaker-icon">🔊 Click to listen</div>
-          </div>
-
-          <div class="sound-tile" data-word="Blood">
-            <div class="word-big">Bl<span class="oo-highlight">oo</span>d</div>
-            <div class="ipa-tag">/blʌd/</div>
-            <div class="sound-group-label">Short "uh" (like <em>cup</em>)</div>
-            <div class="speaker-icon">🔊 Click to listen</div>
-          </div>
+        <div class="sound-tile" data-word="Door">
+          <div class="word-big">D<span class="oo-highlight">oo</span>r</div>
+          <div class="ipa-tag">/dɔː/</div>
+          <div class="sound-group-label">Open "or" (like more)</div>
         </div>
-
-        <div class="oo-legend">
-          <div class="legend-item">
-            <h4>Group A: Long /uː/ (Boom, Food, Loop)</h4>
-            <p>These three actually share the same long vowel sound (/uː/), close to Italian "u" in <em>luna</em>, held slightly longer with rounded lips.</p>
-          </div>
-          <div class="legend-item gold">
-            <h4>Group B: Short /ʊ/ (Good, Book, Foot)</h4>
-            <p>Over time, words ending in <strong>-d</strong> or <strong>-k</strong> often shortened their vowel. Notice how <em>Food</em> stayed long (/uː/), while <em>Good</em> and <em>Wood</em> became short (/ʊ/).</p>
-          </div>
-          <div class="legend-item emerald">
-            <h4>Group C: Long /ɔː/ (Door, Floor)</h4>
-            <p>The letter <strong>"r"</strong> acts like a magnet in English, pulling the vowel open so <em>Door</em> rhymes with <em>more</em> and <em>four</em>.</p>
-          </div>
-          <div class="legend-item rose">
-            <h4>Group D: Short /ʌ/ (Blood, Flood)</h4>
-            <p>These shortened even earlier in history, shifting all the way to the relaxed central "uh" sound found in <em>love</em> and <em>sun</em>.</p>
-          </div>
+        <div class="sound-tile" data-word="Good">
+          <div class="word-big">G<span class="oo-highlight">oo</span>d</div>
+          <div class="ipa-tag">/ɡʊd/</div>
+          <div class="sound-group-label">Short "u" (like book)</div>
+        </div>
+        <div class="sound-tile" data-word="Food">
+          <div class="word-big">F<span class="oo-highlight">oo</span>d</div>
+          <div class="ipa-tag">/fuːd/</div>
+          <div class="sound-group-label">Long "oo" (like boom)</div>
+        </div>
+        <div class="sound-tile" data-word="Loop">
+          <div class="word-big">L<span class="oo-highlight">oo</span>p</div>
+          <div class="ipa-tag">/luːp/</div>
+          <div class="sound-group-label">Long "oo" (like food)</div>
+        </div>
+        <div class="sound-tile" data-word="Blood">
+          <div class="word-big">Bl<span class="oo-highlight">oo</span>d</div>
+          <div class="ipa-tag">/blʌd/</div>
+          <div class="sound-group-label">Short "uh" (like cup)</div>
         </div>
       </div>
+    </section>
 
-      <!-- Two-column deep dive: Great Vowel Shift + -OUGH -->
+    <!-- 3. KEY VOCABULARY -->
+    <section id="vocabulary" class="card">
+      <h2><span class="step-badge">Vocabulary</span> Key Words &amp; Linguistic Terms</h2>
       <div class="grid-2">
-        <div class="card" style="margin-bottom: 0;">
-          <div class="card-header">
-            <h3 class="card-title">2. The Great Vowel Shift (1400 to 1700)</h3>
-            <span class="badge gold">The Big Culprit</span>
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Phonetic (adjective)</span>
+            <button class="speak-mini" onclick="speakWord('Phonetic')">&#128266; Listen</button>
           </div>
-          <p>
-            Why did "oo" split apart, and why does English "i" sound like <em>eye</em> instead of Italian "i"? Between 1400 and 1700, English speakers rapidly changed how they pronounced every long vowel, pushing them higher in the mouth.
-          </p>
-          <p>
-            Unfortunately, <strong>printing presses arrived right in the middle of this shift</strong>. Printers locked in the old medieval spelling while people's mouths kept moving.
-          </p>
-          <div class="shift-box">
-            <div>
-              <div class="shift-era">Before 1400 (Chaucer)</div>
-              <div><strong>"Name"</strong> sounded like <em>nah-muh</em></div>
-              <div><strong>"Food"</strong> sounded like <em>fawd</em></div>
-              <div><strong>"Time"</strong> sounded like <em>tee-muh</em></div>
-            </div>
-            <div class="shift-arrow">➔</div>
-            <div>
-              <div class="shift-era">Modern English</div>
-              <div><strong>"Name"</strong> /neɪm/ (silent e)</div>
-              <div><strong>"Food"</strong> /fuːd/ (shifted up)</div>
-              <div><strong>"Time"</strong> /taɪm/ (diphthong)</div>
-            </div>
-          </div>
+          <div class="vocab-desc">Having a direct, consistent correspondence between written letters and spoken sounds.</div>
+          <div class="vocab-ex">"Italian is largely phonetic, whereas English spelling preserves older sounds."</div>
         </div>
 
-        <div class="card" style="margin-bottom: 0;">
-          <div class="card-header">
-            <h3 class="card-title">3. The Final Boss: "-ough"</h3>
-            <span class="badge rose">6 Sounds, 1 Spelling</span>
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Cognate (noun / adjective)</span>
+            <button class="speak-mini" onclick="speakWord('Cognate')">&#128266; Listen</button>
           </div>
-          <p>
-            If double-o is a warm-up, <strong>"-ough"</strong> is the ultimate proof of English's chaotic past. Click each word to hear six completely different pronunciations of the exact same four letters:
-          </p>
-          <div class="ough-grid">
-            <div class="sound-tile" data-word="Though">
-              <div class="word-big" style="font-size: 1.25rem;">Th<span class="oo-highlight">ough</span></div>
-              <div class="ipa-tag">/ðəʊ/</div>
-              <div class="sound-group-label">Rhymes with <em>go</em></div>
-            </div>
-            <div class="sound-tile" data-word="Through">
-              <div class="word-big" style="font-size: 1.25rem;">Thr<span class="oo-highlight">ough</span></div>
-              <div class="ipa-tag">/θruː/</div>
-              <div class="sound-group-label">Rhymes with <em>boom</em></div>
-            </div>
-            <div class="sound-tile" data-word="Tough">
-              <div class="word-big" style="font-size: 1.25rem;">T<span class="oo-highlight">ough</span></div>
-              <div class="ipa-tag">/tʌf/</div>
-              <div class="sound-group-label">Rhymes with <em>stuff</em></div>
-            </div>
-            <div class="sound-tile" data-word="Cough">
-              <div class="word-big" style="font-size: 1.25rem;">C<span class="oo-highlight">ough</span></div>
-              <div class="ipa-tag">/kɒf/</div>
-              <div class="sound-group-label">Rhymes with <em>off</em></div>
-            </div>
-            <div class="sound-tile" data-word="Thought">
-              <div class="word-big" style="font-size: 1.25rem;">Th<span class="oo-highlight">ough</span>t</div>
-              <div class="ipa-tag">/θɔːt/</div>
-              <div class="sound-group-label">Rhymes with <em>door</em></div>
-            </div>
-            <div class="sound-tile" data-word="Bough">
-              <div class="word-big" style="font-size: 1.25rem;">B<span class="oo-highlight">ough</span></div>
-              <div class="ipa-tag">/baʊ/</div>
-              <div class="sound-group-label">Rhymes with <em>now</em></div>
-            </div>
+          <div class="vocab-desc">A word in one language that shares a common historical origin and similar spelling with a word in another language.</div>
+          <div class="vocab-ex">"English 'information' and Italian 'informazione' are closely related cognates."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Scribe (noun)</span>
+            <button class="speak-mini" onclick="speakWord('Scribe')">&#128266; Listen</button>
           </div>
+          <div class="vocab-desc">A person who copied manuscripts and official documents by hand before printing existed.</div>
+          <div class="vocab-ex">"Medieval scribes wrote 'love' with an 'o' to make handwriting easier to read."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Consonant cluster (noun phrase)</span>
+            <button class="speak-mini" onclick="speakWord('Consonant cluster')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">A group of two or more consonant sounds pronounced together without a vowel between them.</div>
+          <div class="vocab-ex">"The initial /kn/ consonant cluster in 'knight' eventually simplified to /n/."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Mismatch (noun)</span>
+            <button class="speak-mini" onclick="speakWord('Mismatch')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">A failure to correspond or match properly; a discrepancy between two things.</div>
+          <div class="vocab-ex">"The Great Vowel Shift created a lasting mismatch between spelling and sound."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Silver lining (idiom)</span>
+            <button class="speak-mini" onclick="speakWord('Silver lining')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">A positive advantage or hopeful aspect hidden inside a difficult situation.</div>
+          <div class="vocab-ex">"The silver lining of historical spelling is recognizing Latin roots instantly."</div>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         LESSON 2: GHOSTS OF PAST LANGUAGES & MONTY PYTHON
-         ======================================================================== -->
-    <section id="lesson2" class="lesson-panel">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <h3 class="card-title">1. The Monty Python Plot Twist: "K-ni-ggg-tt"</h3>
-            <p style="margin-top: 0.35rem;">
-              You might wonder: if ordinary medieval people were illiterate, why on earth would anyone spell <strong>Knight</strong> with a silent <strong>K</strong> and a bizarre <strong>GH</strong>? Nobody would ever pronounce it <em>"k-ni-ggg-tt"</em>, right?
-            </p>
-          </div>
-          <span class="badge gold">Historical Plot Twist</span>
-        </div>
-
-        <div class="python-callout">
-          <div class="python-quote">
-            <span>"You silly English K-ni-ggg-tts!" (Monty Python and the Holy Grail)</span>
-            <button class="btn-action gold" id="playKnightCompareBtn">🔊 Compare Medieval vs. Modern "Knight"</button>
-          </div>
-          <p style="color: var(--text-primary); margin-bottom: 0.65rem;">
-            <strong>Here is the surprise:</strong> In <em>Monty Python and the Holy Grail</em>, the French soldier mocks King Arthur by pronouncing every single letter of "Knight". Comedy gold, yes, <strong>but historically accurate!</strong>
-          </p>
-          <p>
-            In Old and Middle English (around 1000 to 1400 AD, related to German <em>Knecht</em>), speakers genuinely pronounced the initial <strong>/k/</strong> AND a throaty, breathy <strong>/x/</strong> sound (like the "ch" in Scottish <em>loch</em> or German <em>Bach</em>). Illiterate peasants didn't invent weird silent letters: <strong>they spoke those sounds aloud</strong>, and literate monks simply wrote down what they heard! Later, English speakers got lazy and dropped the /k/ and /x/ sounds, leaving the letters behind like archaeological fossils.
-          </p>
-        </div>
-
-        <h4 style="font-size: 1rem; color: var(--text-primary); margin: 1.25rem 0 0.5rem;">
-          Meet the "Fossil Letters" (Click any row to hear the modern word)
-        </h4>
-        <div class="fossil-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Word</th>
-                <th>Modern Sound</th>
-                <th>What Happened in History?</th>
-                <th>Listen</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="sound-tile-row" data-word="Knight" style="cursor: pointer;">
-                <td><strong><span class="silent-char">K</span>ni<span class="silent-char">gh</span>t</strong></td>
-                <td><span class="ipa-tag">/naɪt/</span></td>
-                <td>Both the <strong>K</strong> and the throaty <strong>GH</strong> were spoken in Middle English (<em>k-nicht</em>).</td>
-                <td><button class="btn-secondary">🔊 Knight</button></td>
-              </tr>
-              <tr class="sound-tile-row" data-word="Knife" style="cursor: pointer;">
-                <td><strong><span class="silent-char">K</span>nife / <span class="silent-char">K</span>nee</strong></td>
-                <td><span class="ipa-tag">/naɪf/ /niː/</span></td>
-                <td>Old Norse &amp; Germanic roots. Saying /kn/ together felt awkward, so the /k/ faded around the 1600s.</td>
-                <td><button class="btn-secondary">🔊 Knife</button></td>
-              </tr>
-              <tr class="sound-tile-row" data-word="Write" style="cursor: pointer;">
-                <td><strong><span class="silent-char">W</span>rite / <span class="silent-char">W</span>rong</strong></td>
-                <td><span class="ipa-tag">/raɪt/ /rɒŋ/</span></td>
-                <td>Speakers used to round their lips before the "r" (<em>w-rite</em>). The lip-rounding vanished; the W stayed.</td>
-                <td><button class="btn-secondary">🔊 Write</button></td>
-              </tr>
-              <tr class="sound-tile-row" data-word="Debt" style="cursor: pointer;">
-                <td><strong>De<span class="silent-char">b</span>t / Dou<span class="silent-char">b</span>t</strong></td>
-                <td><span class="ipa-tag">/det/ /daʊt/</span></td>
-                <td><strong>Fake fossils!</strong> Borrowed from French <em>dette</em> without a "b". Renaissance scholars stuck a silent "b" in to show off its Latin root (<em>debitum</em>).</td>
-                <td><button class="btn-secondary">🔊 Debt</button></td>
-              </tr>
-              <tr class="sound-tile-row" data-word="Island" style="cursor: pointer;">
-                <td><strong>I<span class="silent-char">s</span>land</strong></td>
-                <td><span class="ipa-tag">/ˈaɪlənd/</span></td>
-                <td><strong>Scholar error!</strong> Originally Old English <em>igland</em> (no "s"). Scholars confused it with French <em>isle</em> and added a silent "s" by mistake!</td>
-                <td><button class="btn-secondary">🔊 Island</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Invasion Timeline -->
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">2. An Invaded Language: Four Layers in One Sentence</h3>
-          <span class="badge">Linguistic Mashup</span>
-        </div>
-        <p>
-          English is not one pure language. It is a Germanic skeleton wearing Viking clothes, speaking Norman French at court, and borrowing Latin and Greek for science. Each invader brought its own spelling habits:
-        </p>
-        <div class="layer-stack">
-          <div class="layer-row">
-            <div class="layer-era">450 AD • Anglo-Saxon</div>
-            <div>Core everyday words: <em>house, water, friend, brother, good, food</em>. Short, punchy Germanic roots.</div>
-          </div>
-          <div class="layer-row">
-            <div class="layer-era">800 AD • Old Norse (Vikings)</div>
-            <div>Gave us hard "sk" sounds and pronouns: <em>sky, skin, knife, window, they, them</em>.</div>
-          </div>
-          <div class="layer-row">
-            <div class="layer-era">1066 AD • Norman French</div>
-            <div>William the Conqueror's French nobles ruled England for 300 years, adding 10,000+ words (<em>justice, royal, beef, castle, colour</em>) and French spelling rules.</div>
-          </div>
-          <div class="layer-row">
-            <div class="layer-era">1500+ • Latin &amp; Greek</div>
-            <div>Renaissance scholars imported academic vocabulary (<em>philosophy, psychology, pneumonia</em>) keeping Greek "ph" (/f/) and silent "ps/pn".</div>
-          </div>
-        </div>
+    <!-- 4. KEY VERBS -->
+    <section id="verbs" class="card">
+      <h2><span class="step-badge">Grammar &amp; Action</span> Key Verbs from the Text</h2>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Verb (Base / Past / Participle)</th>
+              <th>Meaning in Context</th>
+              <th>Example Sentence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>pronounce / pronounced / pronounced</strong> <button class="speak-mini" onclick="speakWord('pronounce')">&#128266;</button></td>
+              <td>To say a word or sound in a particular way.</td>
+              <td>Medieval speakers <strong>pronounced</strong> both the K and the GH in <em>knight</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>mock / mocked / mocked</strong> <button class="speak-mini" onclick="speakWord('mock')">&#128266;</button></td>
+              <td>To tease, imitate, or laugh at someone in an ironic or playful way.</td>
+              <td>The French guard in Monty Python <strong>mocked</strong> King Arthur's pronunciation.</td>
+            </tr>
+            <tr>
+              <td><strong>shift / shifted / shifted</strong> <button class="speak-mini" onclick="speakWord('shift')">&#128266;</button></td>
+              <td>To move or change gradually from one position, sound, or state to another.</td>
+              <td>Long English vowels <strong>shifted</strong> upward in the mouth over three centuries.</td>
+            </tr>
+            <tr>
+              <td><strong>blur / blurred / blurred</strong> <button class="speak-mini" onclick="speakWord('blur')">&#128266;</button></td>
+              <td>To become indistinct, smudged, or difficult to separate visually.</td>
+              <td>Vertical pen strokes <strong>blurred</strong> together when u, v, m, and n stood side by side.</td>
+            </tr>
+            <tr>
+              <td><strong>drop / dropped / dropped</strong> <button class="speak-mini" onclick="speakWord('drop')">&#128266;</button></td>
+              <td>To omit or stop pronouncing a letter or syllable in everyday speech.</td>
+              <td>Modern English speakers <strong>dropped</strong> the initial /k/ sound in <em>knife</em> and <em>knee</em>.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <!-- ========================================================================
-         LESSON 3: SCRIBES, PRINTERS & SURVIVAL RULES
-         ======================================================================== -->
-    <section id="lesson3" class="lesson-panel">
-      <div class="grid-2">
-        <div class="card" style="margin-bottom: 0;">
-          <div class="card-header">
-            <h3 class="card-title">1. Medieval Handwriting Hacks</h3>
-            <span class="badge">Monks &amp; Scribes</span>
-          </div>
-          <p>
-            Before printing presses, monks copied books by hand with goose-feather quills. In medieval Gothic handwriting, letters like <strong>u, v, n, m, i</strong> were written as identical vertical strokes called <em>minims</em>.
-          </p>
-          <p>
-            If a scribe wrote <strong>"luve"</strong> or <strong>"cume"</strong> or <strong>"sun"</strong>, it looked like a blurry fence of vertical lines: <em>||||||</em>.
-          </p>
-          <p>
-            <strong>The Fix:</strong> Norman French scribes replaced the letter <strong>"u"</strong> with a round <strong>"o"</strong> next to m, n, or v so readers could actually read the word! That is why we write <strong>Love, Come, Some, Son, Money</strong> with an "o" even though we pronounce them with a short "u" (/ʌ/).
-          </p>
-          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem;">
-            <button class="btn-secondary" data-word="Love">🔊 Love (/lʌv/)</button>
-            <button class="btn-secondary" data-word="Come">🔊 Come (/kʌm/)</button>
-            <button class="btn-secondary" data-word="Money">🔊 Money (/ˈmʌni/)</button>
-          </div>
-        </div>
+    <!-- 5. COMPREHENSION TEST -->
+    <section id="quiz" class="card">
+      <h2><span class="step-badge">Practice</span> Comprehension Test</h2>
 
-        <div class="card" style="margin-bottom: 0;">
-          <div class="card-header">
-            <h3 class="card-title">2. William Caxton &amp; Flemish Printers (1476)</h3>
-            <span class="badge gold">Printing Chaos</span>
-          </div>
-          <p>
-            When William Caxton set up England's first printing press in London in 1476, England had no trained printers. He hired technicians from <strong>Flanders (modern Belgium/Netherlands)</strong>.
-          </p>
-          <p>
-            These Flemish printers didn't know English well, so they used Dutch spelling habits! In Dutch, a hard "g" at the start of a word was spelled <strong>"gh"</strong>. That is why they added a silent "h" to <strong>Ghost</strong> and <strong>Ghastly</strong>.
-          </p>
-          <p>
-            Even worse, printers were paid by the line and had to justify margins, so they freely added or dropped final <strong>-e</strong> letters whenever a line needed stretching!
-          </p>
-          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem;">
-            <button class="btn-secondary" data-word="Ghost">🔊 Ghost (/ɡəʊst/)</button>
-            <button class="btn-secondary" data-word="Ghastly">🔊 Ghastly (/ˈɡɑːstli/)</button>
-          </div>
+      <div class="quiz-item">
+        <div class="quiz-q">1. Which word in the "Boom, Door, Good, Food, Loop" group shares the open /ɔː/ sound of "more"?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q1', 'Not quite. Food uses the long /uː/ sound.')">A. Food</button>
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q1', 'Correct! Door (/dɔː/) rhymes with more and floor.')">B. Door</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q1', 'Not quite. Good uses the short /ʊ/ sound.')">C. Good</button>
         </div>
+        <div class="feedback" id="q1"></div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">3. Three Survival Rules for Learners (Especially Italian Speakers!)</h3>
-          <span class="badge emerald">Classroom Takeaways</span>
+      <div class="quiz-item">
+        <div class="quiz-q">2. Why does the word "knight" contain a silent "k" and "gh"?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q2', 'Spot on! Both sounds were spoken aloud in Middle English before fading out of speech.')">A. Those sounds were genuinely pronounced in Middle English and stayed frozen in spelling</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q2', 'Incorrect. Scribes recorded real spoken sounds of their era.')">B. Illiterate peasants invented silent letters to confuse foreigners</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q2', 'Incorrect. Knight is a native Germanic word, related to German Knecht.')">C. It was borrowed directly from Italian</button>
         </div>
-        <p>
-          English spelling isn't 100% random. Once you know a few core patterns, you can predict pronunciation far more accurately:
-        </p>
+        <div class="feedback" id="q2"></div>
+      </div>
 
-        <div class="oo-legend" style="border-top: none; padding-top: 0.25rem;">
-          <div class="legend-item emerald">
-            <h4>Rule 1: The "Magic E"</h4>
-            <p>A silent <strong>-e</strong> at the end makes the earlier vowel say its alphabet name: <strong>Cap</strong> (/kæp/) vs. <strong>Cape</strong> (/keɪp/), <strong>Not</strong> (/nɒt/) vs. <strong>Note</strong> (/nəʊt/).</p>
-          </div>
-          <div class="legend-item">
-            <h4>Rule 2: Double Consonants = Short Vowel</h4>
-            <p>A double consonant blocks the Magic E and keeps the vowel short: <strong>Diner</strong> (/ˈdaɪnə/, 1 'n') vs. <strong>Dinner</strong> (/ˈdɪnə/, 2 'n's).</p>
-          </div>
-          <div class="legend-item gold">
-            <h4>Rule 3: The Lazy Schwa /ə/</h4>
-            <p>Italian gives every vowel clear value. English is <em>stress-timed</em>: unstressed vowels collapse into a lazy "uh" (/ə/): <strong>Banana</strong> = /bəˈnɑːnə/.</p>
-          </div>
+      <div class="quiz-item">
+        <div class="quiz-q">3. Who added the silent "h" to English words like "ghost" and "ghastly"?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q3', 'Incorrect. Vikings arrived centuries before the printing press.')">A. Viking invaders in 800 AD</button>
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q3', 'Correct! Flemish printers hired by William Caxton in 1476 applied Dutch spelling habits.')">B. Flemish printing technicians hired by William Caxton in 1476</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q3', 'Not quite. Roman soldiers spoke Latin.')">C. Roman soldiers in Britain</button>
         </div>
+        <div class="feedback" id="q3"></div>
+      </div>
 
-        <div class="italian-bridge">
-          <h4>💡 The Secret Silver Lining for Italian Speakers</h4>
-          <p>
-            Because English kept its historical spellings instead of rewriting words phonetically, <strong>vocabulary is much easier to recognize visually!</strong> Words like <em>nation, information, possible, museum,</em> and <em>chocolate</em> look almost identical to Italian on paper, even when English pronunciation bends the vowels. Spelling acts like an X-ray showing a word's Latin/French family tree.
-          </p>
+      <div class="quiz-item">
+        <div class="quiz-q">4. What is the "silver lining" of English keeping its historical spellings for Italian learners?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q4', 'Incorrect. English has many vowel sounds.')">A. Every English vowel has only one pronunciation</button>
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q4', 'Correct! Shared Latin and French cognates are much easier to recognize visually when reading.')">B. Thousands of Latin and French cognates are immediately recognizable when reading</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q4', 'Incorrect. Silent letters are never pronounced in modern standard English.')">C. You can pronounce every silent letter in formal exams</button>
         </div>
+        <div class="feedback" id="q4"></div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         LESSON 4: INTERACTIVE SOUND & FOSSIL CHALLENGE
-         ======================================================================== -->
-    <section id="practice" class="lesson-panel">
-      <div class="card">
-        <div class="quiz-header">
-          <div>
-            <h3 class="card-title">Sound Sorter &amp; Fossil Detective Challenge</h3>
-            <p style="margin: 0.25rem 0 0;">Listen to the word, inspect the spelling, and choose the right linguistic explanation.</p>
-          </div>
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <span class="score-pill" id="quizScoreDisplay">Score: 0 / 0</span>
-            <button class="btn-secondary" id="restartQuizBtn">↻ Shuffle Questions</button>
-          </div>
-        </div>
-
-        <div class="quiz-prompt-box">
-          <div style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); font-weight: 700;" id="quizCategoryLabel">
-            Question 1 of 8
-          </div>
-          <div class="quiz-target-word" id="quizWordDisplay">Door</div>
-          <div style="margin-bottom: 0.85rem;">
-            <button class="btn-action" id="quizSpeakBtn">🔊 Hear Word Aloud</button>
-          </div>
-          <p id="quizQuestionText" style="color: var(--text-primary); font-weight: 500; max-width: 60ch; margin: 0 auto;">
-            Which word below shares the exact same vowel sound as "Door"?
-          </p>
-        </div>
-
-        <div class="quiz-options" id="quizOptionsContainer"></div>
-
-        <div class="feedback-banner" id="quizFeedback"></div>
-
-        <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
-          <button class="btn-action gold" id="nextQuestionBtn" style="display: none;">Next Question ➔</button>
-        </div>
-      </div>
+    <!-- 6. SUGGESTED FURTHER READING -->
+    <section id="further-reading" class="card">
+      <h2><span class="step-badge">Explore More</span> Suggested Further Reading</h2>
+      <ul class="reading-list">
+        <li><strong>The Adventure of English</strong> by Melvyn Bragg - Traces the journey of English from a Germanic dialect in 500 AD to a global language shaped by invasions, trade, and printing.</li>
+        <li><strong>Spell It Out: The Singular Story of English Spelling</strong> by David Crystal - A witty, accessible guide by one of Britain's leading linguists explaining every major spelling quirk in English.</li>
+        <li><strong>Mother Tongue: English and How It Got That Way</strong> by Bill Bryson - A humorous look at English vocabulary, pronunciation traps, and historical accidents.</li>
+      </ul>
     </section>
 
-    <div class="footer-note">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;">
-        <a href="mailto:jwenglish@outlook.it">email</a>
-        <a href="https://wa.me/3515136723" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.41zm-8.45 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg><span>whatsapp</span></a>
-        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer">website</a>
+    <!-- 7. FEEDBACK FORM -->
+    <section id="feedback" class="card">
+      <h2><span class="step-badge">Your Voice</span> Questions or Future Lesson Ideas?</h2>
+      <p style="color: var(--text-secondary); font-size: 0.94rem;">Have a question about English pronunciation or want to suggest a topic for a future video and worksheet? Send your message directly to James.</p>
+      <form class="feedback-form" onsubmit="sendFeedback(event)">
+        <div class="form-row">
+          <input type="text" id="fb-name" placeholder="Your name (optional)">
+          <input type="text" id="fb-topic" placeholder="Subject or video topic idea" required>
+        </div>
+        <textarea id="fb-message" rows="3" placeholder="Write your question or suggestion here..." required></textarea>
+        <button type="submit" class="submit-btn">Send to jwenglish@outlook.it</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">
+          <img src="jw_trans.png" alt="JW Consulting" style="height: 36px; width: auto;">
+        </a>
+        <div class="footer-links">
+          <a href="mailto:jwenglish@outlook.it">email</a>
+          <span>|</span>
+          <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">website</a>
+          <span>|</span>
+          <a href="https://wa.me/393515136723" target="_blank" rel="noopener">whatsapp</a>
+        </div>
+        <div>&copy; 2026 JW Consulting</div>
       </div>
-    </div>
-  </main>
+    </footer>
+  </div>
 
   <script>
-    /* ==========================================================================
-       STATE & AUDIO ENGINE (WEB SPEECH API + WEB AUDIO SFX)
-       ========================================================================== */
-    const state = {
-      accent: 'en-GB',
-      sfxEnabled: true,
-      audioCtx: null,
-      voices: [],
-      quizPool: [],
-      currentQIndex: 0,
-      score: 0,
-      answered: 0,
-      questionLocked: false
-    };
+    let currentAccent = 'en-GB';
 
-    // Initialize Web Audio API for subtle interactive clicks & quiz chimes
-    function playChime(type = 'tap') {
-      if (!state.sfxEnabled) return;
-      try {
-        if (!state.audioCtx) {
-          state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (state.audioCtx.state === 'suspended') {
-          state.audioCtx.resume();
-        }
-        const now = state.audioCtx.currentTime;
-        const osc = state.audioCtx.createOscillator();
-        const gain = state.audioCtx.createGain();
-
-        if (type === 'tap') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
-          gain.gain.setValueAtTime(0.05, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-          osc.connect(gain);
-          gain.connect(state.audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.075);
-        } else if (type === 'correct') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now); // C5
-          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
-          gain.gain.setValueAtTime(0.09, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-          osc.connect(gain);
-          gain.connect(state.audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.26);
-        } else if (type === 'wrong') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.linearRampToValueAtTime(175, now + 0.18);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-          osc.connect(gain);
-          gain.connect(state.audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 0.21);
-        }
-      } catch (e) {
-        // Ignore audio context restrictions if blocked
-      }
-    }
-
-    // Load speech synthesis voices
-    function loadVoices() {
-      if ('speechSynthesis' in window) {
-        state.voices = window.speechSynthesis.getVoices();
-      }
-    }
-    loadVoices();
-    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
-    // Speak any English word or phrase clearly
-    function speakText(text, rate = 0.88, elementToHighlight = null) {
-      playChime('tap');
+    function speakWord(text, elToHighlight = null) {
       if (!('speechSynthesis' in window)) return;
-
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = state.accent;
-      utterance.rate = rate;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = currentAccent;
+      u.rate = 0.88;
 
-      const preferredVoice = state.voices.find(v => v.lang === state.accent && !v.name.includes('Google'))
-        || state.voices.find(v => v.lang.startsWith(state.accent))
-        || state.voices.find(v => v.lang.startsWith('en'));
-
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-
-      if (elementToHighlight) {
+      if (elToHighlight) {
         document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
-        elementToHighlight.classList.add('speaking');
-        utterance.onend = () => elementToHighlight.classList.remove('speaking');
-        utterance.onerror = () => elementToHighlight.classList.remove('speaking');
+        elToHighlight.classList.add('speaking');
+        u.onend = () => elToHighlight.classList.remove('speaking');
+        u.onerror = () => elToHighlight.classList.remove('speaking');
       }
 
-      window.speechSynthesis.speak(utterance);
+      window.speechSynthesis.speak(u);
     }
 
-    /* ==========================================================================
-       NAVIGATION & HEADER TOGGLES
-       ========================================================================== */
-    const navTabs = document.querySelectorAll('.nav-tab');
-    const lessonPanels = document.querySelectorAll('.lesson-panel');
+    function readArticle() {
+      const text = document.getElementById('reading-text').innerText;
+      speakWord(text);
+    }
 
-    navTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        playChime('tap');
-        const targetId = tab.getAttribute('data-tab');
-        navTabs.forEach(t => t.classList.remove('active'));
-        lessonPanels.forEach(p => p.classList.remove('active'));
-        tab.classList.add('active');
-        document.getElementById(targetId).classList.add('active');
+    document.querySelectorAll('.sound-tile').forEach(tile => {
+      tile.addEventListener('click', () => {
+        speakWord(tile.getAttribute('data-word'), tile);
       });
     });
 
-    // Accent Toggle (UK vs US)
     const accentToggleBtn = document.getElementById('accentToggleBtn');
-    const accentLabel = document.getElementById('accentLabel');
     accentToggleBtn.addEventListener('click', () => {
-      if (state.accent === 'en-GB') {
-        state.accent = 'en-US';
-        accentToggleBtn.querySelector('span').textContent = '🇺🇸';
-        accentLabel.textContent = 'US English (en-US)';
+      if (currentAccent === 'en-GB') {
+        currentAccent = 'en-US';
+        accentToggleBtn.innerHTML = '&#127482;&#127480; Accent: US (en-US)';
       } else {
-        state.accent = 'en-GB';
-        accentToggleBtn.querySelector('span').textContent = '🇬🇧';
-        accentLabel.textContent = 'UK English (en-GB)';
+        currentAccent = 'en-GB';
+        accentToggleBtn.innerHTML = '&#127468;&#127463; Accent: UK (en-GB)';
       }
-      speakText('Hello, let us practice English!');
+      speakWord('Hello, let us practice English!');
     });
 
-    // SFX Toggle
-    const sfxToggleBtn = document.getElementById('sfxToggleBtn');
-    const sfxLabel = document.getElementById('sfxLabel');
-    sfxToggleBtn.addEventListener('click', () => {
-      state.sfxEnabled = !state.sfxEnabled;
-      sfxToggleBtn.classList.toggle('active', state.sfxEnabled);
-      sfxLabel.textContent = state.sfxEnabled ? 'SFX: On' : 'SFX: Off';
-      if (state.sfxEnabled) playChime('tap');
-    });
-
-    /* ==========================================================================
-       INTERACTIVE WORD TILES & SPECIAL AUDIO DEMOS
-       ========================================================================== */
-    document.querySelectorAll('[data-word]').forEach(el => {
-      el.addEventListener('click', () => {
-        const word = el.getAttribute('data-word');
-        speakText(word, 0.85, el);
-      });
-    });
-
-    // Sequence player for Boom, Door, Good, Food, Loop, Blood
-    document.getElementById('playAllOoBtn').addEventListener('click', () => {
-      const tiles = Array.from(document.querySelectorAll('#ooSoundboard .sound-tile'));
-      let idx = 0;
-
-      function playNext() {
-        if (idx >= tiles.length) return;
-        const tile = tiles[idx];
-        const word = tile.getAttribute('data-word');
-        speakText(word, 0.85, tile);
-        idx++;
-        setTimeout(playNext, 1050);
-      }
-      playNext();
-    });
-
-    // Monty Python Medieval vs Modern Knight audio comparison
-    document.getElementById('playKnightCompareBtn').addEventListener('click', () => {
-      speakText('Medieval pronunciation: kuh-nicht... Modern pronunciation: knight.', 0.84);
-    });
-
-    /* ==========================================================================
-       QUIZ ENGINE (FISHER-YATES SHUFFLE + LIVE AUDIO)
-       ========================================================================== */
-    const rawQuestions = [
-      {
-        word: 'Door',
-        question: 'Which word below shares the exact same vowel sound (/ɔː/) as "Door"?',
-        options: ['Food', 'Good', 'Floor', 'Blood'],
-        correctIndex: 2,
-        explanation: '"Door" and "Floor" both use the open /ɔː/ sound pulled by the letter R. "Food" is /uː/, "Good" is /ʊ/, and "Blood" is /ʌ/.'
-      },
-      {
-        word: 'Good',
-        question: 'Out of Boom, Door, Good, Food, and Loop, why is "Good" the odd one out compared to Boom, Food, and Loop?',
-        options: [
-          'It has a silent G',
-          'It shortened to /ʊ/ while Boom, Food, and Loop stayed long /uː/',
-          'It comes from French',
-          'It is pronounced with a schwa'
-        ],
-        correctIndex: 1,
-        explanation: 'Boom, Food, and Loop all keep the long /uː/ sound, whereas Good shortened to /ʊ/ (just like Book and Foot).'
-      },
-      {
-        word: 'Knight',
-        question: 'Why does "Knight" start with a silent K and contain a silent GH?',
-        options: [
-          'Illiterate peasants invented random letters',
-          'In Middle English, people actually pronounced both the /k/ and throaty /x/ sounds',
-          'French printers charged extra per letter',
-          'To distinguish it from the word "Kite"'
-        ],
-        correctIndex: 1,
-        explanation: 'Just like Monty Python's "K-ni-ggg-tt", Middle English speakers really pronounced the K and the throaty GH before those sounds faded away!'
-      },
-      {
-        word: 'Ghost',
-        question: 'Who is responsible for adding the silent "h" in "Ghost" and "Ghastly"?',
-        options: [
-          'Viking raiders in 800 AD',
-          'William Shakespeare',
-          'Flemish/Dutch typesetters hired by William Caxton in 1476',
-          'Roman soldiers'
-        ],
-        correctIndex: 2,
-        explanation: 'William Caxton brought printing technicians from Flanders (Belgium/Netherlands), who applied Dutch "gh" spelling habits to English words.'
-      },
-      {
-        word: 'Love',
-        question: 'Why are "Love", "Come", and "Son" spelled with an "o" instead of a "u"?',
-        options: [
-          'To make them look cleaner in medieval handwriting next to v, m, and n',
-          'Because they used to rhyme with "Go"',
-          'Because of the Great Vowel Shift',
-          'It was a printing typo in the Bible'
-        ],
-        correctIndex: 0,
-        explanation: 'In medieval quill handwriting, u, v, m, and n were identical vertical strokes. Scribes substituted "o" for "u" so words were readable!'
-      },
-      {
-        word: 'Debt',
-        question: 'Where did the silent "b" in "Debt" and "Doubt" come from?',
-        options: [
-          'It was pronounced in Old English',
-          'Renaissance scholars inserted it later to show off the Latin root (debitum)',
-          'It came from Scottish Gaelic',
-          'It represents a silent glottal stop'
-        ],
-        correctIndex: 1,
-        explanation: 'English borrowed "dette" from French with no "b". Renaissance scholars artificially added the silent "b" to reflect its Latin ancestor.'
-      },
-      {
-        word: 'Through',
-        question: 'Which word rhymes perfectly with "Through"?',
-        options: ['Though', 'Tough', 'Cough', 'Boom'],
-        correctIndex: 3,
-        explanation: '"Through" (/θruː/) has the exact same long /uː/ vowel as "Boom", "Food", and "Loop"!'
-      },
-      {
-        word: 'Island',
-        question: 'Why does "Island" have a silent "s"?',
-        options: [
-          'Scholars mistakenly linked Old English "igland" to French "isle"',
-          'Vikings pronounced it "is-land"',
-          'It comes from Greek',
-          'To rhyme with "Iceland"'
-        ],
-        correctIndex: 0,
-        explanation: 'Old English "igland" never had an "s". Scholars erroneously assumed it came from Latin/French "isle" and stuck an "s" inside!'
-      }
-    ];
-
-    function fisherYatesShuffle(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+    function checkQuiz(btn, isCorrect, fbId, msg) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = document.getElementById(fbId);
+      fb.style.color = isCorrect ? '#34d399' : '#fb7185';
+      fb.textContent = msg;
     }
 
-    function initQuiz() {
-      state.quizPool = fisherYatesShuffle(rawQuestions);
-      state.currentQIndex = 0;
-      state.score = 0;
-      state.answered = 0;
-      updateScoreUI();
-      renderQuestion();
+    function sendFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('fb-name').value.trim() || 'Student';
+      const topic = document.getElementById('fb-topic').value.trim();
+      const message = document.getElementById('fb-message').value.trim();
+      const subject = encodeURIComponent('Lesson Question / Idea: ' + topic);
+      const body = encodeURIComponent('From: ' + name + '\nPage: English Spelling & Pronunciation (spell_pron.html)\n\n' + message);
+      window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
     }
-
-    function updateScoreUI() {
-      document.getElementById('quizScoreDisplay').textContent = `Score: ${state.score} / ${state.answered}`;
-    }
-
-    function renderQuestion() {
-      state.questionLocked = false;
-      const q = state.quizPool[state.currentQIndex];
-
-      document.getElementById('quizCategoryLabel').textContent =
-        `Question ${state.currentQIndex + 1} of ${state.quizPool.length}`;
-      document.getElementById('quizWordDisplay').textContent = q.word;
-      document.getElementById('quizQuestionText').textContent = q.question;
-
-      const feedbackEl = document.getElementById('quizFeedback');
-      feedbackEl.className = 'feedback-banner';
-      feedbackEl.textContent = '';
-
-      const nextBtn = document.getElementById('nextQuestionBtn');
-      nextBtn.style.display = 'none';
-      nextBtn.textContent = state.currentQIndex === state.quizPool.length - 1
-        ? 'Finish & Restart ↻'
-        : 'Next Question ➔';
-
-      const optionsContainer = document.getElementById('quizOptionsContainer');
-      optionsContainer.innerHTML = '';
-
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'quiz-option-btn';
-        btn.textContent = optText;
-        btn.addEventListener('click', () => handleAnswer(idx, btn));
-        optionsContainer.appendChild(btn);
-      });
-    }
-
-    function handleAnswer(selectedIndex, clickedBtn) {
-      if (state.questionLocked) return;
-      state.questionLocked = true;
-      state.answered++;
-
-      const q = state.quizPool[state.currentQIndex];
-      const allBtns = document.querySelectorAll('.quiz-option-btn');
-      const feedbackEl = document.getElementById('quizFeedback');
-
-      allBtns.forEach((btn, idx) => {
-        btn.disabled = true;
-        if (idx === q.correctIndex) {
-          btn.classList.add('correct');
-        }
-      });
-
-      if (selectedIndex === q.correctIndex) {
-        state.score++;
-        playChime('correct');
-        feedbackEl.className = 'feedback-banner show ok';
-        feedbackEl.innerHTML = `<strong>Spot on!</strong> ${q.explanation}`;
-      } else {
-        clickedBtn.classList.add('wrong');
-        playChime('wrong');
-        feedbackEl.className = 'feedback-banner show err';
-        feedbackEl.innerHTML = `<strong>Not quite!</strong> ${q.explanation}`;
-      }
-
-      updateScoreUI();
-      document.getElementById('nextQuestionBtn').style.display = 'inline-flex';
-    }
-
-    document.getElementById('quizSpeakBtn').addEventListener('click', () => {
-      const currentWord = state.quizPool[state.currentQIndex].word;
-      speakText(currentWord, 0.85);
-    });
-
-    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
-      playChime('tap');
-      if (state.currentQIndex < state.quizPool.length - 1) {
-        state.currentQIndex++;
-        renderQuestion();
-      } else {
-        initQuiz();
-      }
-    });
-
-    document.getElementById('restartQuizBtn').addEventListener('click', () => {
-      playChime('tap');
-      initQuiz();
-    });
-
-    // Boot quiz on load
-    initQuiz();
   </script>
 </body>
 </html>
