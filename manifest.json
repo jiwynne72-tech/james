@@ -12,19 +12,19 @@
   "theme_color": "#111827",
   "icons": [
     {
-      "src": "jw_trans.png",
+      "src": "my logo en2.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "jw_trans.png",
+      "src": "my logo en2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "jw_trans.png",
+      "src": "my logo en2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
