@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrong William, Right Pint: Why Britain Ran on Beer and Gin</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  :root {
+    --bg-dark: #0f131a;
+    --card-bg: rgba(24, 30, 42, 0.78);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --amber: #e29d48;
+    --amber-soft: rgba(226, 157, 72, 0.14);
+    --text-main: #eef1f6;
+    --text-muted: #a6b0c3;
+    --accent-teal: #58b8a8;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 15% 10%, #1d2536 0%, #0f131a 55%, #090c11 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 20px 56px 20px;
+  }
+  header {
+    background: linear-gradient(135deg, rgba(34, 42, 58, 0.9), rgba(18, 23, 33, 0.95));
+    border: 1px solid var(--card-border);
+    border-top: 3px solid var(--amber);
+    border-radius: 14px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  h1 {
+    margin: 0 0 10px 0;
+    font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+    line-height: 1.2;
+    color: #ffffff;
+    font-weight: 800;
+  }
+  .subtitle {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+  }
+  h2 {
+    margin: 0 0 14px 0;
+    font-size: 1.25rem;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-badge {
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid rgba(226, 157, 72, 0.35);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  p {
+    margin: 0 0 12px 0;
+    color: #dce2ec;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  ul {
+    margin: 10px 0 0 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 10px;
+    color: #dce2ec;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+  strong {
+    color: #ffffff;
+  }
+  .callout-quote {
+    margin: 14px 0 0 0;
+    padding: 13px 16px;
+    background: rgba(226, 157, 72, 0.08);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    color: #f3d9b5;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  th {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--amber);
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 1px solid var(--card-border);
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: top;
+    color: #dce2ec;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+  }
+  .year-cell {
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--amber);
+    width: 150px;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .vocab-item {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .vocab-term {
+    display: block;
+    color: var(--accent-teal);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .vocab-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  footer {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid var(--card-border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  footer a {
+    color: var(--amber);
+    text-decoration: none;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <img src="jw_trans.png" alt="JW English Lessons Logo" style="height:48px;width:48px;object-fit:contain;background:#ffffff;border-radius:50%;padding:2px;box-shadow:0 4px 12px rgba(0,0,0,0.35);">
+        <span style="font-size:0.85rem;color:#a6b0c3;font-weight:600;">JW English Lessons</span>
+      </div>
+      <div class="kicker">Video Outline &amp; Lesson Notes &bull; English Culture &amp; History</div>
+      <h1>Wrong William, Right Pint: Why Britain Ran on Beer and Gin</h1>
+      <p class="subtitle">From polluted medieval rivers to William of Orange (not 1066), the 18th-century Gin Craze, and cold northern winters</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="step-badge">01</span> The Hook: Stereotypes Start with Survival</h2>
+      <p>Every nation gets stuck with a food or drink cliche. Italians get pizza; the English get warm beer. Like most stereotypes, it started out as a practical necessity before hardening into a cultural caricature.</p>
+      <ul>
+        <li><strong>Dirty water:</strong> In medieval and early modern English towns, rivers like the Thames doubled as open sewers and industrial dumping grounds. Drinking plain water was a gamble with cholera, typhoid, and dysentery.</li>
+        <li><strong>"Small beer" for everyone:</strong> Brewing required boiling the water and adding hops, which killed harmful bacteria. The result was weak, low-alcohol <em>small beer</em> (around 1% to 2% ABV) drunk all day by workers, aristocrats, and even children at breakfast.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">02</span> Enter William of Orange (1688) and the Brandy Ban</h2>
+      <p>England did not jump straight from mild ale to hardcore spirits on a whim. It took royal politics, war with France, and a Dutch king to change what Britain drank.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Period</th>
+              <th>What Happened &amp; Why It Mattered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="year-cell">1066 (Detour)</td>
+              <td><strong>William the Conqueror</strong> arrives from Normandy. Great for French loanwords in English (<em>beef, pork, royal</em>), completely irrelevant to gin. Wrong William by six centuries.</td>
+            </tr>
+            <tr>
+              <td class="year-cell">1638</td>
+              <td>Charles I grants a royal charter to the London Worshipful Company of Distillers, keeping domestic spirit production small and tightly controlled.</td>
+            </tr>
+            <tr>
+              <td class="year-cell">1688&ndash;1689</td>
+              <td><strong>William of Orange (William III)</strong> takes the English throne. Locked in war with Louis XIV's France, England slaps heavy taxes and bans on <strong>French brandy</strong> while breaking the London distillers' monopoly.</td>
+            </tr>
+            <tr>
+              <td class="year-cell">1690s&ndash;1751</td>
+              <td>Encouraged to use surplus English grain, distillers copy Dutch <em>genever</em> into cheap, unregulated <strong>gin</strong>. Sold everywhere without a license, it becomes cheaper than beer until the <strong>Gin Act of 1751</strong> finally reins it in.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">03</span> The Gin Craze (1720s&ndash;1751): When London Went Off the Rails</h2>
+      <p>Once the London distillers' monopoly was broken and French brandy was priced out of the market, cheap domestic gin flooded the capital and sparked one of Britain's wildest social crises.</p>
+      <ul>
+        <li><strong>Cheaper than beer:</strong> In the 1720s and 1730s, gin became dramatically cheaper than ale. In parts of London, roughly one in every four houses was a "gin shop," and workers were sometimes even paid part of their wages in gin.</li>
+        <li><strong>Back-alley bathtub recipes:</strong> Because anyone could distill or sell it without a license, unscrupulous sellers flavored raw grain alcohol with turpentine and sulfuric acid to give it a fiery kick.</li>
+        <li><strong>Beer Street vs. Gin Lane:</strong> By 1751, the social fallout was so severe that artist <strong>William Hogarth</strong> published his famous pair of engravings: <em>Beer Street</em> (showing healthy, prosperous citizens drinking honest English ale) versus <em>Gin Lane</em> (a nightmare scene of poverty, chaos, and neglect).</li>
+        <li><strong>Taming the craze:</strong> Parliament finally broke the fever with the <strong>Gin Act of 1751</strong>, banning distillers from selling directly to the public and restricting sales to licensed, respectable premises.</li>
+      </ul>
+      <div class="callout-quote">
+        <strong>Classic 18th-century gin-shop sign:</strong> <em>"Drunk for a penny, dead drunk for two pence, clean straw for nothing."</em>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">04</span> North vs. South: Cold Climates and Stronger Drinks</h2>
+      <p>Look across Europe and a clear geographic pattern emerges: the further north you travel, the stronger the traditional drinks become.</p>
+      <ul>
+        <li><strong>Grapes vs. grain:</strong> Southern Europe has the sunshine to ripen grapes reliably, making wine the everyday staple. Northern climates struggle with viticulture, pushing communities toward barley, oats, apples, and potatoes.</li>
+        <li><strong>Concentration and warmth:</strong> Distillation turns bulky grain into compact, shelf-stable calories that survive long, dark winters. Physiologically, alcohol widens blood vessels near the skin, creating a fast illusion of warmth in damp, freezing weather (even though core body temperature actually drops).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">05</span> What Stayed in the Culture</h2>
+      <p>Clean tap water arrived in the 19th century, and tea and coffee eventually broke alcohol's monopoly on safe hydration. Yet the pub remained Britain's living room, leaving permanent fingerprints on both social habits and the English language.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-badge">VOCAB</span> English Vocabulary &amp; Idioms from the Era</h2>
+      <div class="vocab-grid">
+        <div class="vocab-item">
+          <span class="vocab-term">Small beer</span>
+          <span class="vocab-desc">Weak historical beer; today used in <em>"not small beer"</em> (meaning something important or not trivial).</span>
+        </div>
+        <div class="vocab-item">
+          <span class="vocab-term">Dutch courage</span>
+          <span class="vocab-desc">Confidence gained from drinking alcohol, coined during the 17th-century Anglo-Dutch wars.</span>
+        </div>
+        <div class="vocab-item">
+          <span class="vocab-term">Mother's ruin</span>
+          <span class="vocab-desc">Old British slang for cheap gin during the 18th-century Gin Craze.</span>
+        </div>
+        <div class="vocab-item">
+          <span class="vocab-term">Mind your Ps and Qs</span>
+          <span class="vocab-desc">Watch your manners or behavior (often linked to tavern <em>pints</em> and <em>quarts</em>).</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;">
+        <a href="mailto:jwenglish@outlook.it">email</a>
+        <a href="https://wa.me/3515136723" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.41zm-8.45 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg><span>whatsapp</span></a>
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer">website</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

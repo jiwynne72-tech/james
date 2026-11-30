@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Days of the Week: Planets, Romans &amp; Norse Gods</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b1120',
+            amberaccent: '#f59e0b',
+            skyaccent: '#38bdf8'
+          },
+          fontFamily: {
+            sans: [
+              'system-ui',
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"Segoe UI"',
+              'Roboto',
+              '"Helvetica Neue"',
+              'Arial',
+              'sans-serif'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom Glassmorphism & Print Styles (Zero em dashes used anywhere) */
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.08) 0%, transparent 48%);
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .glass-subcard {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    /* Highlight state animations for interactive table filtering */
+    tr.row-highlight-pagan {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+      border-left: 3px solid #f59e0b;
+    }
+
+    tr.row-highlight-shift {
+      background-color: rgba(56, 189, 248, 0.14) !important;
+      border-left: 3px solid #38bdf8;
+    }
+
+    .filter-btn.active {
+      background-color: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fbbf24;
+    }
+
+    .filter-btn-sky.active {
+      background-color: rgba(56, 189, 248, 0.22);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+
+    /* Print optimization for studio teleprompter or handout sheets */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        background-image: none !important;
+      }
+      .glass-card, .glass-subcard {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .text-slate-300, .text-slate-400, .text-slate-200 {
+        color: #334155 !important;
+      }
+      .text-amber-400, .text-amber-300 {
+        color: #b45309 !important;
+      }
+      .text-sky-400, .text-sky-300 {
+        color: #0369a1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast notification container (replaces alert/confirm) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-sky-400/40 bg-slate-900/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur-md transition-all">
+    <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+    <span id="toast-message">Audio playback started</span>
+  </div>
+
+  <!-- Main Responsive Container -->
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Top Utility Bar (Filming / Print Controls) -->
+    <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-sky-400">
+        <img src="jw_trans.png" alt="JW English Lessons Logo" class="h-10 w-10 rounded-full bg-white object-contain p-0.5 shadow">
+        <span class="inline-flex h-2 w-2 rounded-full bg-amber-400"></span>
+        <span>Video Production Reference &amp; Lesson Guide</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggle-script-notes" type="button" class="rounded-xl border border-slate-600/70 bg-slate-800/70 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-400/60 hover:text-sky-300">
+          Toggle Studio Cues
+        </button>
+        <button onclick="window.print()" type="button" class="rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-medium text-amber-300 transition hover:bg-amber-500/25">
+          Print Handout
+        </button>
+      </div>
+    </div>
+
+    <!-- HEADER & VIDEO HOOK -->
+    <header class="glass-card mb-8 rounded-3xl p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="max-w-3xl">
+          <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3.5 py-1 text-xs font-semibold text-amber-300">
+            <span>Day 1 = Sunday (Dies Solis)</span>
+            <span class="text-slate-500">|</span>
+            <span>English &amp; Italian Etymology</span>
+          </div>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Days of the Week: <span class="text-amber-400">Planets</span>, <span class="text-sky-400">Romans</span> &amp; <span class="text-amber-300">Norse Gods</span>
+          </h1>
+          <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
+            Why Sunday starts the week, how 7 visible planets shaped our calendar, and how Thor replaced Jupiter.
+          </p>
+        </div>
+
+        <!-- Studio Hook Callout Badge -->
+        <div class="studio-cue glass-subcard shrink-0 rounded-2xl p-4 lg:w-72">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Opening Camera Hook</div>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+            "In Italian, Thursday belongs to Jupiter (Giovedì). In English, it belongs to Thor (Thursday). Both languages worship the exact same sky, just through two different pantheons."
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Pronunciation & Spelling Spotlight for Italian Learners -->
+      <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div class="glass-subcard rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Pronunciation Spotlight (English)</span>
+            <button type="button" onclick="speakWord('Wednesday')" class="no-print inline-flex items-center gap-1.5 rounded-lg border border-sky-400/30 bg-sky-400/10 px-2.5 py-1 text-xs font-semibold text-sky-300 transition hover:bg-sky-400/20">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              <span>Hear "Wednesday"</span>
+            </button>
+          </div>
+          <h2 class="mt-2 text-lg font-bold text-white">Why "Wednesday" is Spelled for Woden</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+            We spell the word <span class="font-semibold text-amber-300">Wed-nes-day</span> (3 syllables) to honor the Old English god <span class="font-semibold text-white">Woden</span> (<span class="italic">Wōdnesdæg</span>). Over centuries of rapid speech, the middle vowel dropped out, leaving the modern 2-syllable pronunciation: <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-sky-300">/ˈwenz.deɪ/ ("Wenz-day")</span>.
+          </p>
+        </div>
+
+        <div class="glass-subcard rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Etymology Spotlight (Italian)</span>
+            <span class="rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-xs font-semibold text-amber-300">Latin: dies = day</span>
+          </div>
+          <h2 class="mt-2 text-lg font-bold text-white">The Hidden Latin Inside "-dì" and "Domenica"</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-slate-300">
+            The accented ending <span class="font-semibold text-amber-300">-dì</span> in <span class="italic">lunedì, martedì, mercoledì, giovedì,</span> and <span class="italic">venerdì</span> comes directly from the Latin word <span class="font-semibold text-white">dies</span> (day). On Sunday, that Latin root flips to the front: <span class="font-semibold text-sky-300">Do-</span>menica comes from <span class="italic">dies Dominica</span> (Day of the Lord).
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: THE 7 CLASSICAL PLANETS & WHY SUNDAY COMES FIRST -->
+    <section class="glass-card mb-8 rounded-3xl p-6 sm:p-8">
+      <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Section 01</span>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">The 7 Classical Planets &amp; Why Sunday Comes First</h2>
+        </div>
+        <span class="inline-flex w-fit items-center rounded-xl border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300">
+          2nd Century BCE (Hellenistic Alexandria)
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Left Explanation Column -->
+        <div class="space-y-4 lg:col-span-7">
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            In ancient Mediterranean astronomy and astrology, observers did not separate planets from the Sun and Moon. To the naked eye, there were <strong class="text-white">7 wandering celestial bodies</strong> that moved against the fixed background of stars:
+          </p>
+
+          <!-- 7 Bodies Pill List -->
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-xl border border-amber-400/40 bg-amber-400/15 px-3 py-1.5 text-xs font-bold text-amber-300">1. Sun</span>
+            <span class="rounded-xl border border-sky-400/30 bg-sky-400/10 px-3 py-1.5 text-xs font-semibold text-sky-300">2. Moon</span>
+            <span class="rounded-xl border border-slate-600/60 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-200">3. Mars</span>
+            <span class="rounded-xl border border-slate-600/60 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-200">4. Mercury</span>
+            <span class="rounded-xl border border-slate-600/60 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-200">5. Jupiter</span>
+            <span class="rounded-xl border border-slate-600/60 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-200">6. Venus</span>
+            <span class="rounded-xl border border-slate-600/60 bg-slate-800/70 px-3 py-1.5 text-xs font-semibold text-slate-200">7. Saturn</span>
+          </div>
+
+          <div class="glass-subcard rounded-2xl p-5">
+            <h3 class="text-base font-bold text-white">The 24-Hour Planetary Clock &amp; Remainder-of-3 Math</h3>
+            <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                <span><strong class="text-white">Orbital Speed Order:</strong> Hellenistic astrologers in Alexandria ranked the 7 bodies from slowest to fastest apparent motion across the sky: <span class="font-semibold text-amber-300">Saturn &rarr; Jupiter &rarr; Mars &rarr; Sun &rarr; Venus &rarr; Mercury &rarr; Moon</span>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-sky-400"></span>
+                <span><strong class="text-white">Ruler of the First Hour:</strong> Each of the 24 hours in a day was assigned to one body in that repeating order. Whichever planet ruled <strong class="text-sky-300">Hour 1</strong> became the ruler of that entire day.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber-400"></span>
+                <span><strong class="text-white">Why the Days Jump Forward 3 Steps:</strong> Because <code class="rounded bg-slate-800 px-1.5 py-0.5 text-amber-300">24 &divide; 7 = 3 full cycles + remainder 3</code>, Hour 1 of the next day always jumps forward 3 positions in the speed chart.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right Interactive Progression Card (Starting Sunday = Day 1) -->
+        <div class="glass-subcard flex flex-col justify-between rounded-2xl p-5 lg:col-span-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">7-Day Progression (Sunday = Day 1)</h3>
+              <span class="rounded-lg bg-amber-500/20 px-2 py-0.5 text-xs font-bold text-amber-300">+3 Jump</span>
+            </div>
+            <p class="mt-1 text-xs text-slate-400">Click any day below to inspect its 24-hour planetary ruler cycle.</p>
+
+            <div id="planetary-sequence" class="mt-4 space-y-2">
+              <!-- Populated by JavaScript so users can click each day -->
+            </div>
+          </div>
+
+          <div id="hour-inspector" class="mt-4 rounded-xl border border-sky-400/25 bg-slate-900/80 p-3.5 text-xs text-slate-300">
+            <div class="font-bold text-amber-400">Day 1: Sunday (Dies Solis)</div>
+            <p class="mt-1 leading-relaxed">
+              Hour 1 belongs to the <strong class="text-white">Sun</strong>. After 3 full cycles of 7 planets (21 hours), Hours 22, 23, and 24 belong to Sun, Venus, and Mercury, making Hour 1 of Day 2 the <strong class="text-sky-300">Moon (Monday)</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FROM ROMAN MARKET CYCLES TO CONSTANTINE'S 7-DAY WEEK -->
+    <section class="glass-card mb-8 rounded-3xl p-6 sm:p-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Section 02</span>
+        <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">From Roman Market Cycles to Constantine's 7-Day Week (321 CE)</h2>
+        <p class="mt-2 text-sm text-slate-300">
+          A key historical correction for your audience: Rome did not jump from a 10-day week to a 7-day week, rather from a <strong class="text-white">10-month year</strong> and an <strong class="text-white">8-day market week</strong>.
+        </p>
+      </div>
+
+      <!-- 3-Step Historical Timeline -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <!-- Era 1 -->
+        <div class="glass-subcard relative rounded-2xl p-5">
+          <div class="mb-3 inline-flex items-center rounded-lg border border-slate-600/70 bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-200">
+            Early Rome (8th Century BCE)
+          </div>
+          <h3 class="text-lg font-bold text-white">10-Month Year &amp; 8-Day Market Week</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            The legendary calendar of Romulus had <strong class="text-amber-300">10 months</strong> (304 days, leaving winter uncounted), while the Roman civic week was an <strong class="text-sky-300">8-day market cycle</strong> called the <span class="italic text-white">nundinae</span>. Every eighth day, farmers traveled into Rome to trade goods, attend assemblies, and hear public decrees.
+          </p>
+        </div>
+
+        <!-- Era 2 -->
+        <div class="glass-subcard relative rounded-2xl p-5">
+          <div class="mb-3 inline-flex items-center rounded-lg border border-sky-400/40 bg-sky-400/10 px-2.5 py-1 text-xs font-bold text-sky-300">
+            1st Century BCE to 2nd Century CE
+          </div>
+          <h3 class="text-lg font-bold text-white">Cultural Overlap &amp; Pompeii Graffiti</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            As Rome expanded across the eastern Mediterranean, two 7-day traditions converged: <strong class="text-white">Hellenistic planetary astrology</strong> from Alexandria and the <strong class="text-white">7-day Jewish Sabbath cycle</strong>. Both systems ran side by side; wall graffiti in <strong class="text-amber-300">Pompeii</strong> (buried in 79 CE) already lists days of the 7-day planetary week.
+          </p>
+        </div>
+
+        <!-- Era 3 -->
+        <div class="glass-subcard relative rounded-2xl border-amber-400/30 p-5">
+          <div class="mb-3 inline-flex items-center rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 py-1 text-xs font-bold text-amber-300">
+            321 CE (The Official Decree)
+          </div>
+          <h3 class="text-lg font-bold text-white">Emperor Constantine Standardizes Sunday</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Emperor <strong class="text-white">Constantine the Great</strong> abolished the 8-day <span class="italic">nundinae</span> and established the <strong class="text-amber-300">7-day week</strong> across the Roman Empire. By declaring <span class="italic text-white">dies Solis</span> (Sunday, Day of the Sun) the official day of rest, he united <strong class="text-sky-300">pagan sun-worshippers</strong> (<span class="italic">Sol Invictus</span> and Mithraism) with <strong class="text-sky-300">Christians</strong> honoring the Resurrection.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE COMPARISON TABLE (SUNDAY TO SATURDAY) -->
+    <section class="glass-card mb-8 rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Section 03</span>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Sunday-to-Saturday Comparison Table</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+            Ordered strictly from <strong class="text-amber-300">Sunday (Day 1)</strong> through <strong class="text-sky-300">Saturday (Day 7)</strong>. Germanic tribes translated the Roman planetary gods into their own Norse/Germanic equivalents via <span class="italic text-white">interpretatio germanica</span>.
+          </p>
+        </div>
+
+        <!-- Interactive Filter & Highlight Controls -->
+        <div class="no-print flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active rounded-xl border border-slate-600/70 bg-slate-800/70 px-3 py-2 text-xs font-semibold text-slate-200 transition">
+            Show All Days
+          </button>
+          <button type="button" data-filter="pagan" class="filter-btn rounded-xl border border-slate-600/70 bg-slate-800/70 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60">
+            Highlight Pagan Gods
+          </button>
+          <button type="button" data-filter="shift" class="filter-btn-sky rounded-xl border border-slate-600/70 bg-slate-800/70 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-sky-400/60">
+            Highlight Weekend Shift
+          </button>
+          <button type="button" id="toggle-oe-btn" class="rounded-xl border border-slate-600/70 bg-slate-800/70 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60">
+            Toggle Old English Roots
+          </button>
+        </div>
+      </div>
+
+      <!-- The "Weekend Flip" Callout Banner -->
+      <div class="mt-6 rounded-2xl border border-sky-400/30 bg-gradient-to-r from-amber-500/10 via-slate-900/70 to-sky-500/10 p-4 sm:p-5">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="text-sm font-bold text-white">
+            The "Weekend Flip" Between English and Italian
+          </div>
+          <span class="w-fit rounded-full bg-sky-400/15 px-2.5 py-0.5 text-xs font-semibold text-sky-300">
+            Great Video Talking Point
+          </span>
+        </div>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          Notice the cultural reversal on the two ends of the week: <strong class="text-sky-300">Italian</strong> kept the Roman pagan gods Monday through Friday (<span class="italic">Lunedì</span> to <span class="italic">Venerdì</span>), then switched to Christian <strong class="text-white">Domenica</strong> (<span class="italic">dies Dominica</span>, Day of the Lord) on Sunday and Hebrew <strong class="text-white">Sabato</strong> (<span class="italic">Sabbatum</span>, Sabbath) on Saturday. <strong class="text-amber-300">English</strong> did the exact opposite, preserving the pagan <strong class="text-white">Sun</strong> on Day 1 and the Roman god <strong class="text-white">Saturn</strong> on Day 7.
+        </p>
+      </div>
+
+      <!-- Responsive Table Wrapper -->
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-700/70">
+        <table class="w-full min-w-[780px] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-slate-700/80 bg-slate-900/90 text-xs font-bold uppercase tracking-wider text-slate-300">
+              <th class="px-4 py-3.5">Day #</th>
+              <th class="px-4 py-3.5">English <span class="oe-header font-normal text-amber-300">(Old English)</span></th>
+              <th class="px-4 py-3.5">Latin (Roman)</th>
+              <th class="px-4 py-3.5">Italian (Modern)</th>
+              <th class="px-4 py-3.5">Celestial Body</th>
+              <th class="px-4 py-3.5">Deity Connection (Roman vs. Germanic/Norse)</th>
+            </tr>
+          </thead>
+          <tbody id="days-table-body" class="divide-y divide-slate-800/80 bg-slate-900/40">
+            <!-- Rows injected via JavaScript for clean state management -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pb-6 pt-4 text-center text-xs text-slate-400 border-t border-slate-800/80">
+      <div class="flex flex-wrap items-center justify-center gap-5">
+        <a href="mailto:jwenglish@outlook.it" class="text-amber-400 hover:underline">email</a>
+        <a href="https://wa.me/3515136723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-amber-400 hover:underline"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.49 0 .14 5.35.14 11.93c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.78 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.41zm-8.45 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.88-9.9 9.88zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg><span>whatsapp</span></a>
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="text-amber-400 hover:underline">website</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Dataset ordered strictly with Sunday as Day 1 through Saturday as Day 7
+    // Strictly zero em dashes anywhere in strings or comments
+    const daysData = [
+      {
+        dayNum: 'Day 1',
+        english: 'Sunday',
+        oldEnglish: 'Sunnandæg',
+        latin: 'dies Solis',
+        italian: 'Domenica',
+        italianNote: 'From dies Dominica (Day of the Lord)',
+        celestial: 'The Sun',
+        deity: 'Sol / Sol Invictus (Roman Sun) vs. Sunna / Sól (Germanic Sun goddess). Italian shifted to Christian Latin "dies Dominica".',
+        isPaganShared: false,
+        isWeekendShift: true,
+        hour1Info: 'Hour 1 belongs to the Sun. After 3 full cycles of 7 planets (21 hours), Hours 22, 23, and 24 belong to Sun, Venus, and Mercury, making Hour 1 of Day 2 the Moon (Monday).'
+      },
+      {
+        dayNum: 'Day 2',
+        english: 'Monday',
+        oldEnglish: 'Mōnandæg',
+        latin: 'dies Lunae',
+        italian: 'Lunedì',
+        italianNote: 'Luna (Moon) + dies (day)',
+        celestial: 'The Moon',
+        deity: 'Luna (Roman Moon goddess) vs. Máni (Norse Moon personification). Direct celestial match in both languages.',
+        isPaganShared: true,
+        isWeekendShift: false,
+        hour1Info: 'Hour 1 belongs to the Moon. Counting 24 hours forward in the speed chart lands on Mars for Hour 1 of Day 3 (Tuesday).'
+      },
+      {
+        dayNum: 'Day 3',
+        english: 'Tuesday',
+        oldEnglish: 'Tīwesdæg',
+        latin: 'dies Martis',
+        italian: 'Martedì',
+        italianNote: 'Mars (War) + dies (day)',
+        celestial: 'Mars',
+        deity: 'Mars (Roman god of war) vs. Tiw / Tyr (Norse one-handed god of war, single combat, and law).',
+        isPaganShared: true,
+        isWeekendShift: false,
+        hour1Info: 'Hour 1 belongs to Mars. Counting 24 hours forward (3 cycles + 3 steps) lands on Mercury for Hour 1 of Day 4 (Wednesday).'
+      },
+      {
+        dayNum: 'Day 4',
+        english: 'Wednesday',
+        oldEnglish: 'Wōdnesdæg',
+        latin: 'dies Mercurii',
+        italian: 'Mercoledì',
+        italianNote: 'Mercury + dies (day)',
+        celestial: 'Mercury',
+        deity: 'Mercury (Roman messenger god and guide of souls) vs. Woden / Odin (Norse wanderer, god of wisdom, runes, and magic).',
+        isPaganShared: true,
+        isWeekendShift: false,
+        hour1Info: 'Hour 1 belongs to Mercury. Counting 24 hours forward lands on Jupiter for Hour 1 of Day 5 (Thursday).'
+      },
+      {
+        dayNum: 'Day 5',
+        english: 'Thursday',
+        oldEnglish: 'Þūnresdæg',
+        latin: 'dies Iovis',
+        italian: 'Giovedì',
+        italianNote: 'Iovis / Giove (Jupiter) + dies',
+        celestial: 'Jupiter',
+        deity: 'Jupiter / Jove (Roman sky and thunder god, "Giove") vs. Thor / Thunor (Norse god of thunder and storms).',
+        isPaganShared: true,
+        isWeekendShift: false,
+        hour1Info: 'Hour 1 belongs to Jupiter. Counting 24 hours forward lands on Venus for Hour 1 of Day 6 (Friday).'
+      },
+      {
+        dayNum: 'Day 6',
+        english: 'Friday',
+        oldEnglish: 'Frīgedæg',
+        latin: 'dies Veneris',
+        italian: 'Venerdì',
+        italianNote: 'Venus + dies (day)',
+        celestial: 'Venus',
+        deity: 'Venus (Roman goddess of love and beauty) vs. Frigg / Freya (Norse goddess of love, marriage, and foresight).',
+        isPaganShared: true,
+        isWeekendShift: false,
+        hour1Info: 'Hour 1 belongs to Venus. Counting 24 hours forward lands on Saturn for Hour 1 of Day 7 (Saturday).'
+      },
+      {
+        dayNum: 'Day 7',
+        english: 'Saturday',
+        oldEnglish: 'Sæturnesdæg',
+        latin: 'dies Saturni',
+        italian: 'Sabato',
+        italianNote: 'From Hebrew Sabbatum (Sabbath)',
+        celestial: 'Saturn',
+        deity: 'Saturn (Roman god of time and agriculture). English kept Saturn; Italian switched to Hebrew/Christian "Sabato" (Sabbath).',
+        isPaganShared: false,
+        isWeekendShift: true,
+        hour1Info: 'Hour 1 belongs to Saturn. Counting 24 hours forward returns back to the Sun for Hour 1 of Day 1 (Sunday).'
+      }
+    ];
+
+    let showOldEnglish = true;
+    let activeFilter = 'all';
+
+    // Show non-intrusive toast message
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Native Web Speech API (TTS) for English pronunciation
+    function speakWord(word) {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(word);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.9;
+          window.speechSynthesis.speak(utterance);
+          showToast('Pronouncing: "' + word + '"');
+        } else {
+          showToast('Speech synthesis is not supported in this browser.');
+        }
+      } catch (err) {
+        showToast('Audio unavailable on this device.');
+      }
+    }
+
+    // Render interactive planetary sequence pills in Section 1
+    function renderPlanetarySequence() {
+      const container = document.getElementById('planetary-sequence');
+      const inspector = document.getElementById('hour-inspector');
+      if (!container || !inspector) return;
+
+      container.innerHTML = daysData.map((item, idx) => {
+        const isFirst = idx === 0;
+        return `
+          <button
+            type="button"
+            onclick="selectPlanetaryDay(${idx})"
+            data-planet-idx="${idx}"
+            class="planet-step-btn flex w-full items-center justify-between rounded-xl border px-3.5 py-2 text-left text-xs transition ${
+              isFirst
+                ? 'border-amber-400/60 bg-amber-400/15 text-white'
+                : 'border-slate-700/70 bg-slate-800/50 text-slate-300 hover:border-sky-400/50 hover:text-white'
+            }"
+          >
+            <span class="font-bold ${isFirst ? 'text-amber-300' : 'text-sky-400'}">${item.dayNum}: ${item.english}</span>
+            <span class="rounded bg-slate-900/80 px-2 py-0.5 font-medium text-slate-300">${item.celestial}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Handle click on planetary sequence item
+    function selectPlanetaryDay(index) {
+      const item = daysData[index];
+      const inspector = document.getElementById('hour-inspector');
+      const buttons = document.querySelectorAll('.planet-step-btn');
+
+      buttons.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'planet-step-btn flex w-full items-center justify-between rounded-xl border border-amber-400/60 bg-amber-400/15 px-3.5 py-2 text-left text-xs text-white transition';
+        } else {
+          btn.className = 'planet-step-btn flex w-full items-center justify-between rounded-xl border border-slate-700/70 bg-slate-800/50 px-3.5 py-2 text-left text-xs text-slate-300 transition hover:border-sky-400/50 hover:text-white';
+        }
+      });
+
+      if (inspector && item) {
+        inspector.innerHTML = `
+          <div class="font-bold text-amber-400">${item.dayNum}: ${item.english} (${item.latin})</div>
+          <p class="mt-1 leading-relaxed">${item.hour1Info}</p>
+        `;
+      }
+    }
+
+    // Render comparison table rows based on current filter and Old English visibility
+    function renderComparisonTable() {
+      const tbody = document.getElementById('days-table-body');
+      if (!tbody) return;
+
+      tbody.innerHTML = daysData.map((row) => {
+        let rowHighlightClass = 'hover:bg-slate-800/50 transition';
+        if (activeFilter === 'pagan' && row.isPaganShared) {
+          rowHighlightClass = 'row-highlight-pagan transition';
+        } else if (activeFilter === 'shift' && row.isWeekendShift) {
+          rowHighlightClass = 'row-highlight-shift transition';
+        }
+
+        const dayBadgeColor = row.dayNum === 'Day 1'
+          ? 'border-amber-400/50 bg-amber-400/20 text-amber-300'
+          : row.dayNum === 'Day 7'
+          ? 'border-sky-400/40 bg-sky-400/15 text-sky-300'
+          : 'border-slate-700 bg-slate-800/80 text-slate-300';
+
+        return `
+          <tr class="${rowHighlightClass}">
+            <td class="whitespace-nowrap px-4 py-4">
+              <span class="inline-block rounded-lg border px-2.5 py-1 text-xs font-bold ${dayBadgeColor}">
+                ${row.dayNum}
+              </span>
+            </td>
+            <td class="px-4 py-4">
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold text-white">${row.english}</span>
+                <button
+                  type="button"
+                  onclick="speakWord('${row.english}')"
+                  title="Listen to ${row.english}"
+                  class="no-print inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-600/70 bg-slate-800/80 text-sky-300 transition hover:border-sky-400 hover:bg-sky-400/20"
+                >
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="oe-root mt-0.5 text-xs font-medium text-amber-300/90 ${showOldEnglish ? '' : 'hidden'}">
+                OE: <span class="italic">${row.oldEnglish}</span>
+              </div>
+            </td>
+            <td class="whitespace-nowrap px-4 py-4 font-medium italic text-slate-300">
+              ${row.latin}
+            </td>
+            <td class="px-4 py-4">
+              <div class="font-bold text-sky-300">${row.italian}</div>
+              <div class="mt-0.5 text-xs text-slate-400">${row.italianNote}</div>
+            </td>
+            <td class="whitespace-nowrap px-4 py-4">
+              <span class="rounded-lg border border-slate-700/80 bg-slate-800/60 px-2.5 py-1 text-xs font-semibold text-slate-200">
+                ${row.celestial}
+              </span>
+            </td>
+            <td class="px-4 py-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+              ${row.deity}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Initialize controls and render views on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPlanetarySequence();
+      renderComparisonTable();
+
+      // Filter button handlers
+      const filterButtons = document.querySelectorAll('[data-filter]');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderComparisonTable();
+        });
+      });
+
+      // Toggle Old English Roots visibility
+      const oeBtn = document.getElementById('toggle-oe-btn');
+      if (oeBtn) {
+        oeBtn.addEventListener('click', () => {
+          showOldEnglish = !showOldEnglish;
+          const headers = document.querySelectorAll('.oe-header');
+          headers.forEach((h) => h.classList.toggle('hidden', !showOldEnglish));
+          renderComparisonTable();
+        });
+      }
+
+      // Toggle Studio Cues visibility
+      const cueBtn = document.getElementById('toggle-script-notes');
+      if (cueBtn) {
+        cueBtn.addEventListener('click', () => {
+          const cues = document.querySelectorAll('.studio-cue');
+          cues.forEach((el) => el.classList.toggle('hidden'));
+        });
+      }
+    });
+  </script>
+</body>
+</html>
