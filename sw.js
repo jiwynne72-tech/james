@@ -3,7 +3,7 @@ const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./jw_trans.png"
+  "./my logo en2.png"
 ];
 
 // Pre-cache core app shell on install
