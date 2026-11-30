@@ -35,7 +35,99 @@
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 28px 20px 48px 20px;
+      padding: 24px 20px 48px 20px;
+    }
+    .top-utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .home-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .level-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .level-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 2px;
+    }
+    .easy-lesson-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+    .easy-lesson-link:hover,
+    .easy-lesson-link.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+    }
+    .mode-toggle-btn {
+      background: rgba(226, 157, 72, 0.18);
+      border: 1px solid rgba(226, 157, 72, 0.45);
+      color: var(--amber);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-toggle-btn:hover {
+      background: rgba(226, 157, 72, 0.3);
+    }
+    .easy-only {
+      display: none;
+    }
+    body.easy-mode .easy-only {
+      display: block;
+    }
+    body.easy-mode .hard-only {
+      display: none;
+    }
+    .easy-banner {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
     }
     header {
       background: linear-gradient(135deg, rgba(34, 42, 58, 0.92), rgba(18, 23, 33, 0.96));
@@ -127,6 +219,25 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+    .section-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-header-flex h2 {
+      margin-bottom: 0;
+    }
+    .verb-thumb {
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
     .step-badge {
       background: var(--amber-soft);
@@ -223,13 +334,20 @@
       border-bottom: 1px solid var(--card-border);
     }
     td {
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       vertical-align: top;
       color: #dce2ec;
     }
     tr:last-child td {
       border-bottom: none;
+    }
+    .verb-pattern {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--amber);
+      margin-top: 4px;
+      font-weight: 500;
     }
     .quiz-item {
       padding-bottom: 18px;
@@ -356,6 +474,11 @@
       gap: 12px;
       align-items: center;
     }
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
     footer a {
       color: var(--amber);
       text-decoration: none;
@@ -367,6 +490,18 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-utility-bar">
+      <a href="index.html" class="home-link">&larr; Home (index.html)</a>
+      <div class="level-switcher">
+        <span class="level-label">Easier Versions:</span>
+        <a href="spell_pron.html?level=easy" class="easy-lesson-link">1. Spelling &amp; Pronunciation</a>
+        <a href="deja_vu.html?level=easy" class="easy-lesson-link">2. Déjà Vu</a>
+        <a href="days_planets.html?level=easy" class="easy-lesson-link">3. Days &amp; Planets</a>
+        <a href="beer.html?level=easy" class="easy-lesson-link active" onclick="selectEasyLevel(event, 'beer.html')">4. Beer &amp; Gin</a>
+        <button type="button" id="levelToggleBtn" class="mode-toggle-btn" onclick="toggleDifficulty()">Switch to Easier Version</button>
+      </div>
+    </div>
+
     <header>
       <div class="header-top">
         <div class="kicker">Student Study Guide &bull; British History &amp; Culture</div>
@@ -382,20 +517,35 @@
       <a class="nav-pill" href="#verbs">3. Key Verbs</a>
       <a class="nav-pill" href="#quiz">4. Comprehension Test</a>
       <a class="nav-pill" href="#further-reading">5. Further Reading</a>
-      <a class="nav-pill" href="#feedback">6. Ask a Question</a>
+      <a class="nav-pill" href="#feedback">6. Feedback / Request Lessons</a>
     </nav>
 
     <!-- 1. READING SECTION -->
     <section id="reading" class="card">
       <h2><span class="step-badge">Reading</span> Survival, Politics, and the Pint</h2>
+      <div class="easy-banner easy-only">
+        <strong>Easier Reading Mode Active:</strong> Shorter, clearer sentences with key ideas highlighted. Click <em>Switch to Harder Version</em> above at any time to return to the full text.
+      </div>
       <div class="reading-passage" id="reading-text">
-        <p>Every country carries a food or drink stereotype. Italians are linked with espresso and pizza, while the British are famous for warm beer and gin. Like most cultural habits, Britain's relationship with alcohol did not begin as a lifestyle choice. In medieval and early modern towns, rivers such as the Thames served both as a water supply and an open sewer. Drinking plain water meant risking deadly diseases like cholera and typhoid. Brewing beer solved this problem because the process required boiling the water and adding hops, which killed harmful bacteria. As a result, almost everyone drank weak, low-alcohol "small beer" (around 1% to 2% alcohol) from breakfast until bedtime.</p>
+        <div class="hard-only">
+          <p>Every country carries a food or drink stereotype. Italians are linked with espresso and pizza, while the British are famous for warm beer and gin. Like most cultural habits, Britain's relationship with alcohol did not begin as a lifestyle choice. In medieval and early modern towns, rivers such as the Thames served both as a water supply and an open sewer. Drinking plain water meant risking deadly diseases like cholera and typhoid. Brewing beer solved this problem because the process required boiling the water and adding hops, which killed harmful bacteria. As a result, almost everyone drank weak, low-alcohol "small beer" (around 1% to 2% alcohol) from breakfast until bedtime.</p>
 
-        <p>Britain's later shift toward strong spirits had nothing to do with William the Conqueror in 1066, who brought French vocabulary rather than Dutch gin. Instead, the story jumps six centuries forward to 1688, when the Dutch prince William of Orange became King William III of England. Locked in war with King Louis XIV of France, the English government heavily taxed and banned French brandy while breaking the monopoly of London's official distillers. To use up surplus English grain, Parliament encouraged domestic distilling. Local producers quickly copied Dutch <em>genever</em> and created cheap, unregulated gin.</p>
+          <p>Britain's later shift toward strong spirits had nothing to do with William the Conqueror in 1066, who brought French vocabulary rather than Dutch gin. Instead, the story jumps six centuries forward to 1688, when the Dutch prince William of Orange became King William III of England. Locked in war with King Louis XIV of France, the English government heavily taxed and banned French brandy while breaking the monopoly of London's official distillers. To use up surplus English grain, Parliament encouraged domestic distilling. Local producers quickly copied Dutch <em>genever</em> and created cheap, unregulated gin.</p>
 
-        <p>By the 1720s, gin had become cheaper than beer, sparking a severe social crisis known as the Gin Craze. In poorer parts of London, roughly one in every four houses operated as an unlicensed gin shop, and some employers even paid part of their workers' wages in gin. Unscrupulous sellers flavored rough grain alcohol with turpentine or sulfuric acid to give it a fiery taste. In 1751, the artist William Hogarth highlighted the contrast in two famous engravings: <em>Beer Street</em>, showing healthy, prosperous citizens drinking traditional ale, and <em>Gin Lane</em>, depicting poverty and chaos. That same year, Parliament passed the Gin Act of 1751, banning distillers from selling directly to the public and bringing the crisis under control.</p>
+          <p>By the 1720s, gin had become cheaper than beer, sparking a severe social crisis known as the Gin Craze. In poorer parts of London, roughly one in every four houses operated as an unlicensed gin shop, and some employers even paid part of their workers' wages in gin. Unscrupulous sellers flavored rough grain alcohol with turpentine or sulfuric acid to give it a fiery taste. In 1751, the artist William Hogarth highlighted the contrast in two famous engravings: <em>Beer Street</em>, showing healthy, prosperous citizens drinking traditional ale, and <em>Gin Lane</em>, depicting poverty and chaos. That same year, Parliament passed the Gin Act of 1751, banning distillers from selling directly to the public and bringing the crisis under control.</p>
 
-        <p>Geography also played a steady role. Across Europe, wine became the daily drink in sunny southern regions where grapes ripen easily, whereas colder northern climates relied on barley, oats, apples, and potatoes. Strong spirits provided compact calories that survived long winters and created an immediate, though temporary, sensation of warmth. Even after clean tap water, tea, and coffee arrived in the nineteenth century, the local pub remained Britain's community living room and left dozens of colorful idioms in everyday English.</p>
+          <p>Geography also played a steady role. Across Europe, wine became the daily drink in sunny southern regions where grapes ripen easily, whereas colder northern climates relied on barley, oats, apples, and potatoes. Strong spirits provided compact calories that survived long winters and created an immediate, though temporary, sensation of warmth. Even after clean tap water, tea, and coffee arrived in the nineteenth century, the local pub remained Britain's community living room and left dozens of colorful idioms in everyday English.</p>
+        </div>
+
+        <div class="easy-only">
+          <p>Every country has famous food and drink habits. In old British towns, river water was dirty and carried dangerous diseases. Making beer meant boiling the water and adding hops, which killed bad germs. Because of this, almost everyone—even children—drank weak "small beer" (only 1% to 2% alcohol) all day instead of plain water.</p>
+
+          <p>Strong gin did not come with William the Conqueror in 1066. It became popular 600 years later in 1688, when the Dutch prince <strong>William of Orange</strong> became King William III of England. England was at war with France, so the government banned French brandy and encouraged British farmers to make spirits from extra grain. Soon, cheap <strong>gin</strong> was everywhere.</p>
+
+          <p>By the 1720s, gin was cheaper than beer and caused a big social problem called the <strong>Gin Craze</strong>. In poor areas of London, one in four houses sold cheap gin. In 1751, artist William Hogarth drew <em>Beer Street</em> (happy, healthy beer drinkers) and <em>Gin Lane</em> (poverty and disorder). That same year, Parliament passed the <strong>Gin Act of 1751</strong> to stop illegal street sales.</p>
+
+          <p>Climate mattered too. Warm southern Europe grew grapes for wine, while cold northern Europe used grain, apples, and potatoes. Even after clean tap water, tea, and coffee became common in the 1800s, the British pub stayed the center of social life and gave English many everyday idioms.</p>
+        </div>
       </div>
       <div class="callout-quote">
         <strong>Famous 18th-century London gin-shop sign:</strong> <em>"Drunk for a penny, dead drunk for two pence, clean straw for nothing."</em>
@@ -464,40 +614,58 @@
 
     <!-- 3. KEY VERBS -->
     <section id="verbs" class="card">
-      <h2><span class="step-badge">Grammar &amp; Action</span> Key Verbs from the Text</h2>
+      <div class="section-header-flex">
+        <h2><span class="step-badge">Grammar &amp; Action</span> Key Verbs from the Text</h2>
+        <img src="beer-guide.jpg" alt="Britain beer and gin history study guide" class="verb-thumb">
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Verb (Base / Past / Participle)</th>
-              <th>Meaning in Context</th>
-              <th>Example Sentence</th>
+              <th>Verb &amp; Forms</th>
+              <th>Clear Meaning (How It Works)</th>
+              <th>Example in Context</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>ban / banned / banned</strong> <button class="speak-mini" onclick="speakWord('ban')">&#128266;</button></td>
-              <td>To officially forbid or prohibit something by law.</td>
+              <td>
+                <strong>ban</strong> <button class="speak-mini" onclick="speakWord('ban')">&#128266;</button>
+                <span class="verb-pattern">Past: banned &bull; Participle: banned (regular; double 'n')</span>
+              </td>
+              <td><strong>To officially forbid or make something illegal.</strong> Used when a government or authority stops an activity or product.</td>
               <td>England <strong>banned</strong> French brandy during the war with Louis XIV.</td>
             </tr>
             <tr>
-              <td><strong>spark / sparked / sparked</strong> <button class="speak-mini" onclick="speakWord('spark')">&#128266;</button></td>
-              <td>To trigger or cause a sudden intense reaction or crisis.</td>
+              <td>
+                <strong>spark</strong> <button class="speak-mini" onclick="speakWord('spark')">&#128266;</button>
+                <span class="verb-pattern">Past: sparked &bull; Participle: sparked (regular)</span>
+              </td>
+              <td><strong>To start a sudden, intense event or reaction.</strong> Like a tiny spark starting a fire, one cause triggers a big effect.</td>
               <td>Cheap, unlicensed alcohol <strong>sparked</strong> the 18th-century Gin Craze.</td>
             </tr>
             <tr>
-              <td><strong>depict / depicted / depicted</strong> <button class="speak-mini" onclick="speakWord('depict')">&#128266;</button></td>
-              <td>To show or represent someone or something in art or writing.</td>
+              <td>
+                <strong>depict</strong> <button class="speak-mini" onclick="speakWord('depict')">&#128266;</button>
+                <span class="verb-pattern">Past: depicted &bull; Participle: depicted (regular)</span>
+              </td>
+              <td><strong>To show or describe something in a picture, film, or book.</strong> Often used for paintings, drawings, and stories.</td>
               <td>Hogarth's engraving <strong>depicted</strong> the harsh reality of London poverty.</td>
             </tr>
             <tr>
-              <td><strong>ripen / ripened / ripened</strong> <button class="speak-mini" onclick="speakWord('ripen')">&#128266;</button></td>
-              <td>To grow fully and become ready to eat or harvest (for fruit/grain).</td>
+              <td>
+                <strong>ripen</strong> <button class="speak-mini" onclick="speakWord('ripen')">&#128266;</button>
+                <span class="verb-pattern">Past: ripened &bull; Participle: ripened (regular)</span>
+              </td>
+              <td><strong>To grow fully and become sweet and ready to pick or eat.</strong> Used for fruit, vegetables, and grain crops.</td>
               <td>Grapes <strong>ripen</strong> reliably in warm Mediterranean sunshine.</td>
             </tr>
             <tr>
-              <td><strong>rein in / reined in / reined in</strong> <button class="speak-mini" onclick="speakWord('rein in')">&#128266;</button></td>
-              <td>To bring something out of control back under strict limits (phrasal verb).</td>
+              <td>
+                <strong>rein in</strong> <button class="speak-mini" onclick="speakWord('rein in')">&#128266;</button>
+                <span class="verb-pattern">Past: reined in &bull; Participle: reined in (phrasal verb)</span>
+              </td>
+              <td><strong>To control or limit something that is getting out of hand.</strong> Comes from pulling a horse's reins to slow it down.</td>
               <td>The Gin Act of 1751 finally <strong>reined in</strong> unlicensed street sales.</td>
             </tr>
           </tbody>
@@ -562,14 +730,14 @@
 
     <!-- 6. STUDENT FEEDBACK & TOPIC REQUEST FORM -->
     <section id="feedback" class="card">
-      <h2><span class="step-badge">Your Voice</span> Questions or Future Lesson Ideas?</h2>
-      <p style="color: #cbd5e1; margin-bottom: 14px;">Have a question about today's reading, or want to suggest a topic for a future video and worksheet? Send your message directly to James.</p>
+      <h2><span class="step-badge">Your Voice</span> Feedback / Request Lessons</h2>
+      <p style="color: #cbd5e1; margin-bottom: 14px;">Share feedback about today's reading, or request a topic for a future video and worksheet directly from James.</p>
       <form class="feedback-form" onsubmit="sendFeedback(event)">
         <div class="form-row">
           <input type="text" id="fb-name" placeholder="Your name (optional)">
-          <input type="text" id="fb-topic" placeholder="Subject or video topic idea" required>
+          <input type="text" id="fb-topic" placeholder="Subject or lesson request idea" required>
         </div>
-        <textarea id="fb-message" rows="3" placeholder="Write your question or suggestion here..." required></textarea>
+        <textarea id="fb-message" rows="3" placeholder="Write your feedback or lesson request here..." required></textarea>
         <button type="submit" class="submit-btn">Send to jwenglish@outlook.it</button>
       </form>
     </section>
@@ -585,6 +753,13 @@
           <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">website</a>
           <span>|</span>
           <a href="https://wa.me/393515136723" target="_blank" rel="noopener">whatsapp</a>
+          <span>|</span>
+          <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="yt-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>youtube</span>
+          </a>
         </div>
         <div>&copy; 2026 JW Consulting</div>
       </div>
@@ -592,6 +767,37 @@
   </div>
 
   <script>
+    function setDifficulty(isEasy) {
+      document.body.classList.toggle('easy-mode', isEasy);
+      const btn = document.getElementById('levelToggleBtn');
+      if (btn) {
+        btn.textContent = isEasy ? 'Switch to Harder Version' : 'Switch to Easier Version';
+      }
+      const url = new URL(window.location.href);
+      if (isEasy) {
+        url.searchParams.set('level', 'easy');
+      } else {
+        url.searchParams.delete('level');
+      }
+      window.history.replaceState({}, '', url);
+    }
+
+    function toggleDifficulty() {
+      const isCurrentlyEasy = document.body.classList.contains('easy-mode');
+      setDifficulty(!isCurrentlyEasy);
+    }
+
+    function selectEasyLevel(e, page) {
+      if (window.location.pathname.endsWith(page)) {
+        e.preventDefault();
+        setDifficulty(true);
+      }
+    }
+
+    if (new URLSearchParams(window.location.search).get('level') === 'easy') {
+      setDifficulty(true);
+    }
+
     function speakWord(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -602,7 +808,10 @@
     }
 
     function readArticle() {
-      const text = document.getElementById('reading-text').innerText;
+      const activeContainer = document.body.classList.contains('easy-mode')
+        ? document.querySelector('#reading-text .easy-only')
+        : document.querySelector('#reading-text .hard-only');
+      const text = activeContainer ? activeContainer.innerText : document.getElementById('reading-text').innerText;
       speakWord(text);
     }
 
@@ -620,7 +829,7 @@
       const name = document.getElementById('fb-name').value.trim() || 'Student';
       const topic = document.getElementById('fb-topic').value.trim();
       const message = document.getElementById('fb-message').value.trim();
-      const subject = encodeURIComponent('Lesson Question / Idea: ' + topic);
+      const subject = encodeURIComponent('Feedback / Lesson Request: ' + topic);
       const body = encodeURIComponent('From: ' + name + '\nPage: Wrong William, Right Pint (beer.html)\n\n' + message);
       window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
     }

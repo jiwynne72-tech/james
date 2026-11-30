@@ -55,6 +55,15 @@
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(148, 163, 184, 0.14);
     }
+    .easy-only {
+      display: none;
+    }
+    body.easy-mode .easy-only {
+      display: block;
+    }
+    body.easy-mode .hard-only {
+      display: none;
+    }
     tr.row-highlight-pagan {
       background-color: rgba(245, 158, 11, 0.14) !important;
       border-left: 3px solid #f59e0b;
@@ -106,7 +115,24 @@
     <span id="toast-message">Audio playback started</span>
   </div>
 
-  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-5xl px-4 py-7 sm:px-6 lg:px-8">
+
+    <!-- TOP UTILITY BAR -->
+    <div class="glass-card mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
+      <a href="index.html" class="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/30 bg-sky-400/15 px-3 py-1.5 text-xs font-bold text-sky-300 transition hover:bg-sky-400/25">
+        &larr; Home (index.html)
+      </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Easier Versions:</span>
+        <a href="spell_pron.html?level=easy" class="rounded-full border border-slate-600/80 bg-slate-800/70 px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-300">1. Spelling &amp; Pronunciation</a>
+        <a href="deja_vu.html?level=easy" class="rounded-full border border-slate-600/80 bg-slate-800/70 px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-300">2. Déjà Vu</a>
+        <a href="days_planets.html?level=easy" onclick="selectEasyLevel(event, 'days_planets.html')" class="rounded-full border border-emerald-400 bg-emerald-400/20 px-3 py-1 text-xs font-semibold text-emerald-200 transition">3. Days &amp; Planets</a>
+        <a href="beer.html?level=easy" class="rounded-full border border-slate-600/80 bg-slate-800/70 px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-emerald-400 hover:text-emerald-300">4. Beer &amp; Gin</a>
+        <button type="button" id="levelToggleBtn" onclick="toggleDifficulty()" class="rounded-full border border-amber-400/50 bg-amber-400/15 px-3.5 py-1 text-xs font-bold text-amber-300 transition hover:bg-amber-400/25">
+          Switch to Easier Version
+        </button>
+      </div>
+    </div>
 
     <!-- HEADER -->
     <header class="glass-card mb-6 rounded-3xl p-6 sm:p-8">
@@ -136,7 +162,7 @@
       <a href="#verbs" class="rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">4. Key Verbs</a>
       <a href="#quiz" class="rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">5. Comprehension Test</a>
       <a href="#further-reading" class="rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">6. Further Reading</a>
-      <a href="#feedback" class="rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">7. Ask a Question</a>
+      <a href="#feedback" class="rounded-xl border border-slate-700/80 bg-slate-800/60 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300">7. Feedback / Request Lessons</a>
     </nav>
 
     <!-- 1. READING SECTION -->
@@ -145,16 +171,33 @@
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Section 01 &bull; Reading</span>
         <h2 class="mt-1 text-2xl font-bold text-white">Why Seven Days, and Why Does Sunday Come First?</h2>
       </div>
+      <div class="easy-only mb-4 rounded-xl border border-emerald-400/35 bg-emerald-400/15 px-4 py-2.5 text-xs text-emerald-100 sm:text-sm">
+        <strong>Easier Reading Mode Active:</strong> Shorter, clearer sentences with key ideas highlighted. Click <em>Switch to Harder Version</em> above at any time to return to the full text.
+      </div>
       <div id="reading-passage" class="space-y-4 text-sm leading-relaxed text-slate-200 sm:text-base">
-        <p>
-          In the ancient world, astronomers observed the night sky without telescopes and counted seven "wandering" celestial bodies that moved against the background of fixed stars: the Sun, the Moon, Mars, Mercury, Jupiter, Venus, and Saturn. In Hellenistic Alexandria during the second century BCE, astrologers arranged these seven bodies from slowest to fastest apparent motion and assigned each of the 24 hours of the day to one planet in a repeating cycle. Whichever planet ruled the first hour of the day gave its name to that entire day. Because 24 divided by 7 leaves a remainder of 3, each new day jumped forward three places in the planetary sequence, creating the exact order we still use today, starting with Sunday (<em>dies Solis</em>, the Day of the Sun).
-        </p>
-        <p>
-          Early Rome actually operated on an eight-day market cycle called the <em>nundinae</em>, when farmers traveled into the city to trade goods and hear public announcements. As the Roman Empire expanded across the Mediterranean, both the seven-day planetary week and the seven-day Jewish Sabbath tradition gained popularity. Wall graffiti preserved in Pompeii before the eruption of 79 CE already lists the planetary days of the week. In 321 CE, Emperor Constantine the Great officially standardized the seven-day week across the empire and declared Sunday a day of rest, uniting pagan sun worshippers and early Christians under a shared calendar.
-        </p>
-        <p>
-          When Germanic and Norse peoples adopted the Roman calendar, they translated the Roman gods into their own northern equivalents. Mars became Tiw (Tuesday), Mercury became Woden or Odin (Wednesday), Jupiter became Thor (Thursday), and Venus became Frigg (Friday). Interestingly, English and Italian flipped their cultural choices at the weekend. Italian kept the Roman planetary gods from Monday (<em>Lunedì</em>) through Friday (<em>Venerdì</em>), then switched to Hebrew <em>Sabato</em> (Sabbath) on Saturday and Christian <em>Domenica</em> (<em>dies Dominica</em>, Day of the Lord) on Sunday. English did the exact opposite, keeping the pagan Sun on Sunday and the Roman god Saturn on Saturday.
-        </p>
+        <div class="hard-only space-y-4">
+          <p>
+            In the ancient world, astronomers observed the night sky without telescopes and counted seven "wandering" celestial bodies that moved against the background of fixed stars: the Sun, the Moon, Mars, Mercury, Jupiter, Venus, and Saturn. In Hellenistic Alexandria during the second century BCE, astrologers arranged these seven bodies from slowest to fastest apparent motion and assigned each of the 24 hours of the day to one planet in a repeating cycle. Whichever planet ruled the first hour of the day gave its name to that entire day. Because 24 divided by 7 leaves a remainder of 3, each new day jumped forward three places in the planetary sequence, creating the exact order we still use today, starting with Sunday (<em>dies Solis</em>, the Day of the Sun).
+          </p>
+          <p>
+            Early Rome actually operated on an eight-day market cycle called the <em>nundinae</em>, when farmers traveled into the city to trade goods and hear public announcements. As the Roman Empire expanded across the Mediterranean, both the seven-day planetary week and the seven-day Jewish Sabbath tradition gained popularity. Wall graffiti preserved in Pompeii before the eruption of 79 CE already lists the planetary days of the week. In 321 CE, Emperor Constantine the Great officially standardized the seven-day week across the empire and declared Sunday a day of rest, uniting pagan sun worshippers and early Christians under a shared calendar.
+          </p>
+          <p>
+            When Germanic and Norse peoples adopted the Roman calendar, they translated the Roman gods into their own northern equivalents. Mars became Tiw (Tuesday), Mercury became Woden or Odin (Wednesday), Jupiter became Thor (Thursday), and Venus became Frigg (Friday). Interestingly, English and Italian flipped their cultural choices at the weekend. Italian kept the Roman planetary gods from Monday (<em>Lunedì</em>) through Friday (<em>Venerdì</em>), then switched to Hebrew <em>Sabato</em> (Sabbath) on Saturday and Christian <em>Domenica</em> (<em>dies Dominica</em>, Day of the Lord) on Sunday. English did the exact opposite, keeping the pagan Sun on Sunday and the Roman god Saturn on Saturday.
+          </p>
+        </div>
+
+        <div class="easy-only space-y-4">
+          <p>
+            Long ago, sky-watchers did not have telescopes. They saw seven moving objects in the sky: the Sun, the Moon, Mars, Mercury, Jupiter, Venus, and Saturn. In ancient Alexandria, astrologers gave each of the 24 hours in a day to one of these seven "planets." The planet that ruled the first hour named the whole day. Because 24 divided by 7 leaves 3 left over, each day jumped three steps forward—creating our exact week, starting with <strong>Sunday</strong> (the Day of the Sun).
+          </p>
+          <p>
+            At first, Rome used an eight-day market week called the <em>nundinae</em>. Later, the seven-day week became popular across the Roman Empire. In 321 CE, Emperor Constantine made the seven-day week official for everyone and made Sunday a day of rest.
+          </p>
+          <p>
+            Northern European peoples used the Roman week too, but they replaced Roman gods with their own Norse gods: Tiw (Tuesday), Woden (Wednesday), Thor (Thursday), and Frigg (Friday). On the weekend, English and Italian made opposite choices. Italian kept Roman names from Monday to Friday, then used <em>Sabato</em> (Sabbath) and <em>Domenica</em> (Day of the Lord). English kept the Sun on <strong>Sunday</strong> and the Roman god Saturn on <strong>Saturday</strong>.
+          </p>
+        </div>
       </div>
 
       <!-- Pronunciation & Etymology Spotlights -->
@@ -285,44 +328,62 @@
 
     <!-- 4. KEY VERBS -->
     <section id="verbs" class="glass-card mb-8 rounded-3xl p-6 sm:p-8">
-      <div class="mb-5">
-        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Section 04 &bull; Grammar &amp; Verbs</span>
-        <h2 class="mt-1 text-2xl font-bold text-white">Key Verbs from the Text</h2>
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Section 04 &bull; Grammar &amp; Verbs</span>
+          <h2 class="mt-1 text-2xl font-bold text-white">Key Verbs from the Text</h2>
+        </div>
+        <img src="days-planets-guide.jpg" alt="Days of the week and planets study guide" class="h-16 w-24 rounded-lg border border-slate-600/80 object-cover shadow-lg">
       </div>
       <div class="overflow-x-auto rounded-2xl border border-slate-700/70">
         <table class="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
             <tr class="border-b border-slate-700/80 bg-slate-900/90 text-xs font-bold uppercase tracking-wider text-amber-300">
-              <th class="px-4 py-3">Verb (Base / Past / Participle)</th>
-              <th class="px-4 py-3">Meaning in Context</th>
-              <th class="px-4 py-3">Example Sentence</th>
+              <th class="px-4 py-3">Verb &amp; Forms</th>
+              <th class="px-4 py-3">Clear Meaning (How It Works)</th>
+              <th class="px-4 py-3">Example in Context</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-800/80 bg-slate-900/40">
             <tr>
-              <td class="px-4 py-3 font-semibold text-white">assign / assigned / assigned <button type="button" onclick="speakWord('assign')" class="ml-1 text-xs text-sky-300">&#128266;</button></td>
-              <td class="px-4 py-3 text-slate-300">To allocate or give a specific role, task, or name to someone or something.</td>
-              <td class="px-4 py-3 text-slate-300">Astrologers <strong>assigned</strong> each hour of the day to a different planet.</td>
+              <td class="px-4 py-3.5">
+                <span class="font-semibold text-white">assign</span> <button type="button" onclick="speakWord('assign')" class="ml-1 text-xs text-sky-300">&#128266;</button>
+                <span class="mt-1 block text-xs font-medium text-amber-300">Past: assigned &bull; Participle: assigned (regular)</span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-300"><strong class="text-white">To give a specific job, role, or name to something.</strong> Often used with <em>to</em> (e.g., <em>assign X to Y</em>).</td>
+              <td class="px-4 py-3.5 text-slate-300">Astrologers <strong>assigned</strong> each hour of the day to a different planet.</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-white">adopt / adopted / adopted <button type="button" onclick="speakWord('adopt')" class="ml-1 text-xs text-sky-300">&#128266;</button></td>
-              <td class="px-4 py-3 text-slate-300">To take up, accept, and start using an idea, system, or custom.</td>
-              <td class="px-4 py-3 text-slate-300">Germanic tribes <strong>adopted</strong> the Roman seven-day calendar.</td>
+              <td class="px-4 py-3.5">
+                <span class="font-semibold text-white">adopt</span> <button type="button" onclick="speakWord('adopt')" class="ml-1 text-xs text-sky-300">&#128266;</button>
+                <span class="mt-1 block text-xs font-medium text-amber-300">Past: adopted &bull; Participle: adopted (regular)</span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-300"><strong class="text-white">To take up and start using a new system, custom, or idea.</strong> Shows a group accepting something from outside.</td>
+              <td class="px-4 py-3.5 text-slate-300">Germanic tribes <strong>adopted</strong> the Roman seven-day calendar.</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-white">standardize / standardized / standardized <button type="button" onclick="speakWord('standardize')" class="ml-1 text-xs text-sky-300">&#128266;</button></td>
-              <td class="px-4 py-3 text-slate-300">To make things uniform so that everyone follows the same official system.</td>
-              <td class="px-4 py-3 text-slate-300">Emperor Constantine <strong>standardized</strong> the seven-day week in 321 CE.</td>
+              <td class="px-4 py-3.5">
+                <span class="font-semibold text-white">standardize</span> <button type="button" onclick="speakWord('standardize')" class="ml-1 text-xs text-sky-300">&#128266;</button>
+                <span class="mt-1 block text-xs font-medium text-amber-300">Past: standardized &bull; Participle: standardized (regular)</span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-300"><strong class="text-white">To make a rule or system the same for everyone.</strong> Removes local differences so the whole group matches.</td>
+              <td class="px-4 py-3.5 text-slate-300">Emperor Constantine <strong>standardized</strong> the seven-day week in 321 CE.</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-white">declare / declared / declared <button type="button" onclick="speakWord('declare')" class="ml-1 text-xs text-sky-300">&#128266;</button></td>
-              <td class="px-4 py-3 text-slate-300">To announce something officially or formally in public.</td>
-              <td class="px-4 py-3 text-slate-300">He <strong>declared</strong> Sunday an official day of rest across the empire.</td>
+              <td class="px-4 py-3.5">
+                <span class="font-semibold text-white">declare</span> <button type="button" onclick="speakWord('declare')" class="ml-1 text-xs text-sky-300">&#128266;</button>
+                <span class="mt-1 block text-xs font-medium text-amber-300">Past: declared &bull; Participle: declared (regular)</span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-300"><strong class="text-white">To announce something officially and publicly.</strong> Stronger and more formal than simply <em>say</em>.</td>
+              <td class="px-4 py-3.5 text-slate-300">He <strong>declared</strong> Sunday an official day of rest across the empire.</td>
             </tr>
             <tr>
-              <td class="px-4 py-3 font-semibold text-white">preserve / preserved / preserved <button type="button" onclick="speakWord('preserve')" class="ml-1 text-xs text-sky-300">&#128266;</button></td>
-              <td class="px-4 py-3 text-slate-300">To keep something intact or unchanged over a long period of time.</td>
-              <td class="px-4 py-3 text-slate-300">English <strong>preserved</strong> the Roman god Saturn in Saturday.</td>
+              <td class="px-4 py-3.5">
+                <span class="font-semibold text-white">preserve</span> <button type="button" onclick="speakWord('preserve')" class="ml-1 text-xs text-sky-300">&#128266;</button>
+                <span class="mt-1 block text-xs font-medium text-amber-300">Past: preserved &bull; Participle: preserved (regular)</span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-300"><strong class="text-white">To keep something alive or unchanged over a long time.</strong> Protects old names, traditions, or objects from disappearing.</td>
+              <td class="px-4 py-3.5 text-slate-300">English <strong>preserved</strong> the Roman god Saturn in Saturday.</td>
             </tr>
           </tbody>
         </table>
@@ -398,19 +459,19 @@
       </ul>
     </section>
 
-    <!-- 7. FEEDBACK FORM -->
+    <!-- 7. FEEDBACK / REQUEST LESSONS FORM -->
     <section id="feedback" class="glass-card mb-8 rounded-3xl p-6 sm:p-8">
       <div class="mb-4">
         <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Section 07 &bull; Your Voice</span>
-        <h2 class="mt-1 text-2xl font-bold text-white">Questions or Future Lesson Ideas?</h2>
-        <p class="mt-1 text-sm text-slate-300">Ask a question about today's lesson or suggest a topic for a future video and study guide.</p>
+        <h2 class="mt-1 text-2xl font-bold text-white">Feedback / Request Lessons</h2>
+        <p class="mt-1 text-sm text-slate-300">Share feedback about today's lesson or request a topic for a future video and study guide.</p>
       </div>
       <form onsubmit="sendFeedback(event)" class="space-y-3">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <input type="text" id="fb-name" placeholder="Your name (optional)" class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
-          <input type="text" id="fb-topic" placeholder="Subject or video topic idea" required class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
+          <input type="text" id="fb-topic" placeholder="Subject or lesson request idea" required class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none">
         </div>
-        <textarea id="fb-message" rows="3" placeholder="Write your question or suggestion here..." required class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
+        <textarea id="fb-message" rows="3" placeholder="Write your feedback or lesson request here..." required class="w-full rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"></textarea>
         <button type="submit" class="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-amber-400">
           Send to jwenglish@outlook.it
         </button>
@@ -429,6 +490,13 @@
           <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="text-sky-400 hover:underline">website</a>
           <span class="text-slate-600">|</span>
           <a href="https://wa.me/393515136723" target="_blank" rel="noopener" class="text-sky-400 hover:underline">whatsapp</a>
+          <span class="text-slate-600">|</span>
+          <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-sky-400 hover:underline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>youtube</span>
+          </a>
         </div>
         <p class="text-slate-500">&copy; 2026 JW Consulting</p>
       </div>
@@ -437,6 +505,37 @@
   </div>
 
   <script>
+    function setDifficulty(isEasy) {
+      document.body.classList.toggle('easy-mode', isEasy);
+      const btn = document.getElementById('levelToggleBtn');
+      if (btn) {
+        btn.textContent = isEasy ? 'Switch to Harder Version' : 'Switch to Easier Version';
+      }
+      const url = new URL(window.location.href);
+      if (isEasy) {
+        url.searchParams.set('level', 'easy');
+      } else {
+        url.searchParams.delete('level');
+      }
+      window.history.replaceState({}, '', url);
+    }
+
+    function toggleDifficulty() {
+      const isCurrentlyEasy = document.body.classList.contains('easy-mode');
+      setDifficulty(!isCurrentlyEasy);
+    }
+
+    function selectEasyLevel(e, page) {
+      if (window.location.pathname.endsWith(page)) {
+        e.preventDefault();
+        setDifficulty(true);
+      }
+    }
+
+    if (new URLSearchParams(window.location.search).get('level') === 'easy') {
+      setDifficulty(true);
+    }
+
     const daysData = [
       {
         dayNum: 'Day 1',
@@ -554,7 +653,10 @@
     }
 
     function readPassage() {
-      const text = document.getElementById('reading-passage').innerText;
+      const activeContainer = document.body.classList.contains('easy-mode')
+        ? document.querySelector('#reading-passage .easy-only')
+        : document.querySelector('#reading-passage .hard-only');
+      const text = activeContainer ? activeContainer.innerText : document.getElementById('reading-passage').innerText;
       speakWord(text);
       showToast('Reading passage aloud...');
     }
@@ -621,7 +723,7 @@
       const name = document.getElementById('fb-name').value.trim() || 'Student';
       const topic = document.getElementById('fb-topic').value.trim();
       const message = document.getElementById('fb-message').value.trim();
-      const subject = encodeURIComponent('Lesson Question / Idea: ' + topic);
+      const subject = encodeURIComponent('Feedback / Lesson Request: ' + topic);
       const body = encodeURIComponent('From: ' + name + '\nPage: Days of the Week (days_planets.html)\n\n' + message);
       window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
     }
