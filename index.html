@@ -4,286 +4,225 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JW English | James Wynne - Think. Learn. Apply.</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Inter & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
-<script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
+    <meta name="theme-color" content="#06110D">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./jw_trans.png">
+    <link rel="apple-touch-icon" href="./jw_trans.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="JW English">
 
-<!-- Inside <head> -->
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./jw_trans.png">
-<link rel="apple-touch-icon" href="./jw_trans.png">
-    
-<!-- iOS / Safari PWA support -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="James">
-<link rel="apple-touch-icon" href="./jw_trans.png">
-
-    
-<script>
-window.addEventListener("load", function(){
-    window.cookieconsent.initialise({
-        "palette": {
-            "popup": { "background": "#101b2d", "text": "#ffffff" },
-            "button": { "background": "#d4af37", "text": "#0a111e" }
-        },
-        "theme": "classic",
-        "content": {
-            "message": "This website uses cookies to ensure you get the best experience.",
-            "dismiss": "Got it!",
-            "link": "Learn more"
-        }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/cookieconsent@3/build/cookieconsent.min.js"></script>
+    <script>
+    window.addEventListener("load", function(){
+        window.cookieconsent.initialise({
+            "palette": {
+                "popup": { "background": "#0C1F18", "text": "#ECFDF5" },
+                "button": { "background": "#10B981", "text": "#052E16" }
+            },
+            "theme": "classic",
+            "content": {
+                "message": "This website uses cookies to ensure you get the best experience.",
+                "dismiss": "Got it!",
+                "link": "Learn more"
+            }
+        });
     });
-});
-</script>
-    
+    </script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            800: '#101b2d',
-                            900: '#0a111e',
-                            950: '#060a12',
+                        forest: {
+                            950: '#06110D',
+                            900: '#0A1A14',
+                            800: '#0F261D',
+                            700: '#16362A',
                         },
-                        gold: {
-                            300: '#f3e5ab',
-                            400: '#e5c158',
-                            500: '#d4af37',
-                            600: '#b38f24',
+                        sage: {
+                            DEFAULT: '#34D399',
+                            bright: '#6EE7B7',
+                            muted: '#A7F3D0',
+                            dark: '#059669',
                         },
-                        brand: {
-                            dark: '#0a111e',
-                            accent: '#1e3a8a',
-                            gold: '#d4af37',
-                            goldHover: '#c49f27'
-                        }
+                        amberleaf: '#FBBF24',
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
                     }
                 }
             }
         }
     </script>
+
     <style>
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b38f24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        @keyframes slowDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(24px, -18px) scale(1.06); }
         }
-        .card-glass {
-            background: rgba(16, 27, 45, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.25);
+        .ambient-orb {
+            animation: slowDrift 14s ease-in-out infinite;
         }
-        .card-glass:hover {
-            border-color: rgba(212, 175, 55, 0.6);
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .forest-card {
+            background: rgba(12, 31, 24, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 211, 153, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .forest-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(52, 211, 153, 0.42);
+            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.65);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ambient-orb { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .forest-card { transition: none; }
         }
     </style>
 </head>
-<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-brand-gold selection:text-navy-950 min-h-screen flex flex-col">
+<body class="bg-forest-950 text-emerald-50 font-sans antialiased selection:bg-sage selection:text-forest-950 min-h-screen flex flex-col">
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="sticky top-0 z-50 bg-forest-950/90 backdrop-blur-md border-b border-emerald-900/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Logo Asset -->
+                <!-- Brand -->
                 <a href="#" class="flex items-center gap-3 group">
                     <img src="./my logo en_2.png" 
                          onerror="this.onerror=null; this.src='./my logo en2.png';" 
                          alt="JW English Lessons Logo" 
-                         class="h-14 w-auto object-contain transition-transform group-hover:scale-105" />
-                    <div class="hidden sm:flex flex-col">
-                        <span class="font-serif text-lg font-bold text-white group-hover:text-brand-gold transition-colors">
-                            JW ENGLISH
-                        </span>
-                        <span class="text-[10px] tracking-widest text-brand-gold uppercase font-semibold">
-                            Lessons & Method
-                        </span>
+                         class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg font-bold text-white tracking-tight group-hover:text-sage transition-colors">JW English</span>
+                        <span class="text-[11px] text-sage-muted/80 font-medium">James Wynne</span>
                     </div>
                 </a>
 
-                <!-- Desktop Menu (Streamlined with Dropdown) -->
-                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                    <a href="#about" class="text-slate-300 hover:text-brand-gold transition-colors">About James</a>
-                    <a href="#method" class="text-slate-300 hover:text-brand-gold transition-colors">Methodology</a>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-emerald-100/80">
+                    <a href="#method" class="hover:text-sage transition-colors">Method</a>
+                    <a href="#tools" class="hover:text-sage transition-colors">App &amp; Book</a>
+                    <a href="resources.html" class="hover:text-sage transition-colors">Videos &amp; Worksheets</a>
+                    <a href="vlog.html" class="hover:text-sage transition-colors">Vlog</a>
+                    <a href="#about" class="hover:text-sage transition-colors">About</a>
+                    <a href="#contact" class="hover:text-sage transition-colors">Contact</a>
+                </nav>
 
-                    <!-- Resources & Tools Dropdown -->
-                    <div class="relative group" id="desktop-dropdown">
-                        <button type="button" id="dropdown-btn" class="flex items-center gap-1.5 text-slate-300 hover:text-brand-gold transition-colors py-2 focus:outline-none">
-                            <span>Learning & Tools</span>
-                            <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
-                        </button>
-                        
-                        <div id="dropdown-menu" class="absolute left-0 mt-1 w-56 rounded-xl bg-navy-900 border border-slate-700/90 shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
-                            <a href="#app" class="flex items-center gap-3 px-4 py-2.5 text-slate-200 hover:bg-slate-800 hover:text-brand-gold transition-colors">
-                                <i class="fa-solid fa-gamepad text-brand-gold w-4 text-center"></i>
-                                <div>
-                                    <div class="font-semibold text-xs">Quiz App</div>
-                                    <div class="text-[10px] text-slate-400">Interactive word games</div>
-                                </div>
-                            </a>
-                            <a href="#book" class="flex items-center gap-3 px-4 py-2.5 text-slate-200 hover:bg-slate-800 hover:text-brand-gold transition-colors">
-                                <i class="fa-solid fa-book text-red-400 w-4 text-center"></i>
-                                <div>
-                                    <div class="font-semibold text-xs">Free Sample Book</div>
-                                    <div class="text-[10px] text-slate-400">PDF coursebook download</div>
-                                </div>
-                            </a>
-                            <div class="my-1 border-t border-slate-800"></div>
-                            <a href="resources.html" class="flex items-center gap-3 px-4 py-2.5 text-slate-200 hover:bg-slate-800 hover:text-brand-gold transition-colors">
-                                <i class="fa-solid fa-video text-sky-400 w-4 text-center"></i>
-                                <div>
-                                    <div class="font-semibold text-xs">Videos & Worksheets</div>
-                                    <div class="text-[10px] text-slate-400">Study guides & lessons</div>
-                                </div>
-                            </a>
-                            <a href="vlog.html" class="flex items-center gap-3 px-4 py-2.5 text-slate-200 hover:bg-slate-800 hover:text-brand-gold transition-colors">
-                                <i class="fa-solid fa-clapperboard text-amber-400 w-4 text-center"></i>
-                                <div>
-                                    <div class="font-semibold text-xs">Vlogs & Musings</div>
-                                    <div class="text-[10px] text-slate-400">Reflections & philosophy</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="h-5 w-px bg-slate-800"></div>
-
-                    <!-- Language Switcher -->
-                    <a href="index_it.html" title="Versione Italiana" aria-label="Versione Italiana" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-700 hover:border-brand-gold transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" class="w-5 h-3.5 rounded-sm shadow-sm">
-                            <rect width="1" height="2" x="0" fill="#009246"/>
-                            <rect width="1" height="2" x="1" fill="#ffffff"/>
-                            <rect width="1" height="2" x="2" fill="#ce2b37"/>
-                        </svg>
-                        <span class="text-xs font-semibold text-slate-300">IT</span>
+                <!-- Right Actions -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="index_it.html" title="Versione Italiana" class="px-2.5 py-1.5 rounded-lg border border-emerald-800/80 bg-forest-800/80 hover:border-sage text-xs font-semibold text-emerald-100 transition-colors">
+                        IT
                     </a>
-
-                    <!-- Share Button -->
-                    <button type="button" onclick="shareWebsite()" title="Share this page" aria-label="Share this page" class="p-2 rounded-lg border border-slate-700 hover:border-brand-gold text-slate-300 hover:text-brand-gold transition-colors">
+                    <button type="button" onclick="shareWebsite()" title="Share page" aria-label="Share page" class="p-2 rounded-lg border border-emerald-800/80 bg-forest-800/80 hover:border-sage text-emerald-200 hover:text-sage transition-colors">
                         <i class="fa-solid fa-share-nodes text-sm"></i>
                     </button>
-
-                    <!-- WhatsApp CTA -->
-                    <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-all shadow-lg shadow-emerald-900/30 flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-sage-dark hover:bg-sage text-white hover:text-forest-950 text-sm font-semibold transition-all inline-flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i>
                         <span>WhatsApp</span>
                     </a>
-                </nav>
+                </div>
 
                 <!-- Mobile Controls -->
                 <div class="flex items-center gap-2 md:hidden">
-                    <button type="button" onclick="shareWebsite()" title="Share this page" aria-label="Share this page" class="p-2 rounded-lg border border-slate-700 text-slate-300 hover:text-brand-gold hover:border-brand-gold transition-colors">
-                        <i class="fa-solid fa-share-nodes text-lg"></i>
-                    </button>
-                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800" aria-label="Toggle Navigation">
-                        <i class="fa-solid fa-bars text-2xl"></i>
+                    <a href="index_it.html" class="px-2.5 py-1.5 rounded-lg border border-emerald-800/80 bg-forest-800 text-xs font-semibold text-emerald-100">IT</a>
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg text-emerald-100 hover:bg-forest-800" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
-            <a href="#about" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">About James</a>
-            <a href="#method" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Methodology</a>
-            
-            <div class="pt-1 pb-1">
-                <div class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-gold/80">Learning & Tools</div>
-                <a href="#app" class="block pl-6 pr-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Quiz App</a>
-                <a href="#book" class="block pl-6 pr-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Free Book</a>
-                <a href="resources.html" class="block pl-6 pr-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Videos & Worksheets</a>
-                <a href="vlog.html" class="block pl-6 pr-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Vlogs & Musings</a>
-            </div>
-
-            <div class="border-t border-slate-800 pt-2">
-                <a href="index_it.html" class="flex items-center gap-2 px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" class="w-5 h-3.5 rounded-sm">
-                        <rect width="1" height="2" x="0" fill="#009246"/>
-                        <rect width="1" height="2" x="1" fill="#ffffff"/>
-                        <rect width="1" height="2" x="2" fill="#ce2b37"/>
-                    </svg>
-                    <span>Versione Italiana</span>
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-900 border-b border-emerald-900/70 px-4 pt-3 pb-6 space-y-2">
+            <a href="#method" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Method</a>
+            <a href="#tools" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">App &amp; Free Book</a>
+            <a href="resources.html" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Videos &amp; Worksheets</a>
+            <a href="vlog.html" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Vlog &amp; Musings</a>
+            <a href="#about" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">About James</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Contact Form</a>
+            <div class="pt-2">
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="block w-full py-3 rounded-lg bg-sage-dark text-white font-semibold text-center">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Message on WhatsApp
                 </a>
             </div>
-            <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="block px-4 py-3 rounded-xl bg-emerald-600 text-white font-bold text-center mt-2">
-                <i class="fa-brands fa-whatsapp mr-2"></i> Contact on WhatsApp
-            </a>
         </div>
     </header>
 
-    <main class="flex-grow pb-4">
-        <!-- Hero Section -->
-        <section class="relative py-16 lg:py-24 overflow-hidden bg-gradient-to-b from-navy-900 via-navy-950 to-navy-950">
-            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-brand-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <main class="flex-grow">
+        <!-- 1. Hero Section -->
+        <section class="relative py-16 lg:py-24 overflow-hidden border-b border-emerald-900/50">
+            <div class="ambient-orb absolute -top-24 right-1/4 w-[420px] h-[420px] rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     
-                    <!-- Hero Text Content -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-brand-gold/40 text-brand-gold text-xs sm:text-sm font-semibold tracking-wide">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                            <span>20+ Years Experience | Linguistics | Teaching & Training | Technical Writer</span>
-                        </div>
-                        
-                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-tight">
-                            JW English Lessons
-                            <span class="block text-2xl sm:text-4xl lg:text-5xl gold-gradient-text mt-2">
-                                Learn, Speak & Think in English
-                            </span>
-                        </h1>
-                        
-                        <p class="text-base sm:text-lg text-slate-300 max-w-2xl font-light leading-relaxed">
-                            Designed for students, working adults, and professionals. Gain real-world language skills through clear, structured building blocks and interactive practice.
+                    <div class="lg:col-span-7 space-y-6">
+                        <p class="text-xs font-bold uppercase tracking-widest text-sage">
+                            20+ Years Experience · Linguistics · Technical Writing &amp; Training
                         </p>
                         
-                        <!-- CTA Buttons -->
-                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
-                            <a href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-brand-gold text-navy-950 font-bold hover:bg-brand-goldHover transition-all transform hover:-translate-y-0.5 shadow-xl shadow-brand-gold/20">
-                                <i class="fa-solid fa-gamepad text-lg"></i>
-                                <span>Try Interactive Quiz App</span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight leading-[1.12]">
+                            Learn, Speak &amp; Think in English.
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-emerald-100/75 max-w-xl leading-relaxed">
+                            Practical English lessons and self-study tools for students, working adults, and professionals. Clear building blocks, zero fluff, and real-world context.
+                        </p>
+                        
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#contact" class="px-6 py-3.5 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-sm font-bold transition-all shadow-lg shadow-emerald-950/50">
+                                Get in Touch
                             </a>
-                            <a href="#book" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-slate-800/90 text-white font-semibold border border-slate-700 hover:bg-slate-700 transition-all">
-                                <i class="fa-solid fa-file-pdf text-red-400 text-lg"></i>
-                                <span>Get Free Sample Book</span>
+                            <a href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-lg forest-card text-emerald-50 text-sm font-semibold inline-flex items-center gap-2">
+                                <i class="fa-solid fa-gamepad text-sage"></i>
+                                <span>Try Quiz App</span>
+                            </a>
+                            <a href="#tools" class="px-4 py-3.5 text-sm font-semibold text-sage-muted hover:text-sage transition-colors">
+                                Free PDF Book &darr;
                             </a>
                         </div>
                     </div>
 
-                    <!-- Hero Profile Image Asset -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative w-full max-w-sm card-glass p-6 rounded-3xl shadow-2xl text-center">
-                            <div class="relative inline-block mb-4">
+                    <!-- Educator Card -->
+                    <div class="lg:col-span-5">
+                        <div class="forest-card rounded-2xl p-6 sm:p-8">
+                            <div class="flex items-center gap-4 mb-5">
                                 <img src="./profile_jw.png" 
-                                     onerror="this.onerror=null; this.src='https://placehold.co/300x300/101b2d/d4af37?text=James+Wynne';" 
-                                     alt="James Wynne Profile" 
-                                     class="w-44 h-44 rounded-full mx-auto object-cover border-4 border-brand-gold shadow-xl" />
-                                <span class="absolute bottom-1 right-2 bg-emerald-500 w-5 h-5 rounded-full border-2 border-navy-900" title="Available for tutoring"></span>
+                                     onerror="this.onerror=null; this.src='https://placehold.co/200x200/0F261D/34D399?text=JW';" 
+                                     alt="James Wynne" 
+                                     class="w-20 h-20 rounded-full object-cover border-2 border-sage/50 shrink-0" />
+                                <div>
+                                    <h2 class="font-serif text-xl font-bold text-white">James Wynne</h2>
+                                    <p class="text-xs text-emerald-100/70 mt-0.5">Educator, Linguist &amp; Technical Writer</p>
+                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-sage bg-emerald-950/90 border border-emerald-700/50 px-2.5 py-0.5 rounded-full mt-2">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span> Online &amp; Ivrea (IT)
+                                    </span>
+                                </div>
                             </div>
-
-                            <h3 class="text-2xl font-serif font-bold text-white">James Wynne</h3>
-                            <p class="text-xs text-brand-gold font-medium uppercase tracking-wider mt-1">Educator, Linguist & Technical Writer</p>
-                            
-                            <p class="text-xs text-slate-300 leading-relaxed italic mt-3 bg-navy-900/80 p-3 rounded-xl border border-slate-800">
+                            <blockquote class="text-sm text-emerald-100/80 italic border-l-2 border-sage pl-4 leading-relaxed">
                                 "In language learning, context is king. Focus on what you understand, build step by step, and start speaking with confidence."
-                            </p>
+                            </blockquote>
                         </div>
                     </div>
 
@@ -291,315 +230,277 @@ window.addEventListener("load", function(){
             </div>
         </section>
 
-        <!-- Time to Quiz App Section -->
-        <section id="app" class="py-20 bg-navy-900 border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-gold/10 text-brand-gold text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-solid fa-mobile-screen-button"></i>
-                        Interactive Free App Suite!
-                    </div>
-                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">
-                        Time to Quiz: <span class="gold-gradient-text">English Games</span>
-                    </h2>
-                    <p class="text-slate-300 text-base">
-                        Gamified learning designed for vocabulary building, intuition, and logical deduction.
+        <!-- 2. Methodology Section -->
+        <section id="method" class="py-16 lg:py-20 bg-forest-900/60 border-b border-emerald-900/50 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-2">Pedagogical Framework</p>
+                    <h2 class="text-3xl font-serif font-bold text-white">How Adults Learn English</h2>
+                    <p class="text-emerald-100/75 text-sm sm:text-base mt-3 leading-relaxed">
+                        Adults do not absorb languages instinctively like children. Progress comes from leveraging life experience, pattern recognition, and structured context.
                     </p>
                 </div>
 
-                <!-- App Mockup Image Asset Banner -->
-                <div class="mb-12 rounded-3xl overflow-hidden border border-brand-gold/30 shadow-2xl bg-navy-950">
-                    <img src="./app_image_2.png" 
-                         onerror="this.onerror=null; this.src='./app_image.png';" 
-                         alt="Time to Quiz App Interface Mockup" 
-                         class="w-full h-auto object-cover hover:scale-[1.01] transition-transform duration-500" />
-                </div>
-
-                <!-- Game Modules Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                    <div class="bg-navy-950 p-5 rounded-2xl border border-slate-800 text-center space-y-2">
-                        <div class="w-10 h-10 rounded-lg bg-indigo-500/10 text-indigo-400 mx-auto flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-border-all"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">The Wall</h4>
-                        <p class="text-xs text-slate-400">Find hidden connections across 16 clues.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-xl forest-card space-y-2.5">
+                        <span class="text-xs font-bold text-sage uppercase tracking-wider">01 · Listening</span>
+                        <h3 class="font-serif text-lg font-bold text-white">Train the Ear</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Listen to authentic songs, news, and short clips. Repeat exposure unlocks rhythm and natural phrasing.
+                        </p>
                     </div>
 
-                    <div class="bg-navy-950 p-5 rounded-2xl border border-slate-800 text-center space-y-2">
-                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 mx-auto flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-diagram-project"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Connections</h4>
-                        <p class="text-xs text-slate-400">Deduce thematic links with minimal hints.</p>
+                    <div class="p-6 rounded-xl forest-card space-y-2.5">
+                        <span class="text-xs font-bold text-sage uppercase tracking-wider">02 · Speaking</span>
+                        <h3 class="font-serif text-lg font-bold text-white">Communicate First</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Practice real conversations early. Focus on getting your message across rather than chasing perfection.
+                        </p>
                     </div>
 
-                    <div class="bg-navy-950 p-5 rounded-2xl border border-slate-800 text-center space-y-2">
-                        <div class="w-10 h-10 rounded-lg bg-amber-500/10 text-amber-400 mx-auto flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-timeline"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Chronology</h4>
-                        <p class="text-xs text-slate-400">Order historical and language milestones.</p>
+                    <div class="p-6 rounded-xl forest-card space-y-2.5">
+                        <span class="text-xs font-bold text-sage uppercase tracking-wider">03 · Reading</span>
+                        <h3 class="font-serif text-lg font-bold text-white">Context Over Rules</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Read context-rich articles and switch your daily devices to English to absorb natural vocabulary effortlessly.
+                        </p>
                     </div>
 
-                    <div class="bg-navy-950 p-5 rounded-2xl border border-slate-800 text-center space-y-2">
-                        <div class="w-10 h-10 rounded-lg bg-rose-500/10 text-rose-400 mx-auto flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-shapes"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">Odd One Out</h4>
-                        <p class="text-xs text-slate-400">Spot grammar and word-class anomalies.</p>
-                    </div>
-
-                    <div class="bg-navy-950 p-5 rounded-2xl border border-slate-800 text-center space-y-2">
-                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 text-purple-400 mx-auto flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-comments"></i>
-                        </div>
-                        <h4 class="font-bold text-white text-base">English Sayings</h4>
-                        <p class="text-xs text-slate-400">Master idioms and real spoken expressions.</p>
+                    <div class="p-6 rounded-xl forest-card space-y-2.5">
+                        <span class="text-xs font-bold text-sage uppercase tracking-wider">04 · Writing</span>
+                        <h3 class="font-serif text-lg font-bold text-white">Find Your Voice</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Work with expressions you actually use in daily life and refine your structure through targeted feedback.
+                        </p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="text-center pt-10">
-                    <a href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-gold text-navy-950 font-bold hover:bg-brand-goldHover transition-all shadow-xl shadow-brand-gold/20">
-                        <span>Launch App Demo</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
+        <!-- 3. Interactive App & Free Book Section -->
+        <section id="tools" class="py-16 lg:py-20 border-b border-emerald-900/50 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                
+                <!-- App Feature -->
+                <div id="app" class="forest-card rounded-2xl p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-6 space-y-4">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-sage bg-emerald-950/90 border border-emerald-700/50 px-3 py-1 rounded-md">
+                                Interactive Web App
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">
+                                Time to Quiz: English Games
+                            </h2>
+                            <p class="text-sm sm:text-base text-emerald-100/75 leading-relaxed">
+                                Five word and logic puzzles built to sharpen vocabulary, intuition, and lateral thinking:
+                            </p>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-emerald-50 pt-1">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sage text-xs"></i> <strong>The Wall:</strong> 16-clue grid links</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sage text-xs"></i> <strong>Connections:</strong> Thematic deduction</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sage text-xs"></i> <strong>Chronology:</strong> Timeline ordering</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sage text-xs"></i> <strong>Odd One Out:</strong> Spot the anomaly</li>
+                                <li class="flex items-center gap-2 sm:col-span-2"><i class="fa-solid fa-check text-sage text-xs"></i> <strong>English Sayings:</strong> Everyday idioms in context</li>
+                            </ul>
+                            <div class="pt-3">
+                                <a href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-sm font-bold transition-colors">
+                                    <span>Launch Quiz Demo</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <img src="./app_image_2.png" 
+                                 onerror="this.onerror=null; this.src='./app_image.png';" 
+                                 alt="Time to Quiz App Preview" 
+                                 class="w-full h-auto rounded-xl border border-emerald-800/70 shadow-lg" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Free Sample Book -->
+                <div id="book" class="forest-card rounded-2xl p-6 sm:p-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-4 flex justify-center">
+                            <img src="./building.jpeg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x550/0F261D/34D399?text=The+Building+Blocks+of+English';" 
+                                 alt="The Building Blocks of English Book Cover" 
+                                 class="w-full max-w-[260px] h-auto rounded-xl border border-emerald-800/70 shadow-xl" />
+                        </div>
+                        <div class="lg:col-span-8 space-y-4">
+                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-amberleaf bg-amber-950/60 border border-amber-700/40 px-3 py-1 rounded-md">
+                                Free PDF Coursebook Sample
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">
+                                The Building Blocks of English
+                            </h2>
+                            <p class="text-sm sm:text-base text-emerald-100/75 leading-relaxed">
+                                A structured compendium of essential English with clear explanations and exercises. This free sample covers key units from Levels 1 &amp; 2, including core verbs (<em>Be, Have, Do, Go</em>), real-world Present Perfect usage, and the 70% text reduction method for faster reading comprehension.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <a href="./2026 BLOCKS 1_2_SAMPLE.pdf" download target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sage-dark hover:bg-sage text-white hover:text-forest-950 text-sm font-semibold transition-colors">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                    <span>Download Free Sample (PDF)</span>
+                                </a>
+                                <a href="resources.html" class="text-sm font-semibold text-sage hover:underline">
+                                    Browse Videos &amp; Worksheets &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
         </section>
 
-        <!-- Free Sample Book Section -->
-        <section id="book" class="py-20 bg-navy-950 border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- 4. About & Featured Video -->
+        <section id="about" class="py-16 lg:py-20 bg-forest-900/60 border-b border-emerald-900/50 reveal">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                     
-                    <!-- Book Cover Image Asset -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="relative group max-w-sm">
-                            <div class="absolute -inset-1 bg-gradient-to-r from-brand-gold to-amber-600 rounded-2xl blur opacity-30 group-hover:opacity-70 transition duration-500"></div>
-                            <img src="./building.jpeg" 
-                                 onerror="this.onerror=null; this.src='https://placehold.co/400x550/101b2d/d4af37?text=The+Building+Blocks+of+English';" 
-                                 alt="The Building Blocks of English Book Cover" 
-                                 class="relative rounded-xl border-2 border-brand-gold/40 shadow-2xl object-cover w-full h-auto" />
+                    <!-- Bio -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <p class="text-xs font-bold uppercase tracking-widest text-sage">About the Educator</p>
+                        <h2 class="text-3xl font-serif font-bold text-white">Plain English, Built on Precision</h2>
+                        <p class="text-sm sm:text-base text-emerald-100/75 leading-relaxed">
+                            Born in Manchester, an adopted Londoner, and now based in Ivrea, Italy, I have spent over twenty years working with the English language as an educator, linguist, and Senior Technical Writer across Fintech, MedTech, and Cybersecurity.
+                        </p>
+                        <p class="text-sm sm:text-base text-emerald-100/75 leading-relaxed">
+                            My background in Simplified Technical English (ASD-STE100) and ISO regulatory documentation directly shapes how I teach: strip away unnecessary jargon, establish a clear rhythm, and give learners practical tools they can use immediately.
+                        </p>
+                    </div>
+
+                    <!-- Featured Video -->
+                    <div class="lg:col-span-6 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-widest text-sage-muted/80">Featured Introduction</span>
+                            <a href="resources.html" class="text-xs font-semibold text-sage hover:underline">More Videos &rarr;</a>
+                        </div>
+                        <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-emerald-800/70 bg-forest-950 shadow-lg">
+                            <iframe class="absolute top-0 left-0 w-full h-full" 
+                                    src="https://www.youtube-nocookie.com/embed/OxYK1fevDNs?start=5" 
+                                    title="JW English Video" 
+                                    frameborder="0" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen>
+                            </iframe>
                         </div>
                     </div>
 
-                    <!-- Book Information -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/10 text-red-400 text-xs font-semibold uppercase tracking-wider">
-                            <i class="fa-solid fa-book text-sm"></i>
-                            Free Sample PDF Coursebook
-                        </div>
-                        
-                        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">
-                            The Building Blocks of English
-                        </h2>
-                        
-                        <p class="text-brand-gold font-medium text-lg">
-                            A Compendium of the Elements of English with Clear Explanations and Exercises
-                        </p>
+                </div>
+            </div>
+        </section>
 
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                            Designed specifically to enhance language acquisition for everyone, from students of all ages to working adults and professionals. This sample edition includes key units from Levels 1 & 2, covering essential verbs (<em>Be, Have, Do, Go</em>), Present Perfect usage in real life, listening strategies, and context-building frameworks.
+        <!-- 5. Contact Form Section -->
+        <section id="contact" class="py-16 lg:py-20 reveal">
+            <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="forest-card rounded-2xl p-6 sm:p-8">
+                    <div class="mb-5">
+                        <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Contact</p>
+                        <h2 class="text-2xl font-serif font-bold text-white">Send a Message</h2>
+                        <p class="text-xs sm:text-sm text-emerald-100/70 mt-1">
+                            Direct message to <span class="font-medium text-sage">jwenglish@outlook.it</span>.
                         </p>
+                    </div>
 
-                        <div class="bg-navy-900 p-5 rounded-xl border border-slate-800 space-y-3">
-                            <h4 class="font-bold text-white text-sm">What's Inside the Sample:</h4>
-                            <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
-                                <li class="flex items-center gap-2">
-                                    <i class="fa-solid fa-check text-brand-gold"></i>
-                                    <span>Dual EN/IT contextual advice for Italian adult learners</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <i class="fa-solid fa-check text-brand-gold"></i>
-                                    <span>Targeted practice exercises & video references</span>
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <i class="fa-solid fa-check text-brand-gold"></i>
-                                    <span>The 70% text reduction method to focus on core meaning</span>
-                                </li>
-                            </ul>
+                    <form id="contact-form" class="space-y-3.5">
+                        <div>
+                            <label for="sender-name" class="block text-xs font-semibold text-emerald-100 mb-1">Name</label>
+                            <input type="text" id="sender-name" name="name" required placeholder="Your name"
+                                   class="w-full px-3.5 py-2.5 rounded-lg bg-forest-950/90 border border-emerald-800/80 text-sm text-white placeholder-emerald-200/30 focus:outline-none focus:border-sage transition-colors" />
                         </div>
 
                         <div>
-                            <a href="./2026 BLOCKS 1_2_SAMPLE.pdf" download target="_blank" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition-all shadow-lg shadow-red-900/30">
-                                <i class="fa-solid fa-file-pdf text-xl"></i>
-                                <span>Download Free Book Sample (PDF)</span>
-                            </a>
+                            <label for="sender-email" class="block text-xs font-semibold text-emerald-100 mb-1">Email</label>
+                            <input type="email" id="sender-email" name="email" required placeholder="you@example.com"
+                                   class="w-full px-3.5 py-2.5 rounded-lg bg-forest-950/90 border border-emerald-800/80 text-sm text-white placeholder-emerald-200/30 focus:outline-none focus:border-sage transition-colors" />
                         </div>
-                    </div>
 
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold text-emerald-100 mb-1">Message</label>
+                            <textarea id="sender-message" name="message" rows="3" required placeholder="How can I help?"
+                                      class="w-full px-3.5 py-2.5 rounded-lg bg-forest-950/90 border border-emerald-800/80 text-sm text-white placeholder-emerald-200/30 focus:outline-none focus:border-sage transition-colors"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-3 pt-1">
+                            <button type="submit" class="px-5 py-2.5 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-sm font-bold transition-colors inline-flex items-center gap-2">
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                                <span>Send</span>
+                            </button>
+                            <button type="button" onclick="copyEmailAddress()" class="text-xs text-emerald-200/60 hover:text-sage underline transition-colors">
+                                Copy email
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </section>
-
-        <!-- Methodology Section -->
-        <section id="method" class="py-20 bg-navy-900 border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
-                    <h2 class="text-xs font-semibold uppercase tracking-widest text-brand-gold">Pedagogical Framework</h2>
-                    <h3 class="text-3xl sm:text-4xl font-serif font-bold text-white">How Adults Learn English</h3>
-                    <p class="text-slate-300 text-sm sm:text-base">
-                        Adults do not learn intrinsically like children. We succeed by using our life experience, deduction, and structured context.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="card-glass p-6 rounded-2xl space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center text-2xl font-bold">
-                            <i class="fa-solid fa-ear-listen"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white font-serif">1. Listening</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Expose yourself to authentic English songs, news, and short audio clips. Re-listen multiple times to unlock deeper comprehension.
-                        </p>
-                    </div>
-
-                    <div class="card-glass p-6 rounded-2xl space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center text-2xl font-bold">
-                            <i class="fa-solid fa-comments"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white font-serif">2. Speaking</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Practice with real conversations. Focus on getting your message across rather than worrying about minor mistakes.
-                        </p>
-                    </div>
-
-                    <div class="card-glass p-6 rounded-2xl space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center text-2xl font-bold">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white font-serif">3. Reading</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Read articles and context-rich materials. Switch device language settings to build natural everyday vocabulary.
-                        </p>
-                    </div>
-
-                    <div class="card-glass p-6 rounded-2xl space-y-3">
-                        <div class="w-12 h-12 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center text-2xl font-bold">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                        </div>
-                        <h4 class="text-lg font-bold text-white font-serif">4. Writing</h4>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Translate expressions you frequently use to express your true voice, participate in interactive blogs, and practice daily.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- About Educator Section -->
-        <section id="about" class="py-20 bg-navy-950 border-t border-slate-800">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 card-glass p-8 sm:p-12 rounded-3xl">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                    
-                    <div class="md:col-span-4 text-center">
-                        <img src="./profile_jw.png" 
-                             onerror="this.onerror=null; this.src='https://placehold.co/250x250/101b2d/d4af37?text=James+Wynne';" 
-                             alt="James Wynne" 
-                             class="w-40 h-40 rounded-full mx-auto object-cover border-4 border-brand-gold shadow-xl mb-4" />
-                        <h3 class="text-xl font-bold text-white">James Wynne</h3>
-                        <p class="text-xs text-brand-gold font-medium">Manchester born • Adopted Londoner • Italy</p>
-                    </div>
-
-                    <div class="md:col-span-8 space-y-4">
-                        <h3 class="text-2xl font-serif font-bold text-white">Here I Am - Ready to Help</h3>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            For over two decades, I have been deeply involved in the English language as an educator, linguist, and Senior Technical Writer across Fintech, MedTech, and Cybersecurity sectors.
-                        </p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            My background in technical communication standards (Simplified Technical English, ISO/GxP regulatory writing) informs my teaching methodology: eliminating ambiguity, establishing clear rhythm, and delivering essential building blocks.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- YouTube Video Showcase Section -->
-        <section class="py-16 bg-navy-950 border-t border-slate-800">
-            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-                <div class="space-y-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/10 text-red-400 text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-brands fa-youtube text-sm"></i>
-                        Featured Video
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl font-serif font-bold text-white">Watch & Listen</h3>
-                    <p class="text-slate-300 text-sm">
-                        Get a quick preview of the learning experience and teaching style.<br>
-                        For more videos, worksheets, and vlogs, check our resources and vlog pages.
-                    </p>
-                </div>
-
-                <!-- Responsive Embedded Video Container -->
-                <div class="relative w-full aspect-video rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-navy-900">
-                    <iframe class="absolute top-0 left-0 w-full h-full" 
-                            src="https://www.youtube-nocookie.com/embed/OxYK1fevDNs?start=5" 
-                            title="JW English Video" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-        </section>
-
     </main>
 
-   <!-- Sticky Footer -->
-    <footer class="sticky bottom-0 z-40 bg-navy-950/95 backdrop-blur-md border-t border-slate-800 py-3">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
-            <img src="./my logo en_2.png" 
-                 onerror="this.onerror=null; this.src='./my logo en2.png';" 
-                 alt="JW English Lessons Logo" 
-                 class="h-7 w-auto opacity-85" />
-            <div class="text-xs text-slate-400 flex flex-wrap items-center justify-center gap-2">
-                <a href="mailto:jwenglish@outlook.it" class="hover:text-brand-gold transition-colors">email</a>
-                <span class="text-slate-600">|</span>
-                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors">website</a>
-                <span class="text-slate-600">|</span>
-                <a href="https://wa.me/00393515316723" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-whatsapp text-emerald-500"></i>
-                    <span>whatsapp</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-youtube text-red-500"></i>
-                    <span>youtube</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-facebook text-blue-500"></i>
-                    <span>facebook</span>
-                </a>
+    <!-- Footer -->
+    <footer class="bg-forest-950 border-t border-emerald-900/60 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="./my logo en_2.png" 
+                     onerror="this.onerror=null; this.src='./my logo en2.png';" 
+                     alt="JW English Lessons Logo" 
+                     class="h-8 w-auto" />
+                <span class="text-xs text-emerald-100/60">&copy; 2026 James Wynne · JW English</span>
+            </div>
+            <div class="text-xs text-emerald-100/70 flex flex-wrap items-center justify-center gap-4">
+                <a href="mailto:jwenglish@outlook.it" class="hover:text-sage transition-colors">Email</a>
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="hover:text-sage transition-colors">Website</a>
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="hover:text-sage transition-colors">WhatsApp</a>
+                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="hover:text-sage transition-colors">YouTube</a>
+                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="hover:text-sage transition-colors">Facebook</a>
+                <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" class="hover:text-sage transition-colors">LinkedIn</a>
             </div>
         </div>
     </footer>
 
-    <!-- Copy Confirmation Toast -->
-    <div id="share-toast" class="fixed bottom-16 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-navy-800 border border-brand-gold text-white text-sm font-medium shadow-2xl">
-        <i class="fa-solid fa-check text-brand-gold"></i>
-        <span id="share-toast-text">Link copied to clipboard!</span>
+    <!-- Toast Notification -->
+    <div id="share-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-lg bg-forest-800 border border-sage/50 text-white text-sm font-medium shadow-xl">
+        <i class="fa-solid fa-check text-sage"></i>
+        <span id="share-toast-text">Copied!</span>
     </div>
 
-    <!-- Navigation & Share Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
-
             if (btn && menu) {
-                btn.addEventListener('click', () => {
-                    menu.classList.toggle('hidden');
-                });
-
+                btn.addEventListener('click', () => menu.classList.toggle('hidden'));
                 menu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        menu.classList.add('hidden');
+                    link.addEventListener('click', () => menu.classList.add('hidden'));
+                });
+            }
+
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
                     });
+                }, { threshold: 0.12 });
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('is-visible'));
+            }
+
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('sender-name').value.trim();
+                    const email = document.getElementById('sender-email').value.trim();
+                    const message = document.getElementById('sender-message').value.trim();
+
+                    const subject = encodeURIComponent(`JW English Inquiry from ${name}`);
+                    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+                    window.location.href = `mailto:jwenglish@outlook.it?subject=${subject}&body=${body}`;
+                    showToast('Opening email client...');
                 });
             }
         });
@@ -616,13 +517,21 @@ window.addEventListener("load", function(){
             }, 3000);
         }
 
+        async function copyEmailAddress() {
+            try {
+                await navigator.clipboard.writeText('jwenglish@outlook.it');
+                showToast('jwenglish@outlook.it copied!');
+            } catch (err) {
+                prompt('Copy email address:', 'jwenglish@outlook.it');
+            }
+        }
+
         async function shareWebsite() {
             const isWebProtocol = window.location.protocol === 'http:' || window.location.protocol === 'https:';
             const shareUrl = isWebProtocol ? window.location.href : 'https://jiwynne72-tech.github.io/';
-            
             const shareData = {
                 title: 'JW English | James Wynne',
-                text: 'Learn, Speak & Think in English with James Wynne. Check out interactive quizzes, free coursebook samples, and lessons:',
+                text: 'Learn, Speak & Think in English with James Wynne:',
                 url: shareUrl
             };
 
@@ -637,24 +546,19 @@ window.addEventListener("load", function(){
 
             try {
                 await navigator.clipboard.writeText(shareUrl);
-                showToast(isWebProtocol ? 'Link copied to clipboard!' : 'Local preview: Live URL copied!');
+                showToast('Link copied to clipboard!');
             } catch (err) {
                 prompt('Copy this link to share:', shareUrl);
             }
         }
+
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker
+                    .register("./sw.js", { scope: "./" })
+                    .catch((err) => console.error("SW registration failed:", err));
+            });
+        }
     </script>
-
-<!-- Before </body> -->
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker
-        .register("./sw.js", { scope: "./" })
-        .catch((err) => console.error("SW registration failed:", err));
-    });
-  }
-</script>
-
-    
 </body>
 </html>

@@ -3,15 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Videos & Worksheets | JW English - James Wynne</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Videos &amp; Worksheets | JW English - James Wynne</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Inter & Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="favicon.png">
 
     <script>
@@ -19,505 +16,446 @@
             theme: {
                 extend: {
                     colors: {
-                        navy: {
-                            800: '#101b2d',
-                            900: '#0a111e',
-                            950: '#060a12',
+                        forest: {
+                            950: '#06110D',
+                            900: '#0A1A14',
+                            800: '#0F261D',
+                            700: '#16362A',
                         },
-                        gold: {
-                            300: '#f3e5ab',
-                            400: '#e5c158',
-                            500: '#d4af37',
-                            600: '#b38f24',
+                        sage: {
+                            DEFAULT: '#34D399',
+                            bright: '#6EE7B7',
+                            muted: '#A7F3D0',
+                            dark: '#059669',
                         },
-                        brand: {
-                            dark: '#0a111e',
-                            accent: '#1e3a8a',
-                            gold: '#d4af37',
-                            goldHover: '#c49f27'
-                        }
+                        amberleaf: '#FBBF24',
                     },
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
                     }
                 }
             }
         }
     </script>
+
     <style>
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b38f24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .forest-card {
+            background: rgba(12, 31, 24, 0.78);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(52, 211, 153, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
-        .card-glass {
-            background: rgba(16, 27, 45, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(212, 175, 55, 0.25);
+        .forest-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(52, 211, 153, 0.42);
+            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.65);
         }
-        .card-glass:hover {
-            border-color: rgba(212, 175, 55, 0.6);
+        @media (prefers-reduced-motion: reduce) {
+            .forest-card { transition: none; }
         }
     </style>
 </head>
-<body class="bg-navy-950 text-slate-100 font-sans antialiased selection:bg-brand-gold selection:text-navy-950 min-h-screen flex flex-col">
+<body class="bg-forest-950 text-emerald-50 font-sans antialiased selection:bg-sage selection:text-forest-950 min-h-screen flex flex-col">
 
     <!-- Navigation Header -->
-    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="sticky top-0 z-50 bg-forest-950/90 backdrop-blur-md border-b border-emerald-900/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 
-                <!-- Logo Asset -->
+                <!-- Brand -->
                 <a href="index.html" class="flex items-center gap-3 group">
                     <img src="./my logo en_2.png" 
                          onerror="this.onerror=null; this.src='./my logo en2.png';" 
                          alt="JW English Lessons Logo" 
-                         class="h-14 w-auto object-contain transition-transform group-hover:scale-105" />
-                    <div class="hidden sm:flex flex-col">
-                        <span class="font-serif text-lg font-bold text-white group-hover:text-brand-gold transition-colors">
-                            JW ENGLISH
-                        </span>
-                        <span class="text-[10px] tracking-widest text-brand-gold uppercase font-semibold">
-                            Lessons & Method
-                        </span>
+                         class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" />
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg font-bold text-white tracking-tight group-hover:text-sage transition-colors">JW English</span>
+                        <span class="text-[11px] text-sage-muted/80 font-medium">James Wynne</span>
                     </div>
                 </a>
 
-                <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-                    <a href="index.html" class="text-slate-300 hover:text-brand-gold transition-colors">Home</a>
-                    <a href="#videos" class="text-slate-300 hover:text-brand-gold transition-colors">Video Lessons</a>
-                    <a href="#worksheets" class="text-slate-300 hover:text-brand-gold transition-colors">Worksheets</a>
-                    <a href="#deep-dives" class="text-slate-300 hover:text-brand-gold transition-colors">Deep Dives</a>
-                    <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-all shadow-lg shadow-emerald-900/30 flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-emerald-100/80">
+                    <a href="index.html" class="hover:text-sage transition-colors">Home</a>
+                    <a href="#videos" class="hover:text-sage transition-colors">Exam Videos</a>
+                    <a href="#worksheets" class="hover:text-sage transition-colors">PDF Worksheets</a>
+                    <a href="#deep-dives" class="hover:text-sage transition-colors">Interactive Guides</a>
+                    <a href="vlog.html" class="hover:text-sage transition-colors">Vlog</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="index.html#contact" class="px-4 py-2 rounded-lg border border-emerald-800/80 bg-forest-800/80 hover:border-sage text-emerald-100 text-sm font-semibold transition-colors">
+                        Contact
+                    </a>
+                    <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-sage-dark hover:bg-sage text-white hover:text-forest-950 text-sm font-semibold transition-all inline-flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i>
                         <span>WhatsApp</span>
                     </a>
-                </nav>
+                </div>
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden">
-                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-md text-slate-300 hover:text-white hover:bg-slate-800" aria-label="Toggle Navigation">
-                        <i class="fa-solid fa-bars text-2xl"></i>
+                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-lg text-emerald-100 hover:bg-forest-800" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
             </div>
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
-            <a href="index.html" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Home</a>
-            <a href="#videos" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Video Lessons</a>
-            <a href="#worksheets" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Worksheets</a>
-            <a href="#deep-dives" class="block px-3 py-2 rounded-md text-slate-200 hover:bg-slate-800 hover:text-brand-gold">Deep Dives</a>
-            <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="block px-4 py-3 rounded-xl bg-emerald-600 text-white font-bold text-center">
-                <i class="fa-brands fa-whatsapp mr-2"></i> Contact on WhatsApp
-            </a>
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-900 border-b border-emerald-900/70 px-4 pt-3 pb-6 space-y-2">
+            <a href="index.html" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Home</a>
+            <a href="#videos" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Exam Prep Videos</a>
+            <a href="#worksheets" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">PDF Worksheets</a>
+            <a href="#deep-dives" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Interactive Guides</a>
+            <a href="vlog.html" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Vlog &amp; Musings</a>
+            <div class="pt-2">
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="block w-full py-3 rounded-lg bg-sage-dark text-white font-semibold text-center">
+                    <i class="fa-brands fa-whatsapp mr-2"></i> Message on WhatsApp
+                </a>
+            </div>
         </div>
     </header>
 
-    <main class="flex-grow pb-4">
-        <!-- Page Hero -->
-        <section class="relative py-12 sm:py-16 bg-gradient-to-b from-navy-900 via-navy-950 to-navy-950 border-b border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-brand-gold/40 text-brand-gold text-xs font-semibold uppercase tracking-wider">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span>Learning Resources</span>
-                </div>
-                <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white">
-                    Videos & <span class="gold-gradient-text">Worksheets</span>
-                </h1>
-                <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
-                    Short, focused video lessons, downloadable PDF worksheets, and interactive cultural &amp; linguistic guides to help you master essential English skills.
-                </p>
-            </div>
-        </section>
-
-        <!-- Embedded Videos Section -->
-        <section id="videos" class="py-12 sm:py-16 bg-navy-950">
-            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-                <div class="text-center mb-10 space-y-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/10 text-red-400 text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-brands fa-youtube"></i>
-                        Exam Prep Series
-                    </div>
-                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Core Skills & Exam Strategy</h2>
-                    <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto">
-                        Six bite-sized guides covering everything you need to pass your English exam with confidence.
+    <main class="flex-grow">
+        <!-- Page Header & Filter Bar -->
+        <section class="py-12 sm:py-16 border-b border-emerald-900/50 bg-forest-900/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sage">Study Library</p>
+                    <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
+                        Videos, Worksheets &amp; Guides
+                    </h1>
+                    <p class="text-emerald-100/75 text-sm sm:text-base leading-relaxed">
+                        Focused exam-prep video lessons, printable PDF exercises, and interactive guides exploring English language, history, and culture.
                     </p>
                 </div>
 
-                <!-- Side-by-side grid: 2 columns on mobile, 3 on tablet/desktop -->
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2 pt-8" id="resource-filters">
+                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-sage text-forest-950 transition-colors">
+                        All Resources
+                    </button>
+                    <button type="button" data-filter="videos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-forest-800 border border-emerald-800/70 text-emerald-100 hover:border-sage transition-colors">
+                        Exam Prep Videos (6)
+                    </button>
+                    <button type="button" data-filter="worksheets" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-forest-800 border border-emerald-800/70 text-emerald-100 hover:border-sage transition-colors">
+                        PDF Worksheets (5)
+                    </button>
+                    <button type="button" data-filter="guides" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-forest-800 border border-emerald-800/70 text-emerald-100 hover:border-sage transition-colors">
+                        Interactive Guides (4)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Exam Prep Video Series -->
+        <section id="videos" data-category="videos" class="resource-section py-14 sm:py-16 border-b border-emerald-900/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Exam Prep Series</p>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Core Skills &amp; Exam Strategy</h2>
+                    <p class="text-emerald-100/70 text-sm mt-1">Six short guides covering every stage of your English exam.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     
-                    <!-- 1. Introduzione -->
-                    <div class="card-glass p-3 sm:p-5 rounded-2xl flex flex-col justify-between items-center text-center space-y-3">
-                        <div class="space-y-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Part 1</span>
-                            <h3 class="font-serif font-bold text-sm sm:text-lg text-white leading-snug">
-                                Exam Success: Where to Start
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                                An introduction to how English exams work and how to structure your preparation.
+                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 01</span>
+                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Exam Success: Where to Start</h3>
+                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
+                                How English exams are structured and how to plan your preparation effectively.
                             </p>
                         </div>
-                        <div class="w-full max-w-[165px] sm:max-w-[205px] aspect-[9/16] rounded-xl overflow-hidden border border-slate-800 bg-navy-900 shadow-md">
+                        <div class="w-full max-w-[200px] mx-auto aspect-[9/16] rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
                             <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/7NBdsmE8GyQ" title="Exam Success: Where to Start" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- 2. Speaking -->
-                    <div class="card-glass p-3 sm:p-5 rounded-2xl flex flex-col justify-between items-center text-center space-y-3">
-                        <div class="space-y-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Part 2</span>
-                            <h3 class="font-serif font-bold text-sm sm:text-lg text-white leading-snug">
-                                Speaking with Confidence
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                                Practical tips to stay calm, sound natural, and keep the conversation flowing under pressure.
+                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 02</span>
+                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Speaking with Confidence</h3>
+                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
+                                Practical techniques to stay calm, sound natural, and keep the conversation flowing.
                             </p>
                         </div>
-                        <div class="w-full max-w-[165px] sm:max-w-[205px] aspect-[9/16] rounded-xl overflow-hidden border border-slate-800 bg-navy-900 shadow-md">
+                        <div class="w-full max-w-[200px] mx-auto aspect-[9/16] rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
                             <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/_VNZlj1cE54" title="Speaking with Confidence" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- 3. Listening -->
-                    <div class="card-glass p-3 sm:p-5 rounded-2xl flex flex-col justify-between items-center text-center space-y-3">
-                        <div class="space-y-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Part 3</span>
-                            <h3 class="font-serif font-bold text-sm sm:text-lg text-white leading-snug">
-                                Sharpening Your Listening
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                                How to catch key information, handle fast speech, and avoid common audio traps.
+                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 03</span>
+                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Sharpening Your Listening</h3>
+                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
+                                How to catch key details, handle fast speech, and avoid common audio traps.
                             </p>
                         </div>
-                        <div class="w-full max-w-[165px] sm:max-w-[205px] aspect-[9/16] rounded-xl overflow-hidden border border-slate-800 bg-navy-900 shadow-md">
+                        <div class="w-full max-w-[200px] mx-auto aspect-[9/16] rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
                             <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/2dW9HQo8yPY" title="Sharpening Your Listening" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- 4. Reading -->
-                    <div class="card-glass p-3 sm:p-5 rounded-2xl flex flex-col justify-between items-center text-center space-y-3">
-                        <div class="space-y-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Part 4</span>
-                            <h3 class="font-serif font-bold text-sm sm:text-lg text-white leading-snug">
-                                Smart Reading Strategies
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                                Techniques for scanning texts quickly and spotting exact answers without wasting time.
+                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 04</span>
+                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Smart Reading Strategies</h3>
+                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
+                                Techniques for scanning texts quickly and spotting exact answers under time limits.
                             </p>
                         </div>
-                        <div class="w-full max-w-[165px] sm:max-w-[205px] aspect-[9/16] rounded-xl overflow-hidden border border-slate-800 bg-navy-900 shadow-md">
+                        <div class="w-full max-w-[200px] mx-auto aspect-[9/16] rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
                             <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/2qZfUhtHPxo" title="Smart Reading Strategies" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- 5. Writing -->
-                    <div class="card-glass p-3 sm:p-5 rounded-2xl flex flex-col justify-between items-center text-center space-y-3">
-                        <div class="space-y-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Part 5</span>
-                            <h3 class="font-serif font-bold text-sm sm:text-lg text-white leading-snug">
-                                Structuring Great Writing
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                                Organizing paragraphs clearly, choosing the right tone, and avoiding typical Italianisms.
+                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 05</span>
+                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Structuring Great Writing</h3>
+                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
+                                Organizing paragraphs clearly, choosing the right register, and avoiding Italianisms.
                             </p>
                         </div>
-                        <div class="w-full max-w-[165px] sm:max-w-[205px] aspect-[9/16] rounded-xl overflow-hidden border border-slate-800 bg-navy-900 shadow-md">
+                        <div class="w-full max-w-[200px] mx-auto aspect-[9/16] rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
                             <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/Ui7mkByLgFQ" title="Structuring Great Writing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- 6. Don't Forget -->
-                    <div class="card-glass p-3 sm:p-5 rounded-2xl flex flex-col justify-between items-center text-center space-y-3">
-                        <div class="space-y-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Part 6</span>
-                            <h3 class="font-serif font-bold text-sm sm:text-lg text-white leading-snug">
-                                Final Exam-Day Reminders
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-slate-300 italic leading-relaxed">
-                                Essential last-minute checks so you walk into the exam room calm and prepared.
+                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
+                        <div class="mb-4">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 06</span>
+                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Final Exam-Day Reminders</h3>
+                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
+                                Essential last-minute checks so you walk into the exam room calm and ready.
                             </p>
                         </div>
-                        <div class="w-full max-w-[165px] sm:max-w-[205px] aspect-[9/16] rounded-xl overflow-hidden border border-slate-800 bg-navy-900 shadow-md">
+                        <div class="w-full max-w-[200px] mx-auto aspect-[9/16] rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
                             <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/GpmcKfx1y_U" title="Final Exam-Day Reminders" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                         </div>
-                    </div>
+                    </article>
 
                 </div>
             </div>
         </section>
 
-        <!-- Downloadable Worksheets Section -->
-        <section id="worksheets" class="py-16 bg-navy-900 border-t border-slate-800">
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12 space-y-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-gold/10 text-brand-gold text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-solid fa-file-pdf"></i>
-                        PDF Downloads
-                    </div>
+        <!-- Section 2: Downloadable PDF Worksheets -->
+        <section id="worksheets" data-category="worksheets" class="resource-section py-14 sm:py-16 bg-forest-900/50 border-b border-emerald-900/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">PDF Downloads</p>
                     <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Practice Worksheets</h2>
-                    <p class="text-slate-300 text-sm">Downloadable exercises and exam checklists with answer keys.</p>
+                    <p class="text-emerald-100/70 text-sm mt-1">Printable exercises and exam checklists with answer keys.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     
-                    <!-- Worksheet 1 -->
-                    <a href="./worksheet-1-missing-s-plurals-and-verbs.pdf" download target="_blank" class="card-glass p-6 rounded-2xl flex items-start gap-4 group transition-all hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
-                            <i class="fa-solid fa-file-pdf"></i>
-                        </div>
+                    <a href="./worksheet-1-missing-s-plurals-and-verbs.pdf" download target="_blank" class="p-5 rounded-xl forest-card flex items-start justify-between gap-4 group">
                         <div class="space-y-1">
-                            <h3 class="font-bold text-white group-hover:text-brand-gold transition-colors">
-                                Worksheet: The Missing "S": Perfecting your plurals and verbs
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-muted/80">Grammar · PDF</span>
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-sage transition-colors">
+                                The Missing "S": Perfecting Plurals and Verbs
                             </h3>
-                            <p class="text-xs text-slate-400">Mastering plural nouns and third-person singular verbs in English.</p>
-                            <span class="inline-flex items-center gap-1.5 text-xs text-brand-gold font-semibold pt-2">
-                                <i class="fa-solid fa-download"></i> Download PDF
-                            </span>
+                            <p class="text-xs text-emerald-100/70 leading-relaxed">
+                                Mastering plural nouns and third-person singular verbs in English.
+                            </p>
                         </div>
+                        <span class="w-10 h-10 rounded-lg bg-forest-950/90 border border-emerald-800/70 group-hover:bg-sage group-hover:text-forest-950 text-sage flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-download text-sm"></i>
+                        </span>
                     </a>
 
-                    <!-- Worksheet 2 -->
-                    <a href="./worksheet-2-essential-verbs-be-have-do-go.pdf" download target="_blank" class="card-glass p-6 rounded-2xl flex items-start gap-4 group transition-all hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
-                            <i class="fa-solid fa-file-pdf"></i>
-                        </div>
+                    <a href="./worksheet-2-essential-verbs-be-have-do-go.pdf" download target="_blank" class="p-5 rounded-xl forest-card flex items-start justify-between gap-4 group">
                         <div class="space-y-1">
-                            <h3 class="font-bold text-white group-hover:text-brand-gold transition-colors">
-                                Worksheet: The Essential Verbs: Be | Have | Do | Go
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-muted/80">Core Verbs · PDF</span>
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-sage transition-colors">
+                                The Essential Verbs: Be | Have | Do | Go
                             </h3>
-                            <p class="text-xs text-slate-400">Present & past forms and avoiding literal Italian translations.</p>
-                            <span class="inline-flex items-center gap-1.5 text-xs text-brand-gold font-semibold pt-2">
-                                <i class="fa-solid fa-download"></i> Download PDF
-                            </span>
+                            <p class="text-xs text-emerald-100/70 leading-relaxed">
+                                Present &amp; past forms and avoiding literal Italian translations.
+                            </p>
                         </div>
+                        <span class="w-10 h-10 rounded-lg bg-forest-950/90 border border-emerald-800/70 group-hover:bg-sage group-hover:text-forest-950 text-sage flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-download text-sm"></i>
+                        </span>
                     </a>
 
-                    <!-- Worksheet 3 -->
-                    <a href="./worksheet-3-zero-article-school-home-work.pdf" download target="_blank" class="card-glass p-6 rounded-2xl flex items-start gap-4 group transition-all hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
-                            <i class="fa-solid fa-file-pdf"></i>
-                        </div>
+                    <a href="./worksheet-3-zero-article-school-home-work.pdf" download target="_blank" class="p-5 rounded-xl forest-card flex items-start justify-between gap-4 group">
                         <div class="space-y-1">
-                            <h3 class="font-bold text-white group-hover:text-brand-gold transition-colors">
-                                Worksheet: Do you always need an article?
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-muted/80">Articles · PDF</span>
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-sage transition-colors">
+                                Do You Always Need an Article?
                             </h3>
-                            <p class="text-xs text-slate-400">When NOT to use "the" with places, general things, languages, and meals.</p>
-                            <span class="inline-flex items-center gap-1.5 text-xs text-brand-gold font-semibold pt-2">
-                                <i class="fa-solid fa-download"></i> Download PDF
-                            </span>
+                            <p class="text-xs text-emerald-100/70 leading-relaxed">
+                                When not to use "the" with places, general nouns, languages, and meals.
+                            </p>
                         </div>
+                        <span class="w-10 h-10 rounded-lg bg-forest-950/90 border border-emerald-800/70 group-hover:bg-sage group-hover:text-forest-950 text-sage flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-download text-sm"></i>
+                        </span>
                     </a>
 
-                    <!-- Worksheet 4 -->
-                    <a href="./check list esami.pdf" download target="_blank" class="card-glass p-6 rounded-2xl flex items-start gap-4 group transition-all hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
-                            <i class="fa-solid fa-file-pdf"></i>
-                        </div>
+                    <a href="./check list esami.pdf" download target="_blank" class="p-5 rounded-xl forest-card flex items-start justify-between gap-4 group">
                         <div class="space-y-1">
-                            <h3 class="font-bold text-white group-hover:text-brand-gold transition-colors">
-                                Worksheet: Italian: Check sheet per gli esami
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-muted/80">Italiano · PDF</span>
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-sage transition-colors">
+                                Check Sheet per gli Esami
                             </h3>
-                            <p class="text-xs text-slate-400">Checklist e consigli pratici per superare l'esame di inglese (Reading, Listening, Writing, Speaking).</p>
-                            <span class="inline-flex items-center gap-1.5 text-xs text-brand-gold font-semibold pt-2">
-                                <i class="fa-solid fa-download"></i> Download PDF
-                            </span>
+                            <p class="text-xs text-emerald-100/70 leading-relaxed">
+                                Checklist e consigli pratici per superare l'esame di inglese (Reading, Listening, Writing, Speaking).
+                            </p>
                         </div>
+                        <span class="w-10 h-10 rounded-lg bg-forest-950/90 border border-emerald-800/70 group-hover:bg-sage group-hover:text-forest-950 text-sage flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-download text-sm"></i>
+                        </span>
                     </a>
 
-                    <!-- Worksheet 5 -->
-                    <a href="./work_adj_ico.pdf" download target="_blank" class="card-glass p-6 rounded-2xl flex items-start gap-4 group transition-all hover:-translate-y-1">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-2xl shrink-0">
-                            <i class="fa-solid fa-file-pdf"></i>
-                        </div>
+                    <a href="./work_adj_ico.pdf" download target="_blank" class="p-5 rounded-xl forest-card flex items-start justify-between gap-4 group md:col-span-2">
                         <div class="space-y-1">
-                            <h3 class="font-bold text-white group-hover:text-brand-gold transition-colors">
-                                Worksheet: Adjectives (-ICO &rarr; -IC) &amp; False Friends
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage-muted/80">Cognates &amp; Vocabulary · PDF</span>
+                            <h3 class="font-serif font-bold text-base sm:text-lg text-white group-hover:text-sage transition-colors">
+                                Adjectives (-ICO &rarr; -IC) &amp; False Friends
                             </h3>
-                            <p class="text-xs text-slate-400">Unlocking hundreds of English adjectives from Italian roots and avoiding common false friends (Episode 1).</p>
-                            <span class="inline-flex items-center gap-1.5 text-xs text-brand-gold font-semibold pt-2">
-                                <i class="fa-solid fa-download"></i> Download PDF
-                            </span>
+                            <p class="text-xs text-emerald-100/70 leading-relaxed">
+                                Unlocking hundreds of English adjectives from Italian roots and avoiding common false friends (Episode 1).
+                            </p>
                         </div>
+                        <span class="w-10 h-10 rounded-lg bg-forest-950/90 border border-emerald-800/70 group-hover:bg-sage group-hover:text-forest-950 text-sage flex items-center justify-center shrink-0 transition-colors">
+                            <i class="fa-solid fa-download text-sm"></i>
+                        </span>
                     </a>
 
                 </div>
             </div>
         </section>
 
-        <!-- Culture, Etymology & Mind Section -->
-        <section id="deep-dives" class="py-12 sm:py-16 bg-navy-950 border-t border-slate-800">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12 space-y-2">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-brand-gold/10 text-brand-gold text-xs font-semibold uppercase tracking-wider">
-                        <i class="fa-solid fa-compass"></i>
-                        Interactive Study Companions
-                    </div>
+        <!-- Section 3: Interactive Study Guides -->
+        <section id="deep-dives" data-category="guides" class="resource-section py-14 sm:py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Interactive Study Companions</p>
                     <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Culture, Etymology &amp; Mind</h2>
-                    <p class="text-slate-300 text-sm max-w-2xl mx-auto">
-                        Interactive guides, historical timelines, script notes, and quizzes exploring why English and Italian work the way they do. Video links will be added here as each episode is released.
-                    </p>
+                    <p class="text-emerald-100/70 text-sm mt-1">Interactive timelines, soundboards, script notes, and quizzes exploring how English evolved.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                     <!-- 1. beer.html -->
-                    <article class="relative card-glass rounded-2xl flex flex-col justify-between transition-all hover:-translate-y-1">
-                        <!-- Overlapping YouTube Thumbnail -->
-                        <a href="https://youtu.be/YCWkwfJKrdM?si=LW9WXnL3iY16GKmZ"
-                           target="_blank"
-                           rel="noopener"
-                           title="Watch Beer video on YouTube"
-                           class="group/yt absolute -top-3 -right-3 z-20 w-28 sm:w-32 aspect-video rounded-xl overflow-hidden border-2 border-brand-gold shadow-xl bg-navy-900 transition-transform hover:scale-105">
-                            <img src="https://img.youtube.com/vi/YCWkwfJKrdM/hqdefault.jpg"
-                                 alt="YouTube video thumbnail: Why Britain Ran on Beer and Gin"
-                                 class="w-full h-full object-cover" />
-                            <span class="absolute inset-0 bg-black/35 group-hover/yt:bg-black/20 flex items-center justify-center transition-colors">
-                                <span class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md">
-                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                </span>
-                            </span>
-                        </a>
-
+                    <article class="forest-card rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div>
-                            <div class="aspect-video w-full overflow-hidden rounded-t-2xl bg-navy-900 border-b border-slate-800">
-                                <img src="./beer-guide.jpg" alt="Amber ale pint and gin glass representing British drink history" class="w-full h-full object-cover" />
+                            <div class="aspect-video w-full overflow-hidden bg-forest-950 border-b border-emerald-900/60">
+                                <img src="./beer-guide.jpg" alt="Amber ale pint and gin glass" class="w-full h-full object-cover" />
                             </div>
                             <div class="p-6 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-gold">Culture &amp; History</span>
-                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30 font-medium">YouTube Video Live</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Culture &amp; History</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-950 text-sage border border-emerald-700/50 font-semibold">Video Live</span>
                                 </div>
                                 <h3 class="font-serif text-xl font-bold text-white">
                                     Wrong William, Right Pint: Why Britain Ran on Beer and Gin
                                 </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Explores small beer as safe hydration, William of Orange (1688) versus 1066, the 18th-century Gin Craze and Hogarth's engravings, northern climates, and everyday English idioms.
+                                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+                                    Explores small beer as safe hydration, William of Orange (1688) versus 1066, the 18th-century Gin Craze, and everyday English idioms.
                                 </p>
                             </div>
                         </div>
                         <div class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-3">
-                            <a href="./beer.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-navy-950 text-xs sm:text-sm font-bold transition-colors">
-                                <i class="fa-solid fa-book-open"></i>
+                            <a href="./beer.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-xs sm:text-sm font-bold transition-colors">
                                 <span>Open Interactive Guide</span>
                             </a>
-                            <a href="https://youtu.be/YCWkwfJKrdM?si=LW9WXnL3iY16GKmZ" target="_blank" rel="noopener" class="text-xs sm:text-sm text-red-400 hover:text-red-300 font-semibold inline-flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-youtube text-base"></i>
-                                <span>Watch on YouTube</span>
+                            <a href="https://youtu.be/YCWkwfJKrdM?si=LW9WXnL3iY16GKmZ" target="_blank" rel="noopener" class="text-xs sm:text-sm text-sage-muted hover:text-sage font-semibold inline-flex items-center gap-1.5 transition-colors">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>Watch Video</span>
                             </a>
                         </div>
                     </article>
 
                     <!-- 2. days_planets.html -->
-                    <article class="relative card-glass rounded-2xl flex flex-col justify-between transition-all hover:-translate-y-1">
-                        <!-- Overlapping YouTube Thumbnail -->
-                        <a href="https://youtu.be/UxGGbt-EYE4?si=vfqGXVLSHM6GaWil"
-                           target="_blank"
-                           rel="noopener"
-                           title="Watch Days of the Week video on YouTube"
-                           class="group/yt absolute -top-3 -right-3 z-20 w-28 sm:w-32 aspect-video rounded-xl overflow-hidden border-2 border-brand-gold shadow-xl bg-navy-900 transition-transform hover:scale-105">
-                            <img src="https://img.youtube.com/vi/UxGGbt-EYE4/hqdefault.jpg"
-                                 alt="YouTube video thumbnail: Days of the Week: Planets, Romans and Norse Gods"
-                                 class="w-full h-full object-cover" />
-                            <span class="absolute inset-0 bg-black/35 group-hover/yt:bg-black/20 flex items-center justify-center transition-colors">
-                                <span class="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md">
-                                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                </span>
-                            </span>
-                        </a>
-
+                    <article class="forest-card rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div>
-                            <div class="aspect-video w-full overflow-hidden rounded-t-2xl bg-navy-900 border-b border-slate-800">
-                                <img src="./days-planets-guide.jpg" alt="Seven classical celestial bodies and Roman and Norse motifs" class="w-full h-full object-cover" />
+                            <div class="aspect-video w-full overflow-hidden bg-forest-950 border-b border-emerald-900/60">
+                                <img src="./days-planets-guide.jpg" alt="Seven classical celestial bodies" class="w-full h-full object-cover" />
                             </div>
                             <div class="p-6 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-gold">English &amp; Italian Etymology</span>
-                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30 font-medium">YouTube Video Live</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-sage">English &amp; Italian Etymology</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-950 text-sage border border-emerald-700/50 font-semibold">Video Live</span>
                                 </div>
                                 <h3 class="font-serif text-xl font-bold text-white">
                                     Days of the Week: Planets, Romans &amp; Norse Gods
                                 </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Breaks down the seven classical celestial bodies, 24-hour planetary rulers, Constantine's 321 CE decree, Norse deity swaps, and the English-vs.-Italian weekend shift.
+                                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+                                    Breaks down the seven classical celestial bodies, 24-hour planetary rulers, Constantine's 321 CE decree, and Norse deity swaps.
                                 </p>
                             </div>
                         </div>
                         <div class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-3">
-                            <a href="./days_planets.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-navy-950 text-xs sm:text-sm font-bold transition-colors">
-                                <i class="fa-solid fa-book-open"></i>
+                            <a href="./days_planets.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-xs sm:text-sm font-bold transition-colors">
                                 <span>Open Interactive Guide</span>
                             </a>
-                            <a href="https://youtu.be/UxGGbt-EYE4?si=vfqGXVLSHM6GaWil" target="_blank" rel="noopener" class="text-xs sm:text-sm text-red-400 hover:text-red-300 font-semibold inline-flex items-center gap-1.5 transition-colors">
-                                <i class="fa-brands fa-youtube text-base"></i>
-                                <span>Watch on YouTube</span>
+                            <a href="https://youtu.be/UxGGbt-EYE4?si=vfqGXVLSHM6GaWil" target="_blank" rel="noopener" class="text-xs sm:text-sm text-sage-muted hover:text-sage font-semibold inline-flex items-center gap-1.5 transition-colors">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>Watch Video</span>
                             </a>
                         </div>
                     </article>
 
                     <!-- 3. deja_vu.html -->
-                    <article class="card-glass rounded-2xl overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <article class="forest-card rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div>
-                            <div class="aspect-video w-full overflow-hidden bg-navy-900 border-b border-slate-800">
-                                <img src="./deja-vu-guide.jpg" alt="Hourglass and cafe mirror symbolizing memory and deja vu" class="w-full h-full object-cover" />
+                            <div class="aspect-video w-full overflow-hidden bg-forest-950 border-b border-emerald-900/60">
+                                <img src="./deja-vu-guide.jpg" alt="Hourglass and mirror" class="w-full h-full object-cover" />
                             </div>
                             <div class="p-6 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-gold">Mind &amp; French Loanwords</span>
-                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Video Coming Soon</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Mind &amp; French Loanwords</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-forest-950 border border-emerald-800/70 text-emerald-200/70 font-medium">Video Coming Soon</span>
                                 </div>
                                 <h3 class="font-serif text-xl font-bold text-white">
                                     D&eacute;j&agrave; Vu: Why Does the Present Feel Like the Past?
                                 </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Includes a full video script outline, memory and neuroscience theories, French loanwords (<em>d&eacute;j&agrave; vu</em>, <em>jamais vu</em>, <em>presque vu</em>), and an interactive learner quiz.
+                                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+                                    Includes a video script outline, memory theories, French loanwords (<em>d&eacute;j&agrave; vu</em>, <em>jamais vu</em>, <em>presque vu</em>), and an interactive quiz.
                                 </p>
                             </div>
                         </div>
-                        <div class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-3">
-                            <a href="./deja_vu.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-navy-950 text-xs sm:text-sm font-bold transition-colors">
-                                <i class="fa-solid fa-book-open"></i>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                            <a href="./deja_vu.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-xs sm:text-sm font-bold transition-colors">
                                 <span>Open Interactive Guide</span>
                             </a>
-                            <!-- VIDEO LINK PLACEHOLDER: Replace span with <a> link or iframe when video is published -->
-                            <span class="text-xs text-slate-400 inline-flex items-center gap-1.5">
-                                <i class="fa-brands fa-youtube text-slate-500"></i> Video in production
-                            </span>
+                            <span class="text-xs text-emerald-200/50">Video in production</span>
                         </div>
                     </article>
 
                     <!-- 4. spell_pron.html -->
-                    <article class="card-glass rounded-2xl overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-1">
+                    <article class="forest-card rounded-2xl overflow-hidden flex flex-col justify-between">
                         <div>
-                            <div class="aspect-video w-full overflow-hidden bg-navy-900 border-b border-slate-800">
-                                <img src="./spell-pron-guide.jpg" alt="Printing press blocks, feather quill, and sound waves" class="w-full h-full object-cover" />
+                            <div class="aspect-video w-full overflow-hidden bg-forest-950 border-b border-emerald-900/60">
+                                <img src="./spell-pron-guide.jpg" alt="Printing press blocks and quill" class="w-full h-full object-cover" />
                             </div>
                             <div class="p-6 space-y-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-gold">Pronunciation &amp; History</span>
-                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Video Coming Soon</span>
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Pronunciation &amp; History</span>
+                                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-forest-950 border border-emerald-800/70 text-emerald-200/70 font-medium">Video Coming Soon</span>
                                 </div>
                                 <h3 class="font-serif text-xl font-bold text-white">
                                     Why Is English So Difficult to Spell &amp; Pronounce?
                                 </h3>
-                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Features an audio soundboard for double-o and <em>-ough</em> words, the Great Vowel Shift, medieval scribe shortcuts, Caxton's printing press, and a live challenge quiz.
+                                <p class="text-xs sm:text-sm text-emerald-100/75 leading-relaxed">
+                                    Features an audio soundboard for double-o and <em>-ough</em> words, the Great Vowel Shift, medieval scribes, and Caxton's printing press.
                                 </p>
                             </div>
                         </div>
-                        <div class="px-6 pb-6 pt-2 flex flex-wrap items-center justify-between gap-3">
-                            <a href="./spell_pron.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-navy-950 text-xs sm:text-sm font-bold transition-colors">
-                                <i class="fa-solid fa-book-open"></i>
+                        <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                            <a href="./spell_pron.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-sage hover:bg-sage-bright text-forest-950 text-xs sm:text-sm font-bold transition-colors">
                                 <span>Open Interactive Guide</span>
                             </a>
-                            <!-- VIDEO LINK PLACEHOLDER: Replace span with <a> link or iframe when video is published -->
-                            <span class="text-xs text-slate-400 inline-flex items-center gap-1.5">
-                                <i class="fa-brands fa-youtube text-slate-500"></i> Video in production
-                            </span>
+                            <span class="text-xs text-emerald-200/50">Video in production</span>
                         </div>
                     </article>
 
@@ -526,53 +464,61 @@
         </section>
     </main>
 
-    <!-- Sticky Footer -->
-    <footer class="sticky bottom-0 z-40 bg-navy-950/95 backdrop-blur-md border-t border-slate-800 py-3">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
-            <img src="./my logo en_2.png" 
-                 onerror="this.onerror=null; this.src='./my logo en2.png';" 
-                 alt="JW English Lessons Logo" 
-                 class="h-7 w-auto opacity-85" />
-            <div class="text-xs text-slate-400 flex flex-wrap items-center justify-center gap-2">
-                <a href="mailto:jwenglish@outlook.it" class="hover:text-brand-gold transition-colors">email</a>
-                <span class="text-slate-600">|</span>
-                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors">website</a>
-                <span class="text-slate-600">|</span>
-                <a href="https://wa.me/00393515316723" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-whatsapp text-emerald-500"></i>
-                    <span>whatsapp</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-youtube text-red-500"></i>
-                    <span>youtube</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="hover:text-brand-gold transition-colors inline-flex items-center gap-1">
-                    <i class="fa-brands fa-facebook text-blue-500"></i>
-                    <span>facebook</span>
-                </a>
+    <!-- Footer -->
+    <footer class="bg-forest-950 border-t border-emerald-900/60 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <img src="./my logo en_2.png" 
+                     onerror="this.onerror=null; this.src='./my logo en2.png';" 
+                     alt="JW English Lessons Logo" 
+                     class="h-8 w-auto" />
+                <span class="text-xs text-emerald-100/60">&copy; 2026 James Wynne · JW English</span>
+            </div>
+            <div class="text-xs text-emerald-100/70 flex flex-wrap items-center justify-center gap-4">
+                <a href="mailto:jwenglish@outlook.it" class="hover:text-sage transition-colors">Email</a>
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="hover:text-sage transition-colors">Website</a>
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="hover:text-sage transition-colors">WhatsApp</a>
+                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="hover:text-sage transition-colors">YouTube</a>
+                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="hover:text-sage transition-colors">Facebook</a>
+                <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" class="hover:text-sage transition-colors">LinkedIn</a>
             </div>
         </div>
     </footer>
 
-    <!-- Mobile Navigation Toggle Script -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const btn = document.getElementById('mobile-menu-btn');
             const menu = document.getElementById('mobile-menu');
-
             if (btn && menu) {
-                btn.addEventListener('click', () => {
-                    menu.classList.toggle('hidden');
-                });
-
+                btn.addEventListener('click', () => menu.classList.toggle('hidden'));
                 menu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        menu.classList.add('hidden');
-                    });
+                    link.addEventListener('click', () => menu.classList.add('hidden'));
                 });
             }
+
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const sections = document.querySelectorAll('.resource-section');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.getAttribute('data-filter');
+
+                    filterButtons.forEach(b => {
+                        b.classList.remove('bg-sage', 'text-forest-950', 'font-bold');
+                        b.classList.add('bg-forest-800', 'border', 'border-emerald-800/70', 'text-emerald-100', 'font-semibold');
+                    });
+                    button.classList.remove('bg-forest-800', 'border', 'border-emerald-800/70', 'text-emerald-100', 'font-semibold');
+                    button.classList.add('bg-sage', 'text-forest-950', 'font-bold');
+
+                    sections.forEach(sec => {
+                        if (filter === 'all' || sec.getAttribute('data-category') === filter) {
+                            sec.classList.remove('hidden');
+                        } else {
+                            sec.classList.add('hidden');
+                        }
+                    });
+                });
+            });
         });
     </script>
 </body>
