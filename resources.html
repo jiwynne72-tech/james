@@ -40,23 +40,51 @@
     </script>
 
     <style>
-        .forest-card {
-            background: rgba(12, 31, 24, 0.78);
+        /* Card Base & Section Color Themes */
+        .resource-card {
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(52, 211, 153, 0.16);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
         }
-        .forest-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(52, 211, 153, 0.42);
-            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.65);
+        .resource-card:hover {
+            transform: translateY(-4px);
         }
+
+        /* Theme 1: Amber / Warm Gold (Conversation Starters) */
+        .card-amber {
+            background: linear-gradient(160deg, rgba(38, 25, 12, 0.85) 0%, rgba(16, 14, 12, 0.92) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+        }
+        .card-amber:hover {
+            border-color: rgba(251, 191, 36, 0.6);
+            box-shadow: 0 16px 32px -12px rgba(245, 158, 11, 0.22);
+        }
+
+        /* Theme 2: Emerald / Sage (Exam Prep) */
+        .card-emerald {
+            background: linear-gradient(160deg, rgba(12, 34, 26, 0.85) 0%, rgba(8, 20, 15, 0.92) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+        .card-emerald:hover {
+            border-color: rgba(52, 211, 153, 0.55);
+            box-shadow: 0 16px 32px -12px rgba(16, 185, 129, 0.22);
+        }
+
+        /* Theme 3: Slate / Sky Cyan (PDF Worksheets) */
+        .card-sky {
+            background: linear-gradient(160deg, rgba(14, 29, 44, 0.85) 0%, rgba(9, 17, 26, 0.92) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .card-sky:hover {
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow: 0 16px 32px -12px rgba(14, 165, 233, 0.22);
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .forest-card { transition: none; }
+            .resource-card { transition: none; }
         }
     </style>
 </head>
-<body class="bg-forest-950 text-emerald-50 font-sans antialiased selection:bg-sage selection:text-forest-950 min-h-screen flex flex-col">
+<body class="bg-forest-950 text-emerald-50 font-sans antialiased selection:bg-amberleaf selection:text-forest-950 min-h-screen flex flex-col">
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-50 bg-forest-950/90 backdrop-blur-md border-b border-emerald-900/60">
@@ -78,9 +106,9 @@
                 <!-- Desktop Navigation -->
                 <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-emerald-100/80">
                     <a href="index.html" class="hover:text-sage transition-colors">Home</a>
-                    <a href="#videos" class="hover:text-sage transition-colors">Exam Videos</a>
-                    <a href="#worksheets" class="hover:text-sage transition-colors">PDF Worksheets</a>
-                    <a href="#deep-dives" class="hover:text-sage transition-colors">Interactive Guides</a>
+                    <a href="#did-you-know" class="hover:text-amberleaf transition-colors">Did You Know?</a>
+                    <a href="#exam-videos" class="hover:text-sage transition-colors">Exam Videos</a>
+                    <a href="#worksheets" class="hover:text-sky-400 transition-colors">PDF Worksheets</a>
                     <a href="vlog.html" class="hover:text-sage transition-colors">Vlog</a>
                 </nav>
 
@@ -107,9 +135,9 @@
         <!-- Mobile Drawer -->
         <div id="mobile-menu" class="hidden md:hidden bg-forest-900 border-b border-emerald-900/70 px-4 pt-3 pb-6 space-y-2">
             <a href="index.html" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Home</a>
-            <a href="#videos" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Exam Prep Videos</a>
-            <a href="#worksheets" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">PDF Worksheets</a>
-            <a href="#deep-dives" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Interactive Guides</a>
+            <a href="#did-you-know" class="block px-3 py-2 rounded-lg text-amber-200 font-medium hover:bg-forest-800 hover:text-amberleaf">Did You Know? Topics</a>
+            <a href="#exam-videos" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Exam Prep Videos</a>
+            <a href="#worksheets" class="block px-3 py-2 rounded-lg text-sky-200 font-medium hover:bg-forest-800 hover:text-sky-400">PDF Worksheets</a>
             <a href="vlog.html" class="block px-3 py-2 rounded-lg text-emerald-100 font-medium hover:bg-forest-800 hover:text-sage">Vlog &amp; Musings</a>
             <div class="pt-2">
                 <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="block w-full py-3 rounded-lg bg-sage-dark text-white font-semibold text-center">
@@ -120,137 +148,365 @@
     </header>
 
     <main class="flex-grow">
-        <!-- Page Header & Filter Bar -->
-        <section class="py-12 sm:py-16 border-b border-emerald-900/50 bg-forest-900/50">
+        <!-- Page Header & Quick-Jump Filter Bar -->
+        <section class="py-12 sm:py-16 border-b border-white/10 bg-gradient-to-b from-forest-900/90 to-forest-950">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-2xl space-y-3">
-                    <p class="text-xs font-bold uppercase tracking-widest text-sage">Study Library</p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amberleaf text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-bolt"></i> Bite-Sized English &amp; Free Practice
+                    </div>
                     <h1 class="text-3xl sm:text-5xl font-serif font-bold text-white tracking-tight">
-                        Videos, Worksheets &amp; Guides
+                        Watch, Learn &amp; Practise
                     </h1>
-                    <p class="text-emerald-100/75 text-sm sm:text-base leading-relaxed">
-                        Focused exam-prep video lessons, printable PDF exercises, and interactive guides exploring English language, history, and culture.
+                    <p class="text-emerald-100/80 text-sm sm:text-base leading-relaxed">
+                        Start with a quick story that sparks great English conversation, sharpen your exam strategy, or grab a printable worksheet.
                     </p>
                 </div>
 
-                <!-- Filter Pills -->
-                <div class="flex flex-wrap items-center gap-2 pt-8" id="resource-filters">
-                    <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-bold bg-sage text-forest-950 transition-colors">
-                        All Resources
+                <!-- Color-Coded Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2.5 pt-8" id="resource-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-white text-forest-950 shadow-sm transition-all cursor-pointer">
+                        Show Everything
                     </button>
-                    <button type="button" data-filter="videos" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-forest-800 border border-emerald-800/70 text-emerald-100 hover:border-sage transition-colors">
-                        Exam Prep Videos (6)
+                    <button type="button" data-filter="conversation" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-amber-950/60 border border-amber-500/40 text-amber-200 hover:bg-amber-500 hover:text-forest-950 transition-all cursor-pointer">
+                        <i class="fa-solid fa-lightbulb mr-1.5"></i>Did You Know? (4)
                     </button>
-                    <button type="button" data-filter="worksheets" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-forest-800 border border-emerald-800/70 text-emerald-100 hover:border-sage transition-colors">
-                        PDF Worksheets (5)
+                    <button type="button" data-filter="exams" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 hover:bg-sage hover:text-forest-950 transition-all cursor-pointer">
+                        <i class="fa-solid fa-graduation-cap mr-1.5"></i>Exam Prep Videos (6)
                     </button>
-                    <button type="button" data-filter="guides" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-forest-800 border border-emerald-800/70 text-emerald-100 hover:border-sage transition-colors">
-                        Guides &amp; Culture Videos (8)
+                    <button type="button" data-filter="worksheets" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sky-950/60 border border-sky-500/40 text-sky-200 hover:bg-sky-400 hover:text-forest-950 transition-all cursor-pointer">
+                        <i class="fa-solid fa-file-pdf mr-1.5"></i>PDF Worksheets (5)
                     </button>
                 </div>
             </div>
         </section>
 
-        <!-- Section 1: Exam Prep Video Series -->
-        <section id="videos" data-category="videos" class="resource-section py-14 sm:py-16 border-b border-emerald-900/50">
+        <!-- SECTION 1: DID YOU KNOW? TOPICS FOR CONVERSATION (Warm Amber & Terracotta Theme) -->
+        <section id="did-you-know" data-category="conversation" class="resource-section py-14 sm:py-16 border-b border-amber-500/15 bg-gradient-to-b from-[#171109] via-[#120D08] to-forest-950">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-8">
-                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Exam Prep Series</p>
-                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Core Skills &amp; Exam Strategy</h2>
-                    <p class="text-emerald-100/70 text-sm mt-1">Six short guides covering every stage of your English exam.</p>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-amberleaf mb-1">
+                            <i class="fa-solid fa-comments mr-1"></i> Easy Watch &bull; Great Discussion
+                        </p>
+                        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Did You Know? Topics for Conversation</h2>
+                        <p class="text-amber-100/75 text-sm mt-1">Surprising stories behind everyday words, drinks, and traditions. Watch a clip and bring your thoughts to class.</p>
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
-                        <div class="mb-4">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Part 01</span>
-                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Exam Success: Where to Start</h3>
-                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
-                                How English exams are structured and how to plan your preparation effectively.
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+                    
+                    <!-- CARD: History of Beer -->
+                    <article class="resource-card card-amber rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-amber-500/30 bg-black mb-4 cursor-pointer video-trigger" data-video-id="REPLACE_WITH_BEER_VIDEO_ID">
+                                <img src="beer-history.jpg" onerror="this.src='https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=800&q=80';" alt="The History of Beer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+                                    <div class="w-14 h-14 bg-amber-500 group-hover:bg-amber-400 rounded-full flex items-center justify-center text-forest-950 shadow-xl transition-transform duration-300 group-hover:scale-110">
+                                        <i class="fa-solid fa-play text-xl ml-0.5"></i>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-amberleaf text-[11px] font-bold uppercase tracking-wider border border-amber-500/30">
+                                    Social History
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-medium">
+                                    Click to Play
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif font-bold text-xl text-white group-hover:text-amberleaf transition-colors">
+                                How Beer Built Civilization (and Saved Lives)
+                            </h3>
+                            <p class="text-sm text-amber-100/75 mt-1.5 leading-relaxed">
+                                From ancient Mesopotamia to medieval Europe: why brewing was safer than drinking water, and the English words it left behind.
                             </p>
                         </div>
-                        <div class="w-full aspect-video rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950">
-                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Exam Success: Where to Start" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+                        <div class="mt-4 pt-3 border-t border-amber-500/15 flex items-center justify-between text-xs">
+                            <span class="text-amber-200/80 font-medium"><i class="fa-regular fa-comment-dots mr-1 text-amberleaf"></i> Ask yourself: Pub culture vs. Bar culture</span>
                         </div>
                     </article>
-                    <!-- Additional exam prep cards... -->
-                </div>
-            </div>
-        </section>
 
-        <!-- Section 2: PDF Worksheets -->
-        <section id="worksheets" data-category="worksheets" class="resource-section py-14 sm:py-16 border-b border-emerald-900/50">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-8">
-                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Printable Materials</p>
-                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">PDF Worksheets &amp; Practice Sets</h2>
-                    <p class="text-emerald-100/70 text-sm mt-1">Downloadable exercises, answer keys, and vocabulary sheets.</p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Worksheets content... -->
-                </div>
-            </div>
-        </section>
+                    <!-- CARD: Days of the Week -->
+                    <article class="resource-card card-amber rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-amber-500/30 bg-black mb-4 cursor-pointer video-trigger" data-video-id="REPLACE_WITH_DAYS_VIDEO_ID">
+                                <img src="days-of-week.jpg" onerror="this.src='https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80';" alt="Days of the Week" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+                                    <div class="w-14 h-14 bg-amber-500 group-hover:bg-amber-400 rounded-full flex items-center justify-center text-forest-950 shadow-xl transition-transform duration-300 group-hover:scale-110">
+                                        <i class="fa-solid fa-play text-xl ml-0.5"></i>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-amberleaf text-[11px] font-bold uppercase tracking-wider border border-amber-500/30">
+                                    Word Origins
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-medium">
+                                    Click to Play
+                                </span>
+                            </div>
 
-        <!-- Section 3: Interactive Guides & Culture Videos -->
-        <section id="deep-dives" data-category="guides" class="resource-section py-14 sm:py-16">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-8">
-                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">Culture &amp; Language Guides</p>
-                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Deep Dives &amp; Life Skills</h2>
-                    <p class="text-emerald-100/70 text-sm mt-1">Explorations of language history, career paths, and cultural phenomena.</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    
-                    <!-- CARD: Why We Use Arabic Numerals -->
-                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
-                        <div class="mb-4">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Culture &amp; Language History</span>
-                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">Why We Use Arabic Numerals</h3>
-                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
-                                Exploring our shared human origin through the numbers that connect civilizations—from India and Baghdad to the modern world.
+                            <h3 class="font-serif font-bold text-xl text-white group-hover:text-amberleaf transition-colors">
+                                Norse Gods &amp; Roman Planets: Days of the Week
+                            </h3>
+                            <p class="text-sm text-amber-100/75 mt-1.5 leading-relaxed">
+                                Why Italian uses Roman gods (Martedì, Giovedì) while English worships Thor, Odin, and Freya every single week.
                             </p>
                         </div>
-                        <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950 group/video cursor-pointer">
-                            <img src="arabic-numerals.jpg" alt="Why We Use Arabic Numerals video thumbnail" class="w-full h-full object-cover transition-transform duration-300 group-hover/video:scale-105">
-                            <!-- YouTube Play Overlay -->
-                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition-all duration-300 group-hover/video:bg-black/15">
-                                <div class="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover/video:scale-110">
-                                    <i class="fa-solid fa-play text-xl ml-0.5"></i>
+
+                        <div class="mt-4 pt-3 border-t border-amber-500/15 flex items-center justify-between text-xs">
+                            <span class="text-amber-200/80 font-medium"><i class="fa-regular fa-comment-dots mr-1 text-amberleaf"></i> English vs. Italian hidden connections</span>
+                        </div>
+                    </article>
+
+                    <!-- CARD: Why We Use Arabic Numerals -->
+                    <article class="resource-card card-amber rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-amber-500/30 bg-black mb-4 cursor-pointer video-trigger" data-video-id="REPLACE_WITH_ARABIC_VIDEO_ID">
+                                <img src="arabic-numerals.jpg" onerror="this.src='https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80';" alt="Why We Use Arabic Numerals" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+                                    <div class="w-14 h-14 bg-amber-500 group-hover:bg-amber-400 rounded-full flex items-center justify-center text-forest-950 shadow-xl transition-transform duration-300 group-hover:scale-110">
+                                        <i class="fa-solid fa-play text-xl ml-0.5"></i>
+                                    </div>
                                 </div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-amberleaf text-[11px] font-bold uppercase tracking-wider border border-amber-500/30">
+                                    Shared History
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-medium">
+                                    Click to Play
+                                </span>
                             </div>
+
+                            <h3 class="font-serif font-bold text-xl text-white group-hover:text-amberleaf transition-colors">
+                                Why We Use Arabic Numerals (and the Magic of Zero)
+                            </h3>
+                            <p class="text-sm text-amber-100/75 mt-1.5 leading-relaxed">
+                                How an invention from India travelled through Baghdad and Fibonacci's Pisa to replace clunky Roman numerals forever.
+                            </p>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-amber-500/15 flex items-center justify-between text-xs">
+                            <span class="text-amber-200/80 font-medium"><i class="fa-regular fa-comment-dots mr-1 text-amberleaf"></i> Try doing long division in Roman numerals!</span>
                         </div>
                     </article>
 
                     <!-- CARD: The Best Job That Needs No Qualifications -->
-                    <article class="forest-card rounded-xl p-5 flex flex-col justify-between">
-                        <div class="mb-4">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-sage">Life Skills &amp; History</span>
-                            <h3 class="font-serif font-bold text-lg text-white mt-0.5">The Best Job That Needs No Qualifications</h3>
-                            <p class="text-xs text-emerald-100/70 mt-1 leading-relaxed">
-                                A look at hereditary trades—from Smiths, Porters, and Fabbri to the ultimate inherited job: the Monarchy.
+                    <article class="resource-card card-amber rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-amber-500/30 bg-black mb-4 cursor-pointer video-trigger" data-video-id="REPLACE_WITH_MONARCHY_VIDEO_ID">
+                                <img src="no-qualifications.jpg" onerror="this.src='https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80';" alt="The Best Job That Needs No Qualifications" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+                                    <div class="w-14 h-14 bg-amber-500 group-hover:bg-amber-400 rounded-full flex items-center justify-center text-forest-950 shadow-xl transition-transform duration-300 group-hover:scale-110">
+                                        <i class="fa-solid fa-play text-xl ml-0.5"></i>
+                                    </div>
+                                </div>
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-sm text-amberleaf text-[11px] font-bold uppercase tracking-wider border border-amber-500/30">
+                                    British Culture
+                                </span>
+                                <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white text-xs font-medium">
+                                    Click to Play
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif font-bold text-xl text-white group-hover:text-amberleaf transition-colors">
+                                The Best Job That Needs No Qualifications
+                            </h3>
+                            <p class="text-sm text-amber-100/75 mt-1.5 leading-relaxed">
+                                From Smiths, Bakers, and Fabbri to the ultimate family business: how surnames evolved into the British Monarchy.
                             </p>
                         </div>
-                        <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-emerald-800/70 bg-forest-950 group/video cursor-pointer">
-                            <img src="no-qualifications.jpg" alt="The Best Job That Needs No Qualifications video thumbnail" class="w-full h-full object-cover transition-transform duration-300 group-hover/video:scale-105">
-                            <!-- YouTube Play Overlay -->
-                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition-all duration-300 group-hover/video:bg-black/15">
-                                <div class="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover/video:scale-110">
-                                    <i class="fa-solid fa-play text-xl ml-0.5"></i>
-                                </div>
-                            </div>
+
+                        <div class="mt-4 pt-3 border-t border-amber-500/15 flex items-center justify-between text-xs">
+                            <span class="text-amber-200/80 font-medium"><i class="fa-regular fa-comment-dots mr-1 text-amberleaf"></i> Debate: Tradition vs. Modern Democracy</span>
                         </div>
                     </article>
 
-                    <!-- Additional guides... -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: EXAM PREPARATION MATERIAL (Emerald & Sage Theme) -->
+        <section id="exam-videos" data-category="exams" class="resource-section py-14 sm:py-16 border-b border-emerald-500/15 bg-gradient-to-b from-forest-950 via-[#081A13] to-forest-950">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sage mb-1">
+                        <i class="fa-solid fa-bullseye mr-1"></i> Cambridge &bull; IELTS &bull; Trinity
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">Exam Preparation Series</h2>
+                    <p class="text-emerald-100/75 text-sm mt-1">Practical, no-nonsense strategies to boost your score across every section of your exam.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Exam Card 1 -->
+                    <article class="resource-card card-emerald rounded-2xl p-5 flex flex-col justify-between group">
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-sage text-[11px] font-bold uppercase tracking-wider">Part 01</span>
+                                <span class="text-xs text-emerald-300/60"><i class="fa-regular fa-clock mr-1"></i>4 min</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-white group-hover:text-sage transition-colors">Exam Success: Where to Start</h3>
+                            <p class="text-xs text-emerald-100/75 mt-1 leading-relaxed">
+                                How English exams are structured and how to build a realistic study plan that actually sticks.
+                            </p>
+                        </div>
+                        <div class="w-full aspect-video rounded-xl overflow-hidden border border-emerald-800/70 bg-forest-950">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Exam Success: Where to Start" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </article>
+
+                    <!-- Exam Card 2 -->
+                    <article class="resource-card card-emerald rounded-2xl p-5 flex flex-col justify-between group">
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-sage text-[11px] font-bold uppercase tracking-wider">Part 02</span>
+                                <span class="text-xs text-emerald-300/60"><i class="fa-regular fa-clock mr-1"></i>5 min</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-white group-hover:text-sage transition-colors">Reading &amp; Use of English</h3>
+                            <p class="text-xs text-emerald-100/75 mt-1 leading-relaxed">
+                                Spotting collocations, fixed phrases, and word-formation patterns without wasting time.
+                            </p>
+                        </div>
+                        <div class="w-full aspect-video rounded-xl overflow-hidden border border-emerald-800/70 bg-forest-950">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Reading & Use of English" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </article>
+
+                    <!-- Exam Card 3 -->
+                    <article class="resource-card card-emerald rounded-2xl p-5 flex flex-col justify-between group">
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-sage text-[11px] font-bold uppercase tracking-wider">Part 03</span>
+                                <span class="text-xs text-emerald-300/60"><i class="fa-regular fa-clock mr-1"></i>5 min</span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-white group-hover:text-sage transition-colors">Speaking Under Pressure</h3>
+                            <p class="text-xs text-emerald-100/75 mt-1 leading-relaxed">
+                                Natural filler phrases, buying thinking time, and keeping your cool with the examiner.
+                            </p>
+                        </div>
+                        <div class="w-full aspect-video rounded-xl overflow-hidden border border-emerald-800/70 bg-forest-950">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Speaking Under Pressure" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: PDF WORKSHEETS & PRACTICE SETS (Slate & Sky Cyan Theme) -->
+        <section id="worksheets" data-category="worksheets" class="resource-section py-14 sm:py-16 bg-gradient-to-b from-forest-950 via-[#08131E] to-forest-950">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-8">
+                    <p class="text-xs font-bold uppercase tracking-widest text-sky-400 mb-1">
+                        <i class="fa-solid fa-download mr-1"></i> Free Printable Downloads
+                    </p>
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-white">PDF Worksheets &amp; Cheat Sheets</h2>
+                    <p class="text-sky-100/75 text-sm mt-1">Click to open or download ready-to-print exercises with full answer keys.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Worksheet Card 1 -->
+                    <a href="#" class="resource-card card-sky rounded-2xl p-6 flex flex-col justify-between group block">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg group-hover:bg-sky-400 group-hover:text-forest-950 transition-colors">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-sky-950 border border-sky-700/60 text-sky-300 text-[11px] font-bold">
+                                    B1 / B2 Level
+                                </span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                                Italian-English False Friends Cheat Sheet
+                            </h3>
+                            <p class="text-xs text-sky-100/75 mt-2 leading-relaxed">
+                                Stop saying "actually" for "attualmente" or "sensible" for "sensibile". Includes quick self-test exercises.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-sky-500/15 flex items-center justify-between text-xs font-bold text-sky-400 group-hover:text-sky-300">
+                            <span>Download PDF + Key</span>
+                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </a>
+
+                    <!-- Worksheet Card 2 -->
+                    <a href="#" class="resource-card card-sky rounded-2xl p-6 flex flex-col justify-between group block">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg group-hover:bg-sky-400 group-hover:text-forest-950 transition-colors">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-sky-950 border border-sky-700/60 text-sky-300 text-[11px] font-bold">
+                                    B2 / C1 Level
+                                </span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                                Key Word Transformations Pack
+                            </h3>
+                            <p class="text-xs text-sky-100/75 mt-2 leading-relaxed">
+                                30 classic Cambridge First &amp; Advanced sentence transformations targeting passive voice, conditionals, and phrasal verbs.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-sky-500/15 flex items-center justify-between text-xs font-bold text-sky-400 group-hover:text-sky-300">
+                            <span>Download PDF + Key</span>
+                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </a>
+
+                    <!-- Worksheet Card 3 -->
+                    <a href="#" class="resource-card card-sky rounded-2xl p-6 flex flex-col justify-between group block">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg group-hover:bg-sky-400 group-hover:text-forest-950 transition-colors">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-sky-950 border border-sky-700/60 text-sky-300 text-[11px] font-bold">
+                                    All Levels
+                                </span>
+                            </div>
+                            <h3 class="font-serif font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                                Prepositions of Time &amp; Place Map
+                            </h3>
+                            <p class="text-xs text-sky-100/75 mt-2 leading-relaxed">
+                                A clean visual guide to <span class="text-white font-semibold">in, on, at</span> so you never second-guess dates, transport, or locations again.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-sky-500/15 flex items-center justify-between text-xs font-bold text-sky-400 group-hover:text-sky-300">
+                            <span>Download PDF + Key</span>
+                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </div>
+                    </a>
+
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Mobile Menu Script -->
+    <!-- Footer -->
+    <footer class="bg-forest-950 border-t border-emerald-900/60 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW English Logo" class="h-10 w-10 rounded-lg object-cover border border-emerald-800/70">
+                <div>
+                    <p class="font-serif font-bold text-white text-sm">JW English &bull; James Wynne</p>
+                    <p class="text-xs text-emerald-100/60">English Lessons, Exam Prep &amp; Interactive Learning</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4 text-emerald-200/80 text-lg">
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" aria-label="Website" class="hover:text-sage transition-colors"><i class="fa-solid fa-globe"></i></a>
+                <a href="mailto:jwenglish@outlook.it" aria-label="Email" class="hover:text-sage transition-colors"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-sage transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-red-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-blue-400 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts: Mobile Menu, Category Filter & Click-to-Play Videos -->
     <script>
+        // Mobile Menu Toggle
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
         if (btn && menu) {
@@ -258,6 +514,51 @@
                 menu.classList.toggle('hidden');
             });
         }
+
+        // Category Filter Pills
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const sections = document.querySelectorAll('.resource-section');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+
+                // Reset active pill styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-white', 'text-forest-950', 'font-bold');
+                });
+                button.classList.add('bg-white', 'text-forest-950', 'font-bold');
+
+                // Show/hide sections
+                sections.forEach(sec => {
+                    if (filter === 'all' || sec.getAttribute('data-category') === filter) {
+                        sec.classList.remove('hidden');
+                    } else {
+                        sec.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Click-to-Play YouTube Thumbnail Replacement
+        document.querySelectorAll('.video-trigger').forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const videoId = trigger.getAttribute('data-video-id');
+                if (!videoId || videoId.startsWith('REPLACE_')) {
+                    alert('Add your YouTube video ID in the data-video-id attribute to play directly here!');
+                    return;
+                }
+                const iframe = document.createElement('iframe');
+                iframe.className = 'w-full h-full';
+                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                iframe.title = 'YouTube video player';
+                iframe.frameBorder = '0';
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                trigger.innerHTML = '';
+                trigger.appendChild(iframe);
+            });
+        });
     </script>
 </body>
 </html>
