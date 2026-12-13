@@ -1,717 +1,1166 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JW English | James Wynne - English That Actually Clicks</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="./jw_trans.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JW English — Learn English with James Wynne</title>
+  <meta name="description" content="Practical, engaging English lessons, free printable grammar worksheets, interactive language curiosities, and video guides with James Wynne.">
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        display: ['Space Grotesk', 'sans-serif'],
-                    },
-                    colors: {
-                        ink: {
-                            950: '#060811',
-                            900: '#0D1224',
-                            800: '#151D38',
-                            700: '#1F2A4D',
-                        },
-                        pop: {
-                            cyan: '#00E5FF',
-                            violet: '#9D4EDD',
-                            lime: '#10B981',
-                            amber: '#FFB703',
-                            rose: '#FF4D6D'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Clean Modern Sans-Serif Fonts (Plus Jakarta Sans + Inter + JetBrains Mono — zero serif fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        .card-lift {
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0C0E12',
+            card: '#141820',
+            cardHover: '#1B202B',
+            borderDark: '#1E2430',
+            borderLight: '#2E3748',
+            textMain: '#F8FAFC',
+            textMuted: '#A1ACB8',
+            textDim: '#6E7A8A',
+            gold: '#F59E0B',
+            goldHover: '#D97706',
+          },
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
         }
-        .card-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 32px -10px rgba(0, 229, 255, 0.22);
-        }
-        .sharp-avatar {
-            image-rendering: -webkit-optimize-contrast;
-            filter: contrast(1.06) saturate(1.06);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0C0E12;
+      color: #F8FAFC;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      text-shadow: none !important;
+    }
+
+    /* Crisp greyscale portrait styling for me.jpg */
+    .portrait-greyscale {
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .portrait-frame:hover .portrait-greyscale {
+      filter: grayscale(100%) contrast(1.14);
+    }
+
+    /* Subtle architectural grid background */
+    .grid-backdrop {
+      background-size: 44px 44px;
+      background-image:
+        linear-gradient(to right, rgba(30, 36, 48, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 36, 48, 0.45) 1px, transparent 1px);
+    }
+
+    /* Clean dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0E12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E2430;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2E3748;
+    }
+  </style>
 </head>
-<body class="bg-ink-950 text-slate-100 font-sans antialiased selection:bg-pop-cyan selection:text-ink-950 min-h-screen flex flex-col">
+<body class="bg-base text-textMain selection:bg-gold selection:text-base overflow-x-hidden">
 
-    <!-- Top Navigation -->
-    <header class="sticky top-0 z-50 bg-ink-950/90 backdrop-blur-xl border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="relative">
-                        <img src="./jw_trans.png"
-                             onerror="this.onerror=null; this.src='https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg';"
-                             alt="JW English Logo"
-                             class="h-10 sm:h-11 w-auto rounded-lg object-contain transition-transform duration-300 group-hover:scale-105" />
-                        <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pop-cyan opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pop-cyan"></span>
-                        </span>
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-display text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-pop-cyan transition-colors">JW ENGLISH</span>
-                        <span class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">James Wynne</span>
-                    </div>
-                </a>
+  <!-- TOP STUDENT QUICK-ACCESS BAR -->
+  <div class="border-b border-borderDark bg-card px-4 py-2 text-xs text-textMuted">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
+        <span>Personalized English Lessons in Ivrea &amp; Online + Free Student Study Hub</span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="resources.html" class="text-textMain hover:text-gold underline underline-offset-4 transition-colors">All Resources</a>
+        <span class="text-borderLight">/</span>
+        <a href="vlog.html" class="text-textMain hover:text-gold underline underline-offset-4 transition-colors">Video Vlog</a>
+        <span class="text-borderLight">/</span>
+        <a href="#contact" class="text-gold hover:underline underline-offset-4 transition-colors">Book a Chat</a>
+      </div>
+    </div>
+  </div>
 
-                <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-300">
-                    <a href="#about" class="hover:text-pop-cyan transition-colors">About Me</a>
-                    <a href="#videos" class="hover:text-pop-violet transition-colors">Videos</a>
-                    <a href="#worksheets" class="hover:text-pop-amber transition-colors">Worksheets</a>
-                    <a href="#vlogs" class="hover:text-pop-rose transition-colors">Vlogs</a>
-                    <a href="#contact" class="hover:text-pop-lime transition-colors">Contact</a>
-                </nav>
-
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="index_it.html" class="px-3 py-1.5 rounded-xl border border-slate-700 bg-ink-900 hover:border-pop-cyan text-xs font-extrabold transition-all text-slate-200">
-                        🇮🇹 IT
-                    </a>
-                    <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-pop-lime hover:brightness-110 text-ink-950 text-sm font-extrabold transition-all inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>WhatsApp</span>
-                    </a>
-                </div>
-
-                <div class="flex items-center gap-2 md:hidden">
-                    <a href="index_it.html" class="px-2.5 py-1.5 rounded-xl border border-slate-700 bg-ink-900 text-xs font-extrabold text-slate-200">🇮🇹 IT</a>
-                    <button id="mobile-menu-btn" type="button" class="p-2 rounded-xl text-slate-200 hover:bg-ink-800" aria-label="Menu">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+  <!-- STICKY HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-base/95 backdrop-blur border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo & Name -->
+      <a href="index.html" class="flex items-center gap-3 group shrink-0">
+        <img
+          src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg"
+          alt="JW English Logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/80x80/141820/F59E0B?text=JW';"
+          class="w-10 h-10 rounded-lg object-cover border border-borderLight group-hover:border-gold transition-colors"
+        >
+        <div>
+          <span class="font-heading font-extrabold text-lg tracking-tight text-textMain block leading-none">James Wynne</span>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-gold block mt-1">JW English Portal</span>
         </div>
+      </a>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-ink-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
-            <a href="#about" class="block px-3 py-2 rounded-xl text-slate-200 font-bold hover:bg-ink-800">About Me</a>
-            <a href="#videos" class="block px-3 py-2 rounded-xl text-pop-cyan font-bold hover:bg-ink-800">Videos</a>
-            <a href="#worksheets" class="block px-3 py-2 rounded-xl text-pop-amber font-bold hover:bg-ink-800">Exercises &amp; Worksheets</a>
-            <a href="#vlogs" class="block px-3 py-2 rounded-xl text-pop-rose font-bold hover:bg-ink-800">Vlogs</a>
-            <a href="#contact" class="block px-3 py-2 rounded-xl text-pop-lime font-bold hover:bg-ink-800">Contact</a>
-            <div class="pt-2">
-                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="block w-full py-3 rounded-xl bg-pop-lime text-ink-950 font-extrabold text-center">
-                    <i class="fa-brands fa-whatsapp mr-2"></i> Chat on WhatsApp
-                </a>
-            </div>
-        </div>
-    </header>
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <a href="#did-you-know" class="text-textMuted hover:text-gold transition-colors py-2">Did You Know?</a>
+        <a href="#worksheets" class="text-textMuted hover:text-gold transition-colors py-2">Worksheets &amp; PDFs</a>
+        <a href="#videos" class="text-textMuted hover:text-gold transition-colors py-2">Reference Videos</a>
+        <a href="resources.html" class="text-textMuted hover:text-gold transition-colors py-2">Resources</a>
+        <a href="vlog.html" class="text-textMuted hover:text-gold transition-colors py-2">Vlog</a>
+        <a href="#contact" class="text-textMuted hover:text-gold transition-colors py-2">Contact Me</a>
+      </nav>
 
-    <main class="flex-grow">
+      <!-- Header CTA -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#worksheets" class="px-3.5 py-2 rounded-lg border border-borderLight bg-card hover:border-gold text-xs font-semibold text-textMain transition-colors">
+          Free PDFs
+        </a>
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base text-xs font-bold tracking-wide transition-colors">
+          Contact Me
+        </a>
+      </div>
 
-        <!-- 1. HERO & ABOUT ME -->
-        <section id="about" class="relative py-12 sm:py-16 lg:py-20 overflow-hidden bg-gradient-to-b from-ink-950 via-ink-900 to-ink-950 border-b border-slate-800/70">
-            <div class="absolute -top-10 left-1/4 w-80 h-80 rounded-full bg-pop-violet/15 blur-[120px] pointer-events-none"></div>
-            <div class="absolute bottom-0 right-10 w-96 h-96 rounded-full bg-pop-cyan/15 blur-[130px] pointer-events-none"></div>
-
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    
-                    <!-- Circular Profile Image -->
-                    <div class="lg:col-span-5 flex flex-col items-center text-center">
-                        <div class="relative group">
-                            <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-pop-cyan via-pop-violet to-pop-rose opacity-85 blur-md group-hover:opacity-100 transition duration-300"></div>
-                            <div class="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full overflow-hidden border-4 border-ink-950 bg-ink-900 shadow-2xl">
-                                <img src="./me.jpg" alt="James Wynne - English Teacher" class="w-full h-full object-cover object-top sharp-avatar">
-                            </div>
-                            <span class="absolute bottom-2 right-2 bg-pop-cyan text-ink-950 text-xs font-extrabold px-3 py-1 rounded-full shadow-lg border-2 border-ink-950 uppercase tracking-wider">
-                                Online &amp; Ivrea
-                            </span>
-                        </div>
-
-                        <div class="mt-5 space-y-1.5">
-                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">James Wynne</h2>
-                            <p class="text-xs font-extrabold text-pop-cyan uppercase tracking-widest">Qualified English Teacher &amp; Linguist</p>
-                            <div class="flex flex-wrap justify-center gap-2 pt-2">
-                                <span class="bg-ink-800 text-slate-200 border border-slate-700 text-xs font-bold px-3 py-1 rounded-full">20+ Years Exp</span>
-                                <span class="bg-ink-800 text-slate-200 border border-slate-700 text-xs font-bold px-3 py-1 rounded-full">UK Native</span>
-                                <span class="bg-pop-violet/20 text-purple-200 border border-pop-violet/40 text-xs font-bold px-3 py-1 rounded-full">Teens &amp; Young Adults</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Short Pitch & Dedicated App -->
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 bg-pop-cyan/10 border border-pop-cyan/30 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-pop-cyan uppercase tracking-wider">
-                            <i class="fa-solid fa-bolt"></i> Real English · Zero Boring Textbooks
-                        </div>
-
-                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.12]">
-                            Speak English With <span class="bg-gradient-to-r from-pop-cyan via-pop-violet to-pop-rose bg-clip-text text-transparent">Confidence &amp; Flow.</span>
-                        </h1>
-
-                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                            Hi! I'm James—a qualified, enthusiastic, and personable native English teacher with over 20 years of experience. Whether you're preparing for an exam, sharpening your speaking, or building real-world fluency, we keep lessons practical, engaging, and built around how you actually think.
-                        </p>
-
-                        <!-- Dedicated Student App Box -->
-                        <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-ink-900 to-ink-800 border border-pop-cyan/40 shadow-xl space-y-3">
-                            <div class="flex items-start gap-3.5">
-                                <div class="w-11 h-11 rounded-xl bg-pop-cyan/15 border border-pop-cyan/40 text-pop-cyan flex items-center justify-center text-xl shrink-0">
-                                    <i class="fa-solid fa-mobile-screen-button"></i>
-                                </div>
-                                <div class="space-y-1">
-                                    <span class="text-[11px] font-extrabold text-pop-cyan uppercase tracking-wider">Included With Your Course</span>
-                                    <h3 class="font-display text-base sm:text-lg font-bold text-white">Every Student Gets Their Own Dedicated App</h3>
-                                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                        Follow your lessons, play custom quizzes, review vocabulary, and practice straight on your phone, tablet, or laptop whenever and wherever you like.
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="pt-1 flex flex-wrap gap-2.5">
-                                <a href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/" target="_blank" rel="noopener" class="px-4 py-2 bg-pop-cyan text-ink-950 font-extrabold text-xs rounded-xl hover:brightness-110 transition-all inline-flex items-center gap-1.5">
-                                    <i class="fa-solid fa-gamepad"></i>
-                                    <span>Try Demo Quiz App</span>
-                                </a>
-                                <a href="#contact" class="px-4 py-2 bg-ink-950 text-slate-200 border border-slate-700 font-bold text-xs rounded-xl hover:border-pop-cyan transition-all">
-                                    Book a Chat
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. VIDEOS (Horizontal Scroll + Arrow Buttons + Overlapping YouTube Cards) -->
-        <section id="videos" class="py-12 sm:py-16 bg-ink-900 border-b border-slate-800/70">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest text-pop-cyan">
-                            <i class="fa-brands fa-youtube mr-1"></i> Watch &amp; Talk
-                        </span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                            Fun Videos &amp; Conversation Starters
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                            Click any preview card to play right here, or use the arrows to scroll across.
-                        </p>
-                    </div>
-
-                    <!-- Scroll Controls -->
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="video-prev" aria-label="Scroll videos left" class="w-10 h-10 rounded-full bg-ink-950 border border-slate-700 text-slate-200 hover:border-pop-cyan hover:text-pop-cyan flex items-center justify-center transition-all cursor-pointer">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                        <button type="button" id="video-next" aria-label="Scroll videos right" class="w-10 h-10 rounded-full bg-ink-950 border border-slate-700 text-slate-200 hover:border-pop-cyan hover:text-pop-cyan flex items-center justify-center transition-all cursor-pointer">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Horizontal Track -->
-                <div id="video-track" class="flex gap-5 overflow-x-auto no-scrollbar scroll-smooth pb-3">
-
-                    <!-- Video 1: Beer for Breakfast -->
-                    <article class="card-lift w-72 sm:w-80 shrink-0 bg-ink-950 border border-slate-800 hover:border-pop-amber/60 rounded-2xl p-3.5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 video-trigger cursor-pointer group mb-3" data-video-id="YCWkwfJKrdM">
-                                <img src="beer-guide.jpg" alt="Beer for Breakfast?" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-90 group-hover:opacity-100">
-                                <!-- Overlapping YouTube Card -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-2.5">
-                                    <div class="w-full bg-ink-950/90 backdrop-blur-md rounded-xl p-2 border border-pop-amber/40 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
-                                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                            </span>
-                                            <div class="min-w-0">
-                                                <p class="text-[9px] font-extrabold uppercase text-red-400 tracking-wider">YouTube Preview</p>
-                                                <p class="text-xs font-bold text-white truncate">Beer for Breakfast?</p>
-                                            </div>
-                                        </div>
-                                        <span class="px-2 py-0.5 rounded bg-pop-amber text-ink-950 text-[10px] font-extrabold shrink-0">Play</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="inline-block text-[10px] font-extrabold text-pop-amber bg-pop-amber/10 border border-pop-amber/30 px-2 py-0.5 rounded-full uppercase">Did You Know?</span>
-                            <h3 class="font-display font-bold text-base text-white mt-1.5">Beer for Breakfast?</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Why did people drink beer instead of water in the past? Let's talk about breakfast &amp; old habits.</p>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-slate-400"><i class="fa-regular fa-comment mr-1 text-pop-amber"></i> Morning habits</span>
-                            <a href="https://youtu.be/YCWkwfJKrdM" target="_blank" rel="noopener" class="text-pop-cyan hover:underline">YouTube &rarr;</a>
-                        </div>
-                    </article>
-
-                    <!-- Video 2: Days of the Week -->
-                    <article class="card-lift w-72 sm:w-80 shrink-0 bg-ink-950 border border-slate-800 hover:border-pop-cyan/60 rounded-2xl p-3.5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 video-trigger cursor-pointer group mb-3" data-video-id="UxGGbt-EYE4">
-                                <img src="days-planets-guide.jpg" alt="Days of the Week" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-90 group-hover:opacity-100">
-                                <!-- Overlapping YouTube Card -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-2.5">
-                                    <div class="w-full bg-ink-950/90 backdrop-blur-md rounded-xl p-2 border border-pop-cyan/40 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
-                                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                            </span>
-                                            <div class="min-w-0">
-                                                <p class="text-[9px] font-extrabold uppercase text-red-400 tracking-wider">YouTube Preview</p>
-                                                <p class="text-xs font-bold text-white truncate">Days of the Week</p>
-                                            </div>
-                                        </div>
-                                        <span class="px-2 py-0.5 rounded bg-pop-cyan text-ink-950 text-[10px] font-extrabold shrink-0">Play</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="inline-block text-[10px] font-extrabold text-pop-cyan bg-pop-cyan/10 border border-pop-cyan/30 px-2 py-0.5 rounded-full uppercase">Word Origins</span>
-                            <h3 class="font-display font-bold text-base text-white mt-1.5">Where Do Day Names Come From?</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Monday, Wednesday, Friday... how English weekday names come from ancient gods and planets.</p>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-slate-400"><i class="fa-regular fa-comment mr-1 text-pop-cyan"></i> Weekdays &amp; myths</span>
-                            <a href="https://youtu.be/UxGGbt-EYE4" target="_blank" rel="noopener" class="text-pop-cyan hover:underline">YouTube &rarr;</a>
-                        </div>
-                    </article>
-
-                    <!-- Video 3: Being a King -->
-                    <article class="card-lift w-72 sm:w-80 shrink-0 bg-ink-950 border border-slate-800 hover:border-pop-violet/60 rounded-2xl p-3.5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 video-trigger cursor-pointer group mb-3" data-video-id="PQrNvdW_d10">
-                                <img src="no-qualifications.jpg" alt="Jobs With No Exams: Being a King!" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-90 group-hover:opacity-100">
-                                <!-- Overlapping YouTube Card -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-2.5">
-                                    <div class="w-full bg-ink-950/90 backdrop-blur-md rounded-xl p-2 border border-pop-violet/40 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
-                                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                            </span>
-                                            <div class="min-w-0">
-                                                <p class="text-[9px] font-extrabold uppercase text-red-400 tracking-wider">YouTube Preview</p>
-                                                <p class="text-xs font-bold text-white truncate">Being a King!</p>
-                                            </div>
-                                        </div>
-                                        <span class="px-2 py-0.5 rounded bg-pop-violet text-white text-[10px] font-extrabold shrink-0">Play</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="inline-block text-[10px] font-extrabold text-purple-300 bg-pop-violet/20 border border-pop-violet/40 px-2 py-0.5 rounded-full uppercase">Culture &amp; Fun</span>
-                            <h3 class="font-display font-bold text-base text-white mt-1.5">Jobs With No Exams: Being a King!</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">No degree, no interview—just family! Is it the ultimate dream job or nonstop pressure?</p>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-slate-400"><i class="fa-regular fa-comment mr-1 text-pop-violet"></i> Dream jobs</span>
-                            <a href="https://youtu.be/PQrNvdW_d10" target="_blank" rel="noopener" class="text-pop-cyan hover:underline">YouTube &rarr;</a>
-                        </div>
-                    </article>
-
-                    <!-- Video 4: Origin of Numbers -->
-                    <article class="card-lift w-72 sm:w-80 shrink-0 bg-ink-950 border border-slate-800 hover:border-pop-lime/60 rounded-2xl p-3.5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 video-trigger cursor-pointer group mb-3" data-video-id="PHXvPBz99kQ">
-                                <img src="arabic-numerals.jpg" alt="The Origin of Numbers & Zero" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-90 group-hover:opacity-100">
-                                <!-- Overlapping YouTube Card -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-2.5">
-                                    <div class="w-full bg-ink-950/90 backdrop-blur-md rounded-xl p-2 border border-pop-lime/40 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
-                                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                            </span>
-                                            <div class="min-w-0">
-                                                <p class="text-[9px] font-extrabold uppercase text-red-400 tracking-wider">YouTube Preview</p>
-                                                <p class="text-xs font-bold text-white truncate">Origin of Numbers</p>
-                                            </div>
-                                        </div>
-                                        <span class="px-2 py-0.5 rounded bg-pop-lime text-ink-950 text-[10px] font-extrabold shrink-0">Play</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="inline-block text-[10px] font-extrabold text-pop-lime bg-pop-lime/10 border border-pop-lime/30 px-2 py-0.5 rounded-full uppercase">Brain Fuel</span>
-                            <h3 class="font-display font-bold text-base text-white mt-1.5">Numbers &amp; Why Zero Changed Everything</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">Where did our digits 1 to 9 come from, and why is "nothing" (zero) so clever?</p>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-slate-400"><i class="fa-regular fa-comment mr-1 text-pop-lime"></i> Trivia &amp; logic</span>
-                            <a href="https://youtu.be/PHXvPBz99kQ" target="_blank" rel="noopener" class="text-pop-cyan hover:underline">YouTube &rarr;</a>
-                        </div>
-                    </article>
-
-                    <!-- Video 5: Intro Video -->
-                    <article class="card-lift w-72 sm:w-80 shrink-0 bg-ink-950 border border-slate-800 hover:border-pop-rose/60 rounded-2xl p-3.5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 video-trigger cursor-pointer group mb-3" data-video-id="OxYK1fevDNs">
-                                <img src="./me.jpg" alt="Meet James Wynne" class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105 opacity-85 group-hover:opacity-100">
-                                <!-- Overlapping YouTube Card -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end p-2.5">
-                                    <div class="w-full bg-ink-950/90 backdrop-blur-md rounded-xl p-2 border border-pop-rose/40 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <span class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
-                                                <i class="fa-solid fa-play text-xs ml-0.5"></i>
-                                            </span>
-                                            <div class="min-w-0">
-                                                <p class="text-[9px] font-extrabold uppercase text-red-400 tracking-wider">YouTube Preview</p>
-                                                <p class="text-xs font-bold text-white truncate">Meet James Wynne</p>
-                                            </div>
-                                        </div>
-                                        <span class="px-2 py-0.5 rounded bg-pop-rose text-white text-[10px] font-extrabold shrink-0">Play</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <span class="inline-block text-[10px] font-extrabold text-pop-rose bg-pop-rose/10 border border-pop-rose/30 px-2 py-0.5 rounded-full uppercase">Welcome</span>
-                            <h3 class="font-display font-bold text-base text-white mt-1.5">How My Lessons Work (2-Min Intro)</h3>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">A quick hello from me on how we build real speaking confidence without stress.</p>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-bold">
-                            <span class="text-slate-400"><i class="fa-regular fa-face-smile mr-1 text-pop-rose"></i> Say hi!</span>
-                            <a href="https://youtu.be/OxYK1fevDNs" target="_blank" rel="noopener" class="text-pop-cyan hover:underline">YouTube &rarr;</a>
-                        </div>
-                    </article>
-
-                </div>
-
-                <div class="mt-4 flex justify-end">
-                    <a href="resources.html" class="text-xs font-extrabold text-pop-cyan hover:underline inline-flex items-center gap-1.5">
-                        <span>Explore All Videos &amp; Exam Prep Tips</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. EXERCISES & WORKSHEETS -->
-        <section id="worksheets" class="py-12 sm:py-16 bg-ink-950 border-b border-slate-800/70">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest text-pop-amber">
-                            <i class="fa-solid fa-file-pdf mr-1"></i> Practice &amp; Downloads
-                        </span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                            Exercises &amp; Worksheets
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                            Bite-sized PDF sheets and free course samples you can open or download right away.
-                        </p>
-                    </div>
-                    <a href="resources.html#worksheets" class="text-xs font-extrabold text-pop-amber hover:underline">
-                        View All Worksheets &rarr;
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    <!-- Worksheet 1 -->
-                    <a href="./2026 BLOCKS 1_2_SAMPLE.pdf" target="_blank" rel="noopener" class="card-lift bg-ink-900 border border-slate-800 hover:border-pop-amber/60 rounded-2xl p-5 flex flex-col justify-between group">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-10 h-10 rounded-xl bg-pop-amber/15 border border-pop-amber/40 text-pop-amber flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-book-open"></i>
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-ink-950 border border-slate-700 text-slate-300 text-[10px] font-extrabold uppercase tracking-wider">Free Sample</span>
-                            </div>
-                            <h3 class="font-display font-bold text-base text-white group-hover:text-pop-amber transition-colors">The Building Blocks of English (PDF)</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Core verbs (Be, Have, Do, Go), real-life Present Perfect, and practical exercises from Levels 1 &amp; 2.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-extrabold text-pop-amber">
-                            <span>Open Free PDF Sample</span>
-                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                        </div>
-                    </a>
-
-                    <!-- Worksheet 2 -->
-                    <a href="resources.html#worksheets" class="card-lift bg-ink-900 border border-slate-800 hover:border-pop-amber/60 rounded-2xl p-5 flex flex-col justify-between group">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-10 h-10 rounded-xl bg-pop-amber/15 border border-pop-amber/40 text-pop-amber flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-language"></i>
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-ink-950 border border-slate-700 text-slate-300 text-[10px] font-extrabold uppercase tracking-wider">B1 / B2</span>
-                            </div>
-                            <h3 class="font-display font-bold text-base text-white group-hover:text-pop-amber transition-colors">False Friends Cheat Sheet</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Stop falling into classic Italian-English traps! Tricky lookalike words explained with real examples.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-extrabold text-pop-amber">
-                            <span>Go to Worksheet</span>
-                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                        </div>
-                    </a>
-
-                    <!-- Worksheet 3 -->
-                    <a href="resources.html#worksheets" class="card-lift bg-ink-900 border border-slate-800 hover:border-pop-amber/60 rounded-2xl p-5 flex flex-col justify-between group">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-10 h-10 rounded-xl bg-pop-amber/15 border border-pop-amber/40 text-pop-amber flex items-center justify-center text-lg">
-                                    <i class="fa-solid fa-comments"></i>
-                                </span>
-                                <span class="px-2.5 py-0.5 rounded-full bg-ink-950 border border-slate-700 text-slate-300 text-[10px] font-extrabold uppercase tracking-wider">All Levels</span>
-                            </div>
-                            <h3 class="font-display font-bold text-base text-white group-hover:text-pop-amber transition-colors">Speaking Prompt Cards</h3>
-                            <p class="text-xs text-slate-400 leading-relaxed">
-                                Fast, fun conversation starters to get you talking naturally without overthinking grammar rules.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-extrabold text-pop-amber">
-                            <span>Go to Worksheet</span>
-                            <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                        </div>
-                    </a>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. VLOGS -->
-        <section id="vlogs" class="py-12 sm:py-16 bg-ink-900 border-b border-slate-800/70">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                    <div>
-                        <span class="text-xs font-extrabold uppercase tracking-widest text-pop-rose">
-                            <i class="fa-solid fa-video mr-1"></i> Stories &amp; Culture
-                        </span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-                            Vlogs &amp; Language Thoughts
-                        </h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                            Real-life British culture, etymology, and reflections on learning languages naturally.
-                        </p>
-                    </div>
-                    <a href="vlog.html" class="px-4 py-2 rounded-xl bg-pop-rose/15 border border-pop-rose/40 text-pop-rose hover:bg-pop-rose hover:text-white text-xs font-extrabold transition-all inline-flex items-center gap-1.5 w-fit">
-                        <span>Open Full Vlog Page</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Vlog Card 1 -->
-                    <div class="card-lift bg-ink-950 border border-slate-800 hover:border-pop-rose/60 rounded-2xl p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="relative aspect-video rounded-xl overflow-hidden bg-slate-900 mb-4 border border-slate-800">
-                                <iframe class="w-full h-full"
-                                        src="https://www.youtube-nocookie.com/embed/OxYK1fevDNs?start=5"
-                                        title="JW English Vlog Intro"
-                                        frameborder="0"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                        allowfullscreen>
-                                </iframe>
-                            </div>
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-pop-rose">Featured Vlog</span>
-                            <h3 class="font-display font-bold text-lg text-white mt-1">Why Context Beats Memorizing Rules</h3>
-                            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
-                                How connecting English words to stories, humour, and what you already know makes speaking click way faster.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-bold">
-                            <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="text-slate-300 hover:text-pop-rose transition-colors">
-                                <i class="fa-brands fa-youtube text-red-500 mr-1"></i> @jameswynne72
-                            </a>
-                            <a href="vlog.html" class="text-pop-rose hover:underline">More Vlogs &rarr;</a>
-                        </div>
-                    </div>
-
-                    <!-- Vlog Card 2 -->
-                    <div class="card-lift bg-gradient-to-br from-ink-950 to-ink-800 border border-slate-800 hover:border-pop-violet/60 rounded-2xl p-6 flex flex-col justify-between">
-                        <div class="space-y-4">
-                            <div class="w-12 h-12 rounded-2xl bg-pop-rose/15 border border-pop-rose/40 text-pop-rose flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-microphone-lines"></i>
-                            </div>
-                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-purple-300 bg-pop-violet/20 px-2.5 py-0.5 rounded-full">
-                                English &amp; Italian Connections
-                            </span>
-                            <h3 class="font-display font-bold text-xl text-white">
-                                Short Reels, Bilingual Subtitles &amp; Everyday Slang
-                            </h3>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Follow my short vlogs on YouTube and Facebook where I break down British expressions, hidden Italian-English twins, and real pronunciation tips in under 2 minutes.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap gap-3">
-                            <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition-all inline-flex items-center gap-2">
-                                <i class="fa-brands fa-youtube"></i> Watch on YouTube
-                            </a>
-                            <a href="vlog.html" class="px-4 py-2 rounded-xl bg-ink-900 border border-slate-700 hover:border-pop-rose text-slate-200 text-xs font-extrabold transition-all">
-                                Browse Vlog Archive
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. CONTACT FORM -->
-        <section id="contact" class="py-12 sm:py-16 bg-ink-950">
-            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-ink-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
-                    <div class="mb-6">
-                        <span class="text-xs font-extrabold uppercase tracking-widest text-pop-lime">
-                            <i class="fa-solid fa-paper-plane mr-1"></i> Get In Touch
-                        </span>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Send Me a Message</h2>
-                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                            Ask about 1-to-1 lessons, your dedicated student app, or exam prep. Sends directly to <span class="text-pop-cyan font-semibold">jwenglish@outlook.it</span>.
-                        </p>
-                    </div>
-
-                    <form id="contact-form" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="sender-name" class="block text-xs font-bold text-slate-300 mb-1.5">Your Name</label>
-                                <input type="text" id="sender-name" name="name" required placeholder="Alex"
-                                       class="w-full px-4 py-2.5 rounded-xl bg-ink-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pop-cyan transition-colors" />
-                            </div>
-                            <div>
-                                <label for="sender-email" class="block text-xs font-bold text-slate-300 mb-1.5">Your Email</label>
-                                <input type="email" id="sender-email" name="email" required placeholder="you@example.com"
-                                       class="w-full px-4 py-2.5 rounded-xl bg-ink-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pop-cyan transition-colors" />
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="sender-message" class="block text-xs font-bold text-slate-300 mb-1.5">Message</label>
-                            <textarea id="sender-message" name="message" rows="3" required placeholder="Tell me what you'd like to improve or ask any question..."
-                                      class="w-full px-4 py-2.5 rounded-xl bg-ink-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pop-cyan transition-colors"></textarea>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-pop-cyan hover:brightness-110 text-ink-950 text-sm font-extrabold transition-all inline-flex items-center gap-2 cursor-pointer">
-                                <i class="fa-solid fa-paper-plane text-xs"></i>
-                                <span>Send Message</span>
-                            </button>
-                            <div class="flex items-center gap-4">
-                                <button type="button" onclick="copyEmailAddress()" class="text-xs font-bold text-slate-400 hover:text-pop-cyan underline transition-colors cursor-pointer">
-                                    Copy email
-                                </button>
-                                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="text-xs font-extrabold text-pop-lime hover:underline inline-flex items-center gap-1">
-                                    <i class="fa-brands fa-whatsapp"></i> Or WhatsApp me
-                                </a>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Always-Visible Unified Footer -->
-    <footer class="bg-ink-950 border-t border-slate-800 py-8 mt-auto">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div class="flex items-center gap-3">
-                <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg"
-                     alt="JW English Logo"
-                     class="h-10 w-10 rounded-xl object-cover border border-slate-700" />
-                <div>
-                    <p class="font-display font-bold text-white text-sm">JW English · James Wynne</p>
-                    <p class="text-xs text-slate-400">&copy; 2026 All rights reserved · Online &amp; Ivrea</p>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-4 text-slate-300 text-lg">
-                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" aria-label="Website" title="Website" class="hover:text-pop-cyan transition-colors"><i class="fa-solid fa-globe"></i></a>
-                <a href="mailto:jwenglish@outlook.it" aria-label="Email" title="Email" class="hover:text-pop-amber transition-colors"><i class="fa-solid fa-envelope"></i></a>
-                <a href="https://wa.me/393515316723" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" class="hover:text-pop-lime transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube" class="hover:text-red-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" class="hover:text-blue-400 transition-colors"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-ink-800 border border-pop-cyan/50 text-white text-xs font-bold shadow-2xl">
-        <i class="fa-solid fa-check text-pop-cyan"></i>
-        <span id="toast-text">Copied!</span>
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg border border-borderDark bg-card text-textMain hover:border-gold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
     </div>
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileBtn && mobileMenu) {
-            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-        }
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-borderDark bg-card px-4 py-4 space-y-2">
+      <a href="#did-you-know" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Did You Know? (4 Articles)</a>
+      <a href="#worksheets" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Downloadable Worksheets &amp; PDFs</a>
+      <a href="#videos" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Reference Videos</a>
+      <a href="resources.html" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Student Resources Page</a>
+      <a href="vlog.html" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Video Vlog Page</a>
+      <a href="#contact" class="block py-2.5 px-3 rounded-lg bg-gold text-base text-sm font-bold text-center mt-2">Contact James Wynne</a>
+    </div>
+  </header>
 
-        // Horizontal Video Scroll Arrows
-        const videoTrack = document.getElementById('video-track');
-        const videoPrev = document.getElementById('video-prev');
-        const videoNext = document.getElementById('video-next');
-        if (videoTrack && videoPrev && videoNext) {
-            videoPrev.addEventListener('click', () => videoTrack.scrollBy({ left: -330, behavior: 'smooth' }));
-            videoNext.addEventListener('click', () => videoTrack.scrollBy({ left: 330, behavior: 'smooth' }));
-        }
+  <main>
+    <!-- HERO SECTION WITH GREYSCALE PORTRAIT (me.jpg) -->
+    <section class="grid-backdrop border-b border-borderDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Column: Engaging Student Value Proposition -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-borderLight bg-card text-xs font-mono text-gold">
+              <span>British English Teacher</span>
+              <span class="text-borderLight">&bull;</span>
+              <span>Ivrea &amp; Online</span>
+            </div>
 
-        // Inline YouTube Video Player Trigger
-        document.querySelectorAll('.video-trigger').forEach(trigger => {
-            trigger.addEventListener('click', () => {
-                const videoId = trigger.getAttribute('data-video-id');
-                if (!videoId) return;
-                const iframe = document.createElement('iframe');
-                iframe.className = 'w-full h-full';
-                iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-                iframe.title = 'YouTube video player';
-                iframe.frameBorder = '0';
-                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-                iframe.allowFullscreen = true;
-                trigger.innerHTML = '';
-                trigger.appendChild(iframe);
-            });
+            <h1 class="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-textMain leading-[1.12]">
+              Speak natural English with confidence and real clarity.
+            </h1>
+
+            <p class="text-base sm:text-lg text-textMuted leading-relaxed max-w-2xl">
+              Hi, I'm <strong class="text-textMain font-semibold">James Wynne</strong>. Whether you are preparing for Cambridge, IELTS, or Trinity exams, improving your conversation skills, or fixing stubborn grammar habits, you get exclusive interactive study tools, clear worksheets, and lessons built specifically for Italian learners.
+            </p>
+
+            <!-- Primary Student Action Buttons -->
+            <div class="pt-2 flex flex-wrap items-center gap-3.5">
+              <a href="#worksheets" class="px-6 py-3.5 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-sm transition-colors inline-flex items-center gap-2">
+                <span>Download Free Worksheets</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+              <a href="#videos" class="px-6 py-3.5 rounded-lg border border-borderLight bg-card hover:border-gold text-textMain font-semibold text-sm transition-colors inline-flex items-center gap-2">
+                <span>Watch Reference Videos</span>
+              </a>
+              <a href="#contact" class="px-5 py-3.5 rounded-lg border border-borderDark bg-base hover:border-textMuted text-textMuted hover:text-textMain font-semibold text-sm transition-colors">
+                Ask a Question &rarr;
+              </a>
+            </div>
+
+            <!-- Student Highlights Bar -->
+            <div class="pt-6 border-t border-borderDark grid grid-cols-3 gap-4 max-w-xl">
+              <div>
+                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-gold block">6 PDFs</span>
+                <span class="text-xs text-textMuted">Free Printable Study Packs</span>
+              </div>
+              <div>
+                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-textMain block">4 Guides</span>
+                <span class="text-xs text-textMuted">Did You Know? Deep-Dives</span>
+              </div>
+              <div>
+                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-textMain block">1-to-1</span>
+                <span class="text-xs text-textMuted">Tailored Lessons &amp; Apps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Greyscale Portrait Card (me.jpg) -->
+          <div class="lg:col-span-5">
+            <div class="portrait-frame rounded-2xl border border-borderLight bg-card p-5 sm:p-6 shadow-xl">
+              <div class="relative overflow-hidden rounded-xl border border-borderDark bg-base aspect-[4/4] max-h-[380px] mx-auto">
+                <img
+                  src="me.jpg"
+                  alt="James Wynne — English Teacher"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x600/141820/F8FAFC?text=James+Wynne';"
+                  class="portrait-greyscale w-full h-full object-cover object-top"
+                >
+                <div class="absolute bottom-3 left-3 right-3 rounded-lg bg-base/90 border border-borderDark px-4 py-2.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-heading font-bold text-sm text-textMain">James Wynne</div>
+                    <div class="text-xs text-textMuted">Native British English Coach</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-gold text-base font-mono text-[11px] font-bold">JW ENGLISH</span>
+                </div>
+              </div>
+
+              <!-- Quick Student Portal Links -->
+              <div class="mt-5 pt-4 border-t border-borderDark space-y-2.5 text-sm">
+                <div class="flex items-center justify-between text-xs font-mono text-textDim uppercase">
+                  <span>Quick Student Access</span>
+                  <span>Direct Links</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="resources.html" class="px-3.5 py-2.5 rounded-lg border border-borderDark bg-base hover:border-gold text-textMain font-medium text-xs flex items-center justify-between transition-colors">
+                    <span>Student Apps &amp; Tools</span>
+                    <span class="text-gold">&rarr;</span>
+                  </a>
+                  <a href="vlog.html" class="px-3.5 py-2.5 rounded-lg border border-borderDark bg-base hover:border-gold text-textMain font-medium text-xs flex items-center justify-between transition-colors">
+                    <span>Full Video Vlog</span>
+                    <span class="text-gold">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: CLEAR, UNMISTAKABLE "DID YOU KNOW?" ARTICLES -->
+    <section id="did-you-know" class="py-16 lg:py-20 border-b border-borderDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+              Interactive Language Curiosities
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
+              Did You Know? Explore English Stories
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-textMuted max-w-md">
+            Click any topic below to open a full interactive lesson exploring the surprising history, pronunciation rules, and culture behind everyday English.
+          </p>
+        </div>
+
+        <!-- 4 Direct Article Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Article 1: beer.html -->
+          <a href="beer.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-md bg-base border border-gold/50 font-mono text-xs font-bold text-gold">
+                  DID YOU KNOW? #01
+                </span>
+                <span class="font-mono text-xs text-textDim group-hover:text-textMuted">Etymology &amp; Culture</span>
+              </div>
+
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-base border border-borderLight flex items-center justify-center shrink-0 text-gold">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h8v11a2 2 0 01-2 2h-4a2 2 0 01-2-2V7zm8 3h2a2 2 0 012 2v3a2 2 0 01-2 2h-2M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                    The Story &amp; Language of Beer
+                  </h3>
+                  <p class="text-sm text-textMuted mt-1.5 leading-relaxed">
+                    Discover how centuries of brewing history gave English everyday idioms, pub vocabulary, and surprising connections with Italian and German.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderDark flex items-center justify-between">
+              <span class="text-xs font-medium text-textMuted">Interactive Lesson &amp; Quiz</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
+                <span>Read Article</span>
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Article 2: days_planets.html -->
+          <a href="days_planets.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-md bg-base border border-gold/50 font-mono text-xs font-bold text-gold">
+                  DID YOU KNOW? #02
+                </span>
+                <span class="font-mono text-xs text-textDim group-hover:text-textMuted">Calendar &amp; Mythology</span>
+              </div>
+
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-base border border-borderLight flex items-center justify-center shrink-0 text-gold">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                    Days of the Week &amp; The Planets
+                  </h3>
+                  <p class="text-sm text-textMuted mt-1.5 leading-relaxed">
+                    Compare how Italian uses Roman planets (Lunedì, Martedì) while English honors Norse gods (Thor, Odin, Frigg) for the exact same days.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderDark flex items-center justify-between">
+              <span class="text-xs font-medium text-textMuted">Visual Comparison Guide</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
+                <span>Read Article</span>
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Article 3: deja_vu.html -->
+          <a href="deja_vu.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-md bg-base border border-gold/50 font-mono text-xs font-bold text-gold">
+                  DID YOU KNOW? #03
+                </span>
+                <span class="font-mono text-xs text-textDim group-hover:text-textMuted">Loanwords &amp; Phrases</span>
+              </div>
+
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-base border border-borderLight flex items-center justify-center shrink-0 text-gold">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h6m-6 4h8M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                    Déjà Vu &amp; Foreign Phrases in English
+                  </h3>
+                  <p class="text-sm text-textMuted mt-1.5 leading-relaxed">
+                    Learn the real meaning and pronunciation behind expressions English borrowed directly from French, Italian, and Latin.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderDark flex items-center justify-between">
+              <span class="text-xs font-medium text-textMuted">Vocabulary Deep-Dive</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
+                <span>Read Article</span>
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Article 4: spell_pron.html -->
+          <a href="spell_pron.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-md bg-base border border-gold/50 font-mono text-xs font-bold text-gold">
+                  DID YOU KNOW? #04
+                </span>
+                <span class="font-mono text-xs text-textDim group-hover:text-textMuted">Pronunciation Traps</span>
+              </div>
+
+              <div class="flex items-start gap-4 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-base border border-borderLight flex items-center justify-center shrink-0 text-gold">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                    Spelling vs. Pronunciation Oddities
+                  </h3>
+                  <p class="text-sm text-textMuted mt-1.5 leading-relaxed">
+                    Why do <em>though</em>, <em>through</em>, <em>tough</em>, and <em>thought</em> look identical yet sound completely different? Master English sound patterns.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-borderDark flex items-center justify-between">
+              <span class="text-xs font-medium text-textMuted">Audio &amp; Phonetics Guide</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
+                <span>Read Article</span>
+                <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DOWNLOADABLE WORKSHEETS & STUDY PDFS -->
+    <section id="worksheets" class="py-16 lg:py-20 border-b border-borderDark bg-card/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+              Free Student Downloads
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
+              Printable Worksheets &amp; Study PDFs
+            </h2>
+            <p class="text-sm sm:text-base text-textMuted mt-2 max-w-2xl">
+              Download these PDFs directly to practice core grammar rules, review exam checklists, or explore sample units from my 2026 course blocks.
+            </p>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Worksheet Categories">
+            <button type="button" data-pdf-filter="all" class="pdf-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-gold text-base transition-colors">
+              All Materials (6)
+            </button>
+            <button type="button" data-pdf-filter="grammar" class="pdf-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-borderLight bg-card text-textMuted hover:text-textMain transition-colors">
+              Grammar Worksheets (3)
+            </button>
+            <button type="button" data-pdf-filter="course" class="pdf-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-borderLight bg-card text-textMuted hover:text-textMain transition-colors">
+              Course &amp; Exam Prep (3)
+            </button>
+          </div>
+        </div>
+
+        <!-- Student PDF Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Worksheet 1 -->
+          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR WORKSHEET 01</span>
+                <span class="font-mono text-xs text-textDim">PDF</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                Missing "-s": Plurals &amp; Third-Person Verbs
+              </h3>
+              <p class="text-sm text-textMuted leading-relaxed mb-5">
+                Stop dropping the final "-s" in everyday speech and writing. Includes clear examples and practical exercises for plural nouns and present simple verbs.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
+              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Open PDF &nearr;
+              </a>
+              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+                Download
+              </a>
+            </div>
+          </article>
+
+          <!-- Worksheet 2 -->
+          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR WORKSHEET 02</span>
+                <span class="font-mono text-xs text-textDim">PDF</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                Essential Verbs: Be, Have, Do &amp; Go
+              </h3>
+              <p class="text-sm text-textMuted leading-relaxed mb-5">
+                Master the four most important verbs in English. Covers questions, negatives, short answers, and common daily expressions.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
+              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Open PDF &nearr;
+              </a>
+              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+                Download
+              </a>
+            </div>
+          </article>
+
+          <!-- Worksheet 3 -->
+          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR WORKSHEET 03</span>
+                <span class="font-mono text-xs text-textDim">PDF</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                Zero Article: School, Home &amp; Work
+              </h3>
+              <p class="text-sm text-textMuted leading-relaxed mb-5">
+                Learn when English omits "the" (e.g., <em>go to school</em>, <em>at home</em>, <em>at work</em>) versus when you need it for specific places.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
+              <a href="worksheet-3-zero-article-school-home-work.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Open PDF &nearr;
+              </a>
+              <a href="worksheet-3-zero-article-school-home-work.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+                Download
+              </a>
+            </div>
+          </article>
+
+          <!-- 2026 Course Blocks Sample -->
+          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-textMain font-semibold">COURSE BOOK SAMPLE</span>
+                <span class="font-mono text-xs text-textDim">PDF</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                2026 Course Blocks 1 &amp; 2 (Sample)
+              </h3>
+              <p class="text-sm text-textMuted leading-relaxed mb-5">
+                Preview how my structured lessons work. Features step-by-step grammar units, real-world vocabulary builders, and guided practice activities.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
+              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Open PDF &nearr;
+              </a>
+              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" download="2026 BLOCKS 1_2_SAMPLE.pdf" class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+                Download
+              </a>
+            </div>
+          </article>
+
+          <!-- Exam Checklist -->
+          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-textMain font-semibold">EXAM PREPARATION</span>
+                <span class="font-mono text-xs text-textDim">PDF</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                Exam Checklist (Check List Esami)
+              </h3>
+              <p class="text-sm text-textMuted leading-relaxed mb-5">
+                Preparing for an English exam? Use this practical checklist to verify your grammar accuracy, speaking fluency, and readiness before test day.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
+              <a href="check%20list%20esami.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Open PDF &nearr;
+              </a>
+              <a href="check%20list%20esami.pdf" download="check list esami.pdf" class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+                Download
+              </a>
+            </div>
+          </article>
+
+          <!-- Work & Adjectives Reference -->
+          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-textMain font-semibold">VOCABULARY GUIDE</span>
+                <span class="font-mono text-xs text-textDim">PDF</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                Work &amp; Descriptive Adjectives Guide
+              </h3>
+              <p class="text-sm text-textMuted leading-relaxed mb-5">
+                Expand your active vocabulary with clear visual groupings of workplace terms and high-impact adjectives for natural conversation.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
+              <a href="work_adj_ico.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Open PDF &nearr;
+              </a>
+              <a href="work_adj_ico.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+                Download
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ORGANIZED REFERENCE VIDEOS -->
+    <section id="videos" class="py-16 lg:py-20 border-b border-borderDark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+              Video Lessons &amp; Explanations
+            </span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
+              Organized Reference Videos
+            </h2>
+            <p class="text-sm sm:text-base text-textMuted mt-2 max-w-2xl">
+              Watch short, focused video explanations organized by topic, paired directly with matching worksheets and study guides. Visit the full <a href="vlog.html" class="text-gold font-semibold underline underline-offset-4">Video Vlog</a> or my <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="text-gold font-semibold underline underline-offset-4">YouTube Channel</a>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="vlog.html" class="px-4 py-2.5 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+              Open Full Vlog Page &rarr;
+            </a>
+            <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg border border-borderLight bg-card hover:border-gold text-textMain font-semibold text-xs transition-colors">
+              YouTube @jameswynne72 &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Video Topic Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-8" role="tablist" aria-label="Video Topic Filter">
+          <button type="button" data-video-filter="all" class="video-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-gold text-base transition-colors">
+            All Videos (6)
+          </button>
+          <button type="button" data-video-filter="grammar" class="video-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-borderLight bg-card text-textMuted hover:text-textMain transition-colors">
+            Grammar &amp; Structure (2)
+          </button>
+          <button type="button" data-video-filter="pronunciation" class="video-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-borderLight bg-card text-textMuted hover:text-textMain transition-colors">
+            Pronunciation &amp; Vocabulary (2)
+          </button>
+          <button type="button" data-video-filter="italian" class="video-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-borderLight bg-card text-textMuted hover:text-textMain transition-colors">
+            Italian vs. English &amp; Exams (2)
+          </button>
+        </div>
+
+        <!-- Organized Video Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Video 1 -->
+          <div data-video-topic="grammar" class="video-card rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-5 bg-base border-b border-borderDark flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-card border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR &amp; STRUCTURE</span>
+                <span class="font-mono text-xs text-textMuted">Video 01</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                  Fixing the Missing "-s" in Spoken English
+                </h3>
+                <p class="text-sm text-textMuted leading-relaxed mb-4">
+                  Learn why final "-s" sounds disappear in fast conversation and practice simple rhythm drills to make plurals and third-person verbs automatic.
+                </p>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
+                  <strong class="text-textMain">Companion PDF:</strong> Worksheet 1 (Missing -s)
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Watch in Vlog &rarr;
+              </a>
+              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" target="_blank" rel="noopener" class="font-mono text-xs text-gold hover:underline">
+                Open Worksheet &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 2 -->
+          <div data-video-topic="grammar" class="video-card rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-5 bg-base border-b border-borderDark flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-card border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR &amp; STRUCTURE</span>
+                <span class="font-mono text-xs text-textMuted">Video 02</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                  Zero Article: At School, At Home, At Work
+                </h3>
+                <p class="text-sm text-textMuted leading-relaxed mb-4">
+                  Clear visual explanation of when English drops "the" before everyday places and when adding "the" changes the meaning.
+                </p>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
+                  <strong class="text-textMain">Companion PDF:</strong> Worksheet 3 (Zero Article)
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Watch in Vlog &rarr;
+              </a>
+              <a href="worksheet-3-zero-article-school-home-work.pdf" target="_blank" rel="noopener" class="font-mono text-xs text-gold hover:underline">
+                Open Worksheet &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 3 -->
+          <div data-video-topic="pronunciation" class="video-card rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-5 bg-base border-b border-borderDark flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-card border border-borderLight font-mono text-[11px] text-gold font-semibold">PRONUNCIATION</span>
+                <span class="font-mono text-xs text-textMuted">Video 03</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                  English Spelling vs. Real Pronunciation
+                </h3>
+                <p class="text-sm text-textMuted leading-relaxed mb-4">
+                  Decode silent letters and tricky "-ough" combinations so you can pronounce unfamiliar English words with confidence.
+                </p>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
+                  <strong class="text-textMain">Companion Guide:</strong> Did You Know? #04
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Watch in Vlog &rarr;
+              </a>
+              <a href="spell_pron.html" class="font-mono text-xs text-gold hover:underline">
+                Read Guide &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 4 -->
+          <div data-video-topic="pronunciation" class="video-card rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-5 bg-base border-b border-borderDark flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-card border border-borderLight font-mono text-[11px] text-gold font-semibold">VOCABULARY</span>
+                <span class="font-mono text-xs text-textMuted">Video 04</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                  French &amp; Latin Phrases in Everyday English
+                </h3>
+                <p class="text-sm text-textMuted leading-relaxed mb-4">
+                  How native British speakers pronounce and use expressions like <em>déjà vu</em>, <em>faux pas</em>, and <em>status quo</em> naturally.
+                </p>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
+                  <strong class="text-textMain">Companion Guide:</strong> Did You Know? #03
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Watch in Vlog &rarr;
+              </a>
+              <a href="deja_vu.html" class="font-mono text-xs text-gold hover:underline">
+                Read Guide &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 5 -->
+          <div data-video-topic="italian" class="video-card rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-5 bg-base border-b border-borderDark flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-card border border-borderLight font-mono text-[11px] text-gold font-semibold">ITALIAN VS. ENGLISH</span>
+                <span class="font-mono text-xs text-textMuted">Video 05</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                  Essential Verbs: Be, Have, Do &amp; Go in Action
+                </h3>
+                <p class="text-sm text-textMuted leading-relaxed mb-4">
+                  Avoid direct Italian-to-English translation traps (like <em>have 20 years</em> or <em>make a question</em>) with natural British collocations.
+                </p>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
+                  <strong class="text-textMain">Companion PDF:</strong> Worksheet 2 (Essential Verbs)
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Watch in Vlog &rarr;
+              </a>
+              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" target="_blank" rel="noopener" class="font-mono text-xs text-gold hover:underline">
+                Open Worksheet &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Video 6 -->
+          <div data-video-topic="italian" class="video-card rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="p-5 bg-base border-b border-borderDark flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-card border border-borderLight font-mono text-[11px] text-gold font-semibold">EXAM STRATEGY</span>
+                <span class="font-mono text-xs text-textMuted">Video 06</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-textMain mb-2">
+                  How to Prepare for Cambridge &amp; IELTS Exams
+                </h3>
+                <p class="text-sm text-textMuted leading-relaxed mb-4">
+                  Practical study habits and a step-by-step revision routine using my exam preparation checklist to boost your confidence before test day.
+                </p>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
+                  <strong class="text-textMain">Companion PDF:</strong> Check List Esami
+                </div>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-borderDark flex items-center justify-between gap-2">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+                Watch in Vlog &rarr;
+              </a>
+              <a href="check%20list%20esami.pdf" target="_blank" rel="noopener" class="font-mono text-xs text-gold hover:underline">
+                Open Checklist &nearr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHY STUDY WITH JAMES (STUDENT BENEFITS & EXCLUSIVE TOOLS) -->
+    <section class="py-16 lg:py-20 border-b border-borderDark bg-card/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+            The JW English Method
+          </span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
+            Built to Make English Click for You
+          </h2>
+          <p class="text-sm sm:text-base text-textMuted mt-2">
+            Traditional textbooks often overcomplicate grammar. My lessons combine clear explanations, real conversation, and custom interactive tools you can practice with between sessions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-xl border border-borderDark bg-card p-6">
+            <div class="w-10 h-10 rounded-lg bg-base border border-gold/40 text-gold font-heading font-extrabold flex items-center justify-center mb-4">
+              01
+            </div>
+            <h3 class="font-heading text-xl font-bold text-textMain mb-2">Tailored for Italian Speakers</h3>
+            <p class="text-sm text-textMuted leading-relaxed">
+              We target the exact grammar patterns, false friends, and pronunciation habits that hold Italian learners back, turning hesitation into natural fluency.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-borderDark bg-card p-6">
+            <div class="w-10 h-10 rounded-lg bg-base border border-gold/40 text-gold font-heading font-extrabold flex items-center justify-center mb-4">
+              02
+            </div>
+            <h3 class="font-heading text-xl font-bold text-textMain mb-2">Exclusive Interactive Student Apps</h3>
+            <p class="text-sm text-textMuted leading-relaxed">
+              Students get access to custom web apps, pronunciation trainers, and structured study blocks designed to reinforce what we practice in class.
+            </p>
+            <a href="resources.html" class="inline-block mt-4 text-xs font-bold text-gold hover:underline">
+              Explore Student Resources &rarr;
+            </a>
+          </div>
+
+          <div class="rounded-xl border border-borderDark bg-card p-6">
+            <div class="w-10 h-10 rounded-lg bg-base border border-gold/40 text-gold font-heading font-extrabold flex items-center justify-center mb-4">
+              03
+            </div>
+            <h3 class="font-heading text-xl font-bold text-textMain mb-2">Flexible 1-to-1 &amp; Exam Coaching</h3>
+            <p class="text-sm text-textMuted leading-relaxed">
+              Study online from anywhere or in person in Ivrea. Focused support for Cambridge (B1, B2, C1), IELTS, Trinity, university exams, and workplace English.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: STUDENT CONTACT FORM -->
+    <section id="contact" class="py-16 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left Column: Direct Contact Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+                Get in Touch
+              </span>
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
+                Ready to Improve Your English?
+              </h2>
+              <p class="text-sm sm:text-base text-textMuted mt-3 leading-relaxed">
+                Send me a message using the form, or reach out directly via WhatsApp or email. Tell me your current level and goals, and we can organize a quick introductory chat.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl border border-borderDark bg-card hover:border-gold transition-colors">
+                <div>
+                  <div class="text-xs font-mono text-gold uppercase">Fastest Reply</div>
+                  <div class="font-heading font-bold text-textMain">Message on WhatsApp</div>
+                </div>
+                <span class="font-mono text-xs text-textMuted">+39 351 531 6723 &nearr;</span>
+              </a>
+
+              <a href="mailto:jwenglish@outlook.it" class="flex items-center justify-between p-4 rounded-xl border border-borderDark bg-card hover:border-gold transition-colors">
+                <div>
+                  <div class="text-xs font-mono text-gold uppercase">Direct Email</div>
+                  <div class="font-heading font-bold text-textMain">jwenglish@outlook.it</div>
+                </div>
+                <span class="font-mono text-xs text-textMuted">Send Email &nearr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Student Contact Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl border border-borderLight bg-card p-6 sm:p-8">
+              <h3 class="font-heading text-2xl font-bold text-textMain mb-2">Send a Message to James</h3>
+              <p class="text-xs text-textMuted mb-6">Fill in your details below and choose whether to send via Email or WhatsApp.</p>
+
+              <form id="student-contact-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="student-name" class="block text-xs font-semibold text-textMain mb-1.5">Your Name *</label>
+                    <input id="student-name" name="name" type="text" required placeholder="e.g. Marco Rossi" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-gold">
+                  </div>
+                  <div>
+                    <label for="student-email" class="block text-xs font-semibold text-textMain mb-1.5">Your Email *</label>
+                    <input id="student-email" name="email" type="email" required placeholder="e.g. marco@email.it" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-gold">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="student-goal" class="block text-xs font-semibold text-textMain mb-1.5">What is your main goal?</label>
+                  <select id="student-goal" name="goal" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain focus:outline-none focus:border-gold">
+                    <option value="General Conversation & Fluency">General Conversation &amp; Fluency</option>
+                    <option value="Exam Preparation (Cambridge / IELTS / Trinity)">Exam Preparation (Cambridge / IELTS / Trinity)</option>
+                    <option value="English for Work & Travel">English for Work &amp; Travel</option>
+                    <option value="School or University Support">School or University Support</option>
+                    <option value="Question about Worksheets or Resources">Question about Worksheets or Resources</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="student-message" class="block text-xs font-semibold text-textMain mb-1.5">Your Message *</label>
+                  <textarea id="student-message" name="message" rows="4" required placeholder="Tell me a little about your current English level and what you would like to achieve..." class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-gold"></textarea>
+                </div>
+
+                <!-- Feedback Banner -->
+                <div id="contact-feedback" class="hidden rounded-lg border border-gold/50 bg-base p-4 text-xs text-textMain"></div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button type="submit" class="px-6 py-3.5 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-sm transition-colors">
+                    Send via Email
+                  </button>
+                  <button type="button" id="send-whatsapp-btn" class="px-5 py-3.5 rounded-lg border border-borderLight bg-base hover:border-gold text-textMain font-semibold text-sm transition-colors">
+                    Send via WhatsApp &nearr;
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PERSISTENT ORIGINAL FOOTER (ALWAYS VISIBLE) -->
+  <footer class="border-t border-borderDark bg-card text-textMuted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-borderDark">
+        
+        <!-- Brand Column -->
+        <div class="space-y-3">
+          <a href="https://jiwynne72-tech.github.io/james/" class="inline-flex items-center gap-3">
+            <img
+              src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg"
+              alt="JW English Logo"
+              onerror="this.onerror=null;this.src='https://placehold.co/80x80/141820/F59E0B?text=JW';"
+              class="w-10 h-10 rounded-lg object-cover border border-borderLight"
+            >
+            <div>
+              <span class="font-heading font-extrabold text-base text-textMain block">James Wynne</span>
+              <span class="text-xs text-gold block">English Language Coaching</span>
+            </div>
+          </a>
+          <p class="text-xs text-textMuted leading-relaxed max-w-xs">
+            Practical, modern English lessons, free printable worksheets, and interactive learning resources for students in Ivrea and worldwide.
+          </p>
+        </div>
+
+        <!-- Student Site Navigation -->
+        <div>
+          <h4 class="font-heading font-bold text-sm text-textMain uppercase tracking-wider mb-3">Student Hub</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="index.html" class="hover:text-gold transition-colors">Home</a></li>
+            <li><a href="resources.html" class="hover:text-gold transition-colors">Resources &amp; Interactive Apps</a></li>
+            <li><a href="vlog.html" class="hover:text-gold transition-colors">Video Vlog</a></li>
+            <li><a href="#did-you-know" class="hover:text-gold transition-colors">Did You Know? Articles</a></li>
+            <li><a href="#worksheets" class="hover:text-gold transition-colors">Free PDF Worksheets</a></li>
+          </ul>
+        </div>
+
+        <!-- Original Saved Contact & Social Links -->
+        <div>
+          <h4 class="font-heading font-bold text-sm text-textMain uppercase tracking-wider mb-3">Connect &amp; Follow</h4>
+          <ul class="space-y-2 text-xs">
+            <li>
+              <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener" class="hover:text-gold transition-colors">
+                Website: jiwynne72-tech.github.io/james/
+              </a>
+            </li>
+            <li>
+              <a href="mailto:jwenglish@outlook.it" class="hover:text-gold transition-colors">
+                Email: jwenglish@outlook.it
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="hover:text-gold transition-colors">
+                WhatsApp: +39 351 531 6723
+              </a>
+            </li>
+            <li class="pt-2 flex flex-wrap items-center gap-4">
+              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="text-textMain hover:text-gold font-semibold transition-colors">
+                YouTube &nearr;
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="text-textMain hover:text-gold font-semibold transition-colors">
+                Facebook &nearr;
+              </a>
+              <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" class="text-textMain hover:text-gold font-semibold transition-colors">
+                LinkedIn &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-textDim">
+        <p>&copy; 2026 James Wynne (JW English). All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="beer.html" class="hover:text-textMuted">Beer</a>
+          <a href="days_planets.html" class="hover:text-textMuted">Days &amp; Planets</a>
+          <a href="deja_vu.html" class="hover:text-textMuted">Déjà Vu</a>
+          <a href="spell_pron.html" class="hover:text-textMuted">Spelling</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE FILTERING & CONTACT FORM SCRIPT -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
         });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
 
-        // Contact Form Handler
-        const contactForm = document.getElementById('contact-form');
-        if (contactForm) {
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('sender-name').value.trim();
-                const email = document.getElementById('sender-email').value.trim();
-                const message = document.getElementById('sender-message').value.trim();
-                const subject = encodeURIComponent(`JW English Inquiry from ${name}`);
-                const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-                window.location.href = `mailto:jwenglish@outlook.it?subject=${subject}&body=${body}`;
-                showToast('Opening your email app...');
-            });
-        }
+      // 2. Worksheet Category Filter
+      const pdfFilterBtns = document.querySelectorAll('.pdf-filter-btn');
+      const pdfCards = document.querySelectorAll('.pdf-card');
+      pdfFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-pdf-filter');
+          pdfFilterBtns.forEach(b => {
+            b.classList.remove('bg-gold', 'text-base', 'font-bold');
+            b.classList.add('border', 'border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
+          });
+          btn.classList.remove('border', 'border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
+          btn.classList.add('bg-gold', 'text-base', 'font-bold');
 
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const text = document.getElementById('toast-text');
-            if (text) text.textContent = msg;
-            toast.classList.remove('hidden');
-            toast.classList.add('flex');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-                toast.classList.remove('flex');
-            }, 3000);
-        }
+          pdfCards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            card.classList.toggle('hidden', selected !== 'all' && cat !== selected);
+          });
+        });
+      });
 
-        async function copyEmailAddress() {
-            try {
-                await navigator.clipboard.writeText('jwenglish@outlook.it');
-                showToast('jwenglish@outlook.it copied!');
-            } catch (err) {
-                prompt('Copy email address:', 'jwenglish@outlook.it');
-            }
-        }
-    </script>
+      // 3. Video Topic Filter
+      const videoFilterBtns = document.querySelectorAll('.video-filter-btn');
+      const videoCards = document.querySelectorAll('.video-card');
+      videoFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-video-filter');
+          videoFilterBtns.forEach(b => {
+            b.classList.remove('bg-gold', 'text-base', 'font-bold');
+            b.classList.add('border', 'border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
+          });
+          btn.classList.remove('border', 'border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
+          btn.classList.add('bg-gold', 'text-base', 'font-bold');
+
+          videoCards.forEach(card => {
+            const topic = card.getAttribute('data-video-topic');
+            card.classList.toggle('hidden', selected !== 'all' && topic !== selected);
+          });
+        });
+      });
+
+      // 4. Student Contact Form (Email + WhatsApp Direct Launch)
+      const contactForm = document.getElementById('student-contact-form');
+      const whatsappBtn = document.getElementById('send-whatsapp-btn');
+      const feedbackBox = document.getElementById('contact-feedback');
+
+      function getFormValues() {
+        const name = document.getElementById('student-name').value.trim();
+        const email = document.getElementById('student-email').value.trim();
+        const goal = document.getElementById('student-goal').value;
+        const message = document.getElementById('student-message').value.trim();
+        return { name, email, goal, message };
+      }
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const { name, email, goal, message } = getFormValues();
+          const subject = encodeURIComponent(`English Inquiry (${goal}) - ${name}`);
+          const body = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\nGoal: ${goal}\n\nMessage:\n${message}`
+          );
+
+          feedbackBox.textContent = `Opening your email client to send your message to jwenglish@outlook.it...`;
+          feedbackBox.classList.remove('hidden');
+          window.location.href = `mailto:jwenglish@outlook.it?subject=${subject}&body=${body}`;
+        });
+      }
+
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener('click', () => {
+          const { name, email, goal, message } = getFormValues();
+          if (!name || !message) {
+            feedbackBox.textContent = 'Please enter your name and a short message first so we can pre-fill your WhatsApp chat.';
+            feedbackBox.classList.remove('hidden');
+            return;
+          }
+          const text = encodeURIComponent(
+            `Hi James! I'm ${name}${email ? ` (${email})` : ''}.\nGoal: ${goal}\n\n${message}`
+          );
+          feedbackBox.textContent = 'Opening WhatsApp to chat with James...';
+          feedbackBox.classList.remove('hidden');
+          window.open(`https://wa.me/393515316723?text=${text}`, '_blank', 'noopener');
+        });
+      }
+    });
+  </script>
 </body>
 </html>
