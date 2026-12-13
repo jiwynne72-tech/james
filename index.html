@@ -200,7 +200,6 @@
 </head>
 <body class="bg-base text-textMain selection:bg-forest selection:text-textMain overflow-x-hidden">
 
-  <!-- STICKY HEADER NAVIGATION (TOP LOGO = jw_trans.png, IT FLAG + ALL MENU IN DROPDOWN) -->
   <!-- STICKY HEADER NAVIGATION (TOP LOGO = jw_trans.png, CONTACT & CHAT + IT FLAG + ALL MENU IN DROPDOWN) -->
   <header class="sticky top-0 z-40 bg-base/95 backdrop-blur border-b border-borderDark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 sm:gap-4">
@@ -358,7 +357,7 @@
             </div>
           </div>
 
-<!-- Right Column (lg:col-span-4): Compact, Understated About Me Companion Card -->
+          <!-- Right Column (lg:col-span-4): Compact, Understated About Me Companion Card -->
           <aside id="about-james" aria-label="About James Wynne" class="lg:col-span-4 scroll-mt-24">
             <div class="portrait-frame rounded-xl border border-borderDark/90 bg-card/75 backdrop-blur-sm p-5 transition-colors hover:border-borderLight">
               <div class="flex items-center gap-3.5 mb-3.5">
@@ -366,7 +365,7 @@
                   src="me.jpg"
                   alt="James Wynne"
                   onerror="this.onerror=null;this.src='J Wynne Profile.jpg';"
-                  class="portrait-greyscale w-13 h-13 rounded-full object-cover object-top border border-borderLight bg-base shrink-0"
+                  class="portrait-greyscale w-14 h-14 rounded-full object-cover object-top border border-borderLight bg-base shrink-0"
                 >
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
@@ -401,7 +400,7 @@
               Did You Know? Explore English Stories
             </h2>
             <p class="text-sm sm:text-base text-textMuted mt-2 max-w-2xl">
-              Browse interactive etymology and pronunciation stories, each paired with attached YouTube video material.
+              Browse interactive etymology and pronunciation stories, with companion YouTube video lessons.
             </p>
           </div>
 
@@ -442,42 +441,51 @@
         <div id="dyk-carousel-wrapper" class="carousel-peek-wrapper">
           <div id="dyk-carousel" data-carousel-track class="horizontal-carousel pb-2">
             
-            <!-- Article 1: beer.html -->
-            <a href="beer.html" class="carousel-slide-2 group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
+            <!-- Article 1: beer.html + Beer Video (YCWkwfJKrdM) -->
+            <article class="carousel-slide-2 group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
-                  <img
-                    src="beer-guide.jpg"
-                    alt="Why Did English People Drink Beer for Breakfast?"
-                    onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Did+You+Know%3F+Beer';"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  >
-                  <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
+                  <a href="beer.html" class="block w-full h-full">
+                    <img
+                      src="beer-guide.jpg"
+                      alt="Why Do English People Call It Beer Instead of Cervoise?"
+                      onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Did+You+Know%3F+Beer';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                  </a>
+                  <span class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
                     DID YOU KNOW? #01
                   </span>
 
-                  <!-- Overlapping YouTube Video Thumbnail Inset -->
-                  <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
+                  <!-- Overlapping YouTube Video Thumbnail Inset (Links directly to Beer video) -->
+                  <a
+                    href="https://youtu.be/YCWkwfJKrdM?si=P2tBuH0rR4nVmfiG"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Watch Beer Video on YouTube"
+                    title="Watch Beer Video on YouTube"
+                    class="group/vid absolute bottom-3 right-3 w-36 sm:w-40 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden hover:scale-105 transition-transform z-10"
+                  >
                     <img
-                      src="vieo.png"
-                      alt="Attached YouTube Video Preview"
-                      onerror="this.onerror=null;this.src='dV8-icCCwI.jpg';"
-                      class="w-full h-full object-cover opacity-90"
+                      src="https://i.ytimg.com/vi/YCWkwfJKrdM/hqdefault.jpg"
+                      alt="Beer Video Thumbnail"
+                      onerror="this.onerror=null;this.src='beer-guide.jpg';"
+                      class="w-full h-full object-cover opacity-95 group-hover/vid:opacity-100"
                     >
-                    <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
+                    <div class="absolute inset-0 bg-black/35 group-hover/vid:bg-black/20 transition-colors flex flex-col items-center justify-center p-1">
                       <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
                         <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M8 5v14l11-7z"/>
                         </svg>
                       </span>
                       <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
-                        Video Attached
+                        Watch Video &nearr;
                       </span>
                     </div>
-                  </div>
+                  </a>
                 </div>
 
-                <div class="p-6">
+                <a href="beer.html" class="block p-6">
                   <div class="text-xs font-mono text-textDim mb-1.5">Etymology &amp; Pub Culture &bull; Video Lesson Included</div>
                   <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                     Why Do English People Call It 'Beer' Instead of 'Cervoise'?
@@ -485,54 +493,65 @@
                   <p class="text-sm text-textMuted mt-2 leading-relaxed">
                     Discover how centuries of brewing history gave English everyday idioms, pub vocabulary, and surprising connections with Italian and German.
                   </p>
-                </div>
+                </a>
               </div>
 
-              <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-                <span class="text-xs font-medium text-textMuted">Interactive Lesson + YouTube Video</span>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+              <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between gap-2">
+                <a href="https://youtu.be/YCWkwfJKrdM?si=P2tBuH0rR4nVmfiG" target="_blank" rel="noopener" class="text-xs font-medium text-textMuted hover:text-forestBright transition-colors">
+                  Watch on YouTube &nearr;
+                </a>
+                <a href="beer.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
                   <span>Read &amp; Watch</span>
                   <span aria-hidden="true">&rarr;</span>
-                </span>
+                </a>
               </div>
-            </a>
+            </article>
 
-            <!-- Article 2: days_planets.html -->
-            <a href="days_planets.html" class="carousel-slide-2 group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
+            <!-- Article 2: days_planets.html + Days of the Week Video (UxGGbt-EYE4) -->
+            <article class="carousel-slide-2 group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
-                  <img
-                    src="days-planets-guide.jpg"
-                    alt="Days of the Week: Where do they come from and Why?"
-                    onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Days+of+the+Week+%26+Planets';"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  >
-                  <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
+                  <a href="days_planets.html" class="block w-full h-full">
+                    <img
+                      src="days-planets-guide.jpg"
+                      alt="Days of the Week: Where do they come from and Why?"
+                      onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Days+of+the+Week+%26+Planets';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    >
+                  </a>
+                  <span class="pointer-events-none absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
                     DID YOU KNOW? #02
                   </span>
 
-                  <!-- Overlapping YouTube Video Thumbnail Inset -->
-                  <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
+                  <!-- Overlapping YouTube Video Thumbnail Inset (Links directly to Days of the Week video) -->
+                  <a
+                    href="https://youtu.be/UxGGbt-EYE4?si=2bW5E81IzzQfn5qY"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Watch Days of the Week Video on YouTube"
+                    title="Watch Days of the Week Video on YouTube"
+                    class="group/vid absolute bottom-3 right-3 w-36 sm:w-40 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden hover:scale-105 transition-transform z-10"
+                  >
                     <img
-                      src="arabic-numerals.jpg"
-                      alt="Attached YouTube Video Preview"
-                      onerror="this.onerror=null;this.src='vieo.png';"
-                      class="w-full h-full object-cover opacity-90"
+                      src="https://i.ytimg.com/vi/UxGGbt-EYE4/hqdefault.jpg"
+                      alt="Days of the Week Video Thumbnail"
+                      onerror="this.onerror=null;this.src='days-planets-guide.jpg';"
+                      class="w-full h-full object-cover opacity-95 group-hover/vid:opacity-100"
                     >
-                    <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
+                    <div class="absolute inset-0 bg-black/35 group-hover/vid:bg-black/20 transition-colors flex flex-col items-center justify-center p-1">
                       <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
                         <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M8 5v14l11-7z"/>
                         </svg>
                       </span>
                       <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
-                        Video Attached
+                        Watch Video &nearr;
                       </span>
                     </div>
-                  </div>
+                  </a>
                 </div>
 
-                <div class="p-6">
+                <a href="days_planets.html" class="block p-6">
                   <div class="text-xs font-mono text-textDim mb-1.5">Calendar &amp; Mythology &bull; Video Lesson Included</div>
                   <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                     Days of the Week &amp; Planets: Norse Gods Meet Roman Skies
@@ -540,19 +559,21 @@
                   <p class="text-sm text-textMuted mt-2 leading-relaxed">
                     Compare how Italian uses Roman planets (Lunedì, Martedì) while English honors Norse gods (Thor, Odin, Frigg) for the exact same days.
                   </p>
-                </div>
+                </a>
               </div>
 
-              <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-                <span class="text-xs font-medium text-textMuted">Visual Comparison + YouTube Video</span>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+              <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between gap-2">
+                <a href="https://youtu.be/UxGGbt-EYE4?si=2bW5E81IzzQfn5qY" target="_blank" rel="noopener" class="text-xs font-medium text-textMuted hover:text-forestBright transition-colors">
+                  Watch on YouTube &nearr;
+                </a>
+                <a href="days_planets.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
                   <span>Read &amp; Watch</span>
                   <span aria-hidden="true">&rarr;</span>
-                </span>
+                </a>
               </div>
-            </a>
+            </article>
 
-            <!-- Article 3: deja_vu.html -->
+            <!-- Article 3: deja_vu.html (Video Coming Soon) -->
             <a href="deja_vu.html" class="carousel-slide-2 group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
@@ -566,29 +587,19 @@
                     DID YOU KNOW? #03
                   </span>
 
-                  <!-- Overlapping YouTube Video Thumbnail Inset -->
-                  <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
-                    <img
-                      src="dV8-icCCwI.jpg"
-                      alt="Attached YouTube Video Preview"
-                      onerror="this.onerror=null;this.src='vieo.png';"
-                      class="w-full h-full object-cover opacity-90"
-                    >
-                    <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
-                      <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
-                        <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M8 5v14l11-7z"/>
-                        </svg>
-                      </span>
-                      <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
-                        Video Attached
-                      </span>
-                    </div>
+                  <!-- Video Coming Soon Badge -->
+                  <div class="absolute bottom-3 right-3 px-3 py-2 rounded-lg border border-borderLight bg-base/95 backdrop-blur-sm shadow-xl flex items-center gap-2">
+                    <svg class="w-4 h-4 text-textDim shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="font-mono text-[10px] font-bold text-textMuted uppercase tracking-wide">
+                      Video Coming Soon
+                    </span>
                   </div>
                 </div>
 
                 <div class="p-6">
-                  <div class="text-xs font-mono text-textDim mb-1.5">Loanwords &amp; Phrases &bull; Video Lesson Included</div>
+                  <div class="text-xs font-mono text-textDim mb-1.5">Loanwords &amp; Phrases &bull; Video Coming Soon</div>
                   <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                     Déjà Vu &amp; French Loanwords in Everyday English
                   </h3>
@@ -599,15 +610,15 @@
               </div>
 
               <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-                <span class="text-xs font-medium text-textMuted">Vocabulary Deep-Dive + YouTube Video</span>
+                <span class="text-xs font-medium text-textMuted">Vocabulary Deep-Dive (Video Coming Soon)</span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
-                  <span>Read &amp; Watch</span>
+                  <span>Read Story</span>
                   <span aria-hidden="true">&rarr;</span>
                 </span>
               </div>
             </a>
 
-            <!-- Article 4: spell_pron.html -->
+            <!-- Article 4: spell_pron.html (Video Coming Soon) -->
             <a href="spell_pron.html" class="carousel-slide-2 group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
@@ -621,29 +632,19 @@
                     DID YOU KNOW? #04
                   </span>
 
-                  <!-- Overlapping YouTube Video Thumbnail Inset -->
-                  <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
-                    <img
-                      src="vieo.png"
-                      alt="Attached YouTube Video Preview"
-                      onerror="this.onerror=null;this.src='dV8-icCCwI.jpg';"
-                      class="w-full h-full object-cover opacity-90"
-                    >
-                    <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
-                      <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
-                        <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M8 5v14l11-7z"/>
-                        </svg>
-                      </span>
-                      <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
-                        Video Attached
-                      </span>
-                    </div>
+                  <!-- Video Coming Soon Badge -->
+                  <div class="absolute bottom-3 right-3 px-3 py-2 rounded-lg border border-borderLight bg-base/95 backdrop-blur-sm shadow-xl flex items-center gap-2">
+                    <svg class="w-4 h-4 text-textDim shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span class="font-mono text-[10px] font-bold text-textMuted uppercase tracking-wide">
+                      Video Coming Soon
+                    </span>
                   </div>
                 </div>
 
                 <div class="p-6">
-                  <div class="text-xs font-mono text-textDim mb-1.5">Pronunciation Traps &bull; Video Lesson Included</div>
+                  <div class="text-xs font-mono text-textDim mb-1.5">Pronunciation Traps &bull; Video Coming Soon</div>
                   <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                     Why English Spelling Makes No Sense (And How to Master It)
                   </h3>
@@ -654,9 +655,9 @@
               </div>
 
               <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-                <span class="text-xs font-medium text-textMuted">Phonetics Guide + YouTube Video</span>
+                <span class="text-xs font-medium text-textMuted">Phonetics Guide (Video Coming Soon)</span>
                 <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
-                  <span>Read &amp; Watch</span>
+                  <span>Read Story</span>
                   <span aria-hidden="true">&rarr;</span>
                 </span>
               </div>
@@ -1210,26 +1211,55 @@
       </div>
     </section>
 
-    <!-- SECTION 4: EXCLUSIVE STUDENT WEB APP SHOWCASE (LINKED TO https://jiwynne72-tech.github.io/jw-englishquiz-demo/) -->
+    <!-- SECTION 4: EXCLUSIVE STUDENT WEB APP SHOWCASE WITH OVERLAPPING VIDEO DEMO (https://youtu.be/JV4OUxyay-I?si=hy1a4ERr52f7pDJB) -->
     <section id="student-app" class="py-16 lg:py-20 border-b border-borderDark bg-card/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           
-          <!-- App Screenshot -->
+          <!-- App Screenshot + Overlapping Video Demo -->
           <div class="lg:col-span-6">
-            <a
-              href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/"
-              target="_blank"
-              rel="noopener"
-              class="block group rounded-2xl border border-borderLight hover:border-forestBright bg-card p-4 shadow-xl transition-colors"
-            >
-              <img
-                src="app_image.png"
-                alt="JW English Exclusive Student Interactive Web App"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x520/121715/269966?text=JW+English+Student+Web+App';"
-                class="w-full h-auto rounded-xl border border-borderDark object-cover group-hover:scale-[1.01] transition-transform duration-300"
+            <div class="relative rounded-2xl border border-borderLight hover:border-forestBright bg-card p-4 pb-8 sm:pb-6 shadow-xl transition-colors">
+              <a
+                href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/"
+                target="_blank"
+                rel="noopener"
+                class="block group overflow-hidden rounded-xl border border-borderDark"
               >
-            </a>
+                <img
+                  src="app_image.png"
+                  alt="JW English Exclusive Student Interactive Web App"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x520/121715/269966?text=JW+English+Student+Web+App';"
+                  class="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-300"
+                >
+              </a>
+
+              <!-- Overlapping YouTube Video Demo Inset (https://youtu.be/JV4OUxyay-I?si=hy1a4ERr52f7pDJB) -->
+              <a
+                href="https://youtu.be/JV4OUxyay-I?si=hy1a4ERr52f7pDJB"
+                target="_blank"
+                rel="noopener"
+                aria-label="Watch Interactive English Trainer App Video Demo on YouTube"
+                title="Watch Video Demo on YouTube"
+                class="group/vid absolute -bottom-3 right-3 sm:bottom-2 sm:right-2 w-40 sm:w-48 aspect-video rounded-xl border-2 border-forestBright bg-base shadow-2xl overflow-hidden hover:scale-105 transition-transform z-10"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/JV4OUxyay-I/hqdefault.jpg"
+                  alt="English Trainer App Video Demo Thumbnail"
+                  onerror="this.onerror=null;this.src='app_image.png';"
+                  class="w-full h-full object-cover opacity-95 group-hover/vid:opacity-100"
+                >
+                <div class="absolute inset-0 bg-black/35 group-hover/vid:bg-black/20 transition-colors flex flex-col items-center justify-center p-1.5">
+                  <span class="w-9 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
+                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                  <span class="mt-1.5 px-2 py-0.5 rounded bg-base/95 border border-borderLight font-mono text-[9px] sm:text-[10px] font-bold text-textMain uppercase tracking-tight">
+                    Watch Video Demo &nearr;
+                  </span>
+                </div>
+              </a>
+            </div>
           </div>
 
           <!-- App Explanation -->
@@ -1263,8 +1293,12 @@
               <a href="https://jiwynne72-tech.github.io/jw-englishquiz-demo/" target="_blank" rel="noopener" class="px-6 py-3 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-sm transition-colors">
                 Launch English Trainer Demo &nearr;
               </a>
-              <a href="#contact" class="px-5 py-3 rounded-lg border border-borderLight bg-card hover:border-forestBright text-textMain font-semibold text-sm transition-colors">
-                Start Learning &amp; Get Full Access &rarr;
+              <a href="https://youtu.be/JV4OUxyay-I?si=hy1a4ERr52f7pDJB" target="_blank" rel="noopener" class="px-5 py-3 rounded-lg border border-borderLight bg-card hover:border-forestBright text-textMain font-semibold text-sm transition-colors inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+                <span>Watch Video Demo &nearr;</span>
+              </a>
+              <a href="#contact" class="px-5 py-3 rounded-lg border border-borderDark bg-base hover:border-textMuted text-textMuted hover:text-textMain font-semibold text-sm transition-colors">
+                Get Full Access &rarr;
               </a>
             </div>
           </div>
