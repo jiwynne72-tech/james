@@ -19,16 +19,18 @@
       theme: {
         extend: {
           colors: {
-            base: '#0B0D11',
-            card: '#131720',
-            cardHover: '#191F2C',
-            borderDark: '#232A38',
-            borderLight: '#313B4E',
-            textMain: '#F4F6F9',
-            textMuted: '#A3AEBD',
-            textDim: '#738091',
-            gold: '#F59E0B',
-            goldHover: '#D97706',
+            base: '#0B0E0D',
+            card: '#121715',
+            cardHover: '#171E1B',
+            borderDark: '#1F2924',
+            borderLight: '#2B3A33',
+            textMain: '#F3F4F6',
+            textMuted: '#A1B0A8',
+            textDim: '#708279',
+            forest: '#1E7E53',
+            forestBright: '#269966',
+            forestHover: '#155D3D',
+            forestTint: '#163024',
           },
           fontFamily: {
             display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
@@ -42,8 +44,8 @@
 
   <style>
     body {
-      background-color: #0B0D11;
-      color: #F4F6F9;
+      background-color: #0B0E0D;
+      color: #F3F4F6;
       font-family: 'Inter', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
       padding-bottom: 64px; /* Prevents always-visible sticky footer from overlapping content */
@@ -79,8 +81,8 @@
     .grid-backdrop {
       background-size: 44px 44px;
       background-image:
-        linear-gradient(to right, rgba(35, 42, 56, 0.45) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(35, 42, 56, 0.45) 1px, transparent 1px);
+        linear-gradient(to right, rgba(31, 41, 36, 0.5) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 36, 0.5) 1px, transparent 1px);
     }
 
     /* Clean dark scrollbar */
@@ -89,34 +91,34 @@
       height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0B0D11;
+      background: #0B0E0D;
     }
     ::-webkit-scrollbar-thumb {
-      background: #232A38;
+      background: #1F2924;
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #313B4E;
+      background: #2B3A33;
     }
   </style>
 </head>
-<body class="bg-base text-textMain selection:bg-gold selection:text-base overflow-x-hidden">
+<body class="bg-base text-textMain selection:bg-forest selection:text-textMain overflow-x-hidden">
 
   <!-- TOP STUDENT QUICK-ACCESS BAR -->
   <div class="border-b border-borderDark bg-card px-4 py-2 text-xs text-textMuted">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
-        <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-forestBright"></span>
         <span>Personalized English Lessons in Ivrea &amp; Online + Free Student Study Hub</span>
       </div>
       <div class="flex items-center gap-4 font-mono text-[11px]">
-        <a href="resources.html" class="text-textMain hover:text-gold underline underline-offset-4 transition-colors">All Resources</a>
+        <a href="resources.html" class="text-textMain hover:text-forestBright underline underline-offset-4 transition-colors">All Resources</a>
         <span class="text-borderLight">/</span>
-        <a href="vlog.html" class="text-textMain hover:text-gold underline underline-offset-4 transition-colors">Video Vlog</a>
+        <a href="vlog.html" class="text-textMain hover:text-forestBright underline underline-offset-4 transition-colors">Video Vlog</a>
         <span class="text-borderLight">/</span>
-        <a href="#pricing-courses" class="text-textMain hover:text-gold underline underline-offset-4 transition-colors">Courses &amp; Prices</a>
+        <a href="#pricing-courses" class="text-textMain hover:text-forestBright underline underline-offset-4 transition-colors">Courses &amp; Prices</a>
         <span class="text-borderLight">/</span>
-        <a href="#contact" class="text-gold hover:underline underline-offset-4 transition-colors">Book a Chat</a>
+        <a href="#contact" class="text-forestBright hover:underline underline-offset-4 transition-colors">Book a Chat</a>
       </div>
     </div>
   </div>
@@ -130,37 +132,37 @@
           src="my logo en2.png"
           alt="JW English Logo"
           onerror="this.onerror=null;this.src='https://jiwynne72-tech.github.io/james/my%20logo%20en2.png';"
-          class="h-10 w-auto rounded-lg object-contain border border-borderLight bg-card p-1 group-hover:border-gold transition-colors"
+          class="h-10 w-auto rounded-lg object-contain border border-borderLight bg-card p-1 group-hover:border-forestBright transition-colors"
         >
         <div>
           <span class="font-heading font-extrabold text-lg tracking-tight text-textMain block leading-none">James Wynne</span>
-          <span class="font-mono text-[11px] uppercase tracking-wider text-gold block mt-1">JW English Portal</span>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-forestBright block mt-1">JW English Portal</span>
         </div>
       </a>
 
       <!-- Desktop Navigation Links -->
       <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-5 text-sm font-medium">
-        <a href="#did-you-know" class="text-textMuted hover:text-gold transition-colors py-2">Did You Know?</a>
-        <a href="#worksheets" class="text-textMuted hover:text-gold transition-colors py-2">Worksheets &amp; PDFs</a>
-        <a href="#videos" class="text-textMuted hover:text-gold transition-colors py-2">Reference Videos</a>
-        <a href="#student-app" class="text-textMuted hover:text-gold transition-colors py-2">Student App</a>
-        <a href="#pricing-courses" class="text-textMuted hover:text-gold transition-colors py-2">Courses &amp; Prices</a>
-        <a href="resources.html" class="text-textMuted hover:text-gold transition-colors py-2">Resources</a>
-        <a href="vlog.html" class="text-textMuted hover:text-gold transition-colors py-2">Vlog</a>
+        <a href="#did-you-know" class="text-textMuted hover:text-forestBright transition-colors py-2">Did You Know?</a>
+        <a href="#worksheets" class="text-textMuted hover:text-forestBright transition-colors py-2">Worksheets &amp; PDFs</a>
+        <a href="#videos" class="text-textMuted hover:text-forestBright transition-colors py-2">Reference Videos</a>
+        <a href="#student-app" class="text-textMuted hover:text-forestBright transition-colors py-2">Student App</a>
+        <a href="#pricing-courses" class="text-textMuted hover:text-forestBright transition-colors py-2">Courses &amp; Prices</a>
+        <a href="resources.html" class="text-textMuted hover:text-forestBright transition-colors py-2">Resources</a>
+        <a href="vlog.html" class="text-textMuted hover:text-forestBright transition-colors py-2">Vlog</a>
       </nav>
 
       <!-- Header CTA -->
       <div class="hidden sm:flex items-center gap-3">
-        <a href="#worksheets" class="px-3.5 py-2 rounded-lg border border-borderLight bg-card hover:border-gold text-xs font-semibold text-textMain transition-colors">
+        <a href="#worksheets" class="px-3.5 py-2 rounded-lg border border-borderLight bg-card hover:border-forestBright text-xs font-semibold text-textMain transition-colors">
           Free PDFs
         </a>
-        <a href="#contact" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base text-xs font-bold tracking-wide transition-colors">
+        <a href="#contact" class="px-4 py-2 rounded-lg bg-forest hover:bg-forestHover text-textMain text-xs font-bold tracking-wide transition-colors border border-forestBright/40">
           Contact Me
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg border border-borderDark bg-card text-textMain hover:border-gold">
+      <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden p-2.5 rounded-lg border border-borderDark bg-card text-textMain hover:border-forestBright">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
@@ -176,7 +178,7 @@
       <a href="#pricing-courses" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Courses &amp; Price List</a>
       <a href="resources.html" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Student Resources Page</a>
       <a href="vlog.html" class="block py-2.5 px-3 rounded-lg hover:bg-cardHover text-sm font-medium text-textMain">Video Vlog Page</a>
-      <a href="#contact" class="block py-2.5 px-3 rounded-lg bg-gold text-base text-sm font-bold text-center mt-2">Contact James Wynne</a>
+      <a href="#contact" class="block py-2.5 px-3 rounded-lg bg-forest hover:bg-forestHover text-textMain text-sm font-bold text-center mt-2">Contact James Wynne</a>
     </div>
   </header>
 
@@ -195,7 +197,7 @@
           
           <!-- Left Column: Engaging Student Value Proposition -->
           <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-borderLight bg-card text-xs font-mono text-gold">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-forestBright/40 bg-forestTint text-xs font-mono text-forestBright">
               <span>British English Teacher</span>
               <span class="text-borderLight">&bull;</span>
               <span>Ivrea &amp; Online</span>
@@ -211,11 +213,11 @@
 
             <!-- Primary Student Action Buttons -->
             <div class="pt-2 flex flex-wrap items-center gap-3.5">
-              <a href="#worksheets" class="px-6 py-3.5 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-sm transition-colors inline-flex items-center gap-2">
+              <a href="#worksheets" class="px-6 py-3.5 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-sm transition-colors inline-flex items-center gap-2">
                 <span>Download Free Worksheets</span>
                 <span aria-hidden="true">&darr;</span>
               </a>
-              <a href="#videos" class="px-6 py-3.5 rounded-lg border border-borderLight bg-card hover:border-gold text-textMain font-semibold text-sm transition-colors inline-flex items-center gap-2">
+              <a href="#videos" class="px-6 py-3.5 rounded-lg border border-borderLight bg-card hover:border-forestBright text-textMain font-semibold text-sm transition-colors inline-flex items-center gap-2">
                 <span>Watch Reference Videos</span>
               </a>
               <a href="#contact" class="px-5 py-3.5 rounded-lg border border-borderDark bg-base hover:border-textMuted text-textMuted hover:text-textMain font-semibold text-sm transition-colors">
@@ -226,7 +228,7 @@
             <!-- Student Highlights Bar -->
             <div class="pt-6 border-t border-borderDark grid grid-cols-3 gap-4 max-w-xl">
               <div>
-                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-gold block">6 PDFs</span>
+                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-forestBright block">6 PDFs</span>
                 <span class="text-xs text-textMuted">Free Printable Study Packs</span>
               </div>
               <div>
@@ -255,7 +257,7 @@
                     <div class="font-heading font-bold text-sm text-textMain">James Wynne</div>
                     <div class="text-xs text-textMuted">Native British English Coach</div>
                   </div>
-                  <span class="px-2.5 py-1 rounded bg-gold text-base font-mono text-[11px] font-bold">JW ENGLISH</span>
+                  <span class="px-2.5 py-1 rounded bg-forest border border-forestBright/40 text-textMain font-mono text-[11px] font-bold">JW ENGLISH</span>
                 </div>
               </div>
 
@@ -266,13 +268,13 @@
                   <span>Direct Links</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
-                  <a href="resources.html" class="px-3.5 py-2.5 rounded-lg border border-borderDark bg-base hover:border-gold text-textMain font-medium text-xs flex items-center justify-between transition-colors">
+                  <a href="resources.html" class="px-3.5 py-2.5 rounded-lg border border-borderDark bg-base hover:border-forestBright text-textMain font-medium text-xs flex items-center justify-between transition-colors">
                     <span>Student Resources</span>
-                    <span class="text-gold">&rarr;</span>
+                    <span class="text-forestBright">&rarr;</span>
                   </a>
-                  <a href="vlog.html" class="px-3.5 py-2.5 rounded-lg border border-borderDark bg-base hover:border-gold text-textMain font-medium text-xs flex items-center justify-between transition-colors">
+                  <a href="vlog.html" class="px-3.5 py-2.5 rounded-lg border border-borderDark bg-base hover:border-forestBright text-textMain font-medium text-xs flex items-center justify-between transition-colors">
                     <span>Full Video Vlog</span>
-                    <span class="text-gold">&rarr;</span>
+                    <span class="text-forestBright">&rarr;</span>
                   </a>
                 </div>
               </div>
@@ -283,45 +285,65 @@
       </div>
     </section>
 
-    <!-- SECTION 1: CLEAR "DID YOU KNOW?" ARTICLES WITH ORIGINAL COVER IMAGES -->
+    <!-- SECTION 1: CLEAR "DID YOU KNOW?" ARTICLES WITH OVERLAPPING YOUTUBE VIDEO THUMBNAILS -->
     <section id="did-you-know" class="py-16 lg:py-20 border-b border-borderDark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
-            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
-              Interactive Language Curiosities
+            <span class="inline-block px-3 py-1 rounded-md bg-forestTint border border-forestBright/40 font-mono text-xs font-semibold text-forestBright uppercase tracking-wider mb-3">
+              Interactive Language Curiosities + Video
             </span>
             <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
               Did You Know? Explore English Stories
             </h2>
           </div>
           <p class="text-sm sm:text-base text-textMuted max-w-md">
-            Click any card below to open a full interactive lesson exploring the surprising history, pronunciation rules, and culture behind everyday English.
+            Each interactive guide includes attached YouTube video material. Click any card below to open the full lesson, video explanation, and cultural story.
           </p>
         </div>
 
-        <!-- 4 Direct Article Cards with Original Images -->
+        <!-- 4 Direct Article Cards with Overlapping YouTube Video Thumbnails -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           
-          <!-- Article 1: beer.html (beer-guide.jpg) -->
-          <a href="beer.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all overflow-hidden flex flex-col justify-between">
+          <!-- Article 1: beer.html (beer-guide.jpg + overlapping YouTube thumbnail) -->
+          <a href="beer.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-base border-b border-borderDark">
+              <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
                 <img
                   src="beer-guide.jpg"
                   alt="Why Do English People Call It Beer Instead of Cervoise?"
-                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/131720/F59E0B?text=Did+You+Know%3F+Beer';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Did+You+Know%3F+Beer';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-gold/60 font-mono text-xs font-bold text-gold">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
                   DID YOU KNOW? #01
                 </span>
+
+                <!-- Overlapping YouTube Video Thumbnail Inset -->
+                <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
+                  <img
+                    src="vieo.png"
+                    alt="Attached YouTube Video Preview"
+                    onerror="this.onerror=null;this.src='dV8-icCCwI.jpg';"
+                    class="w-full h-full object-cover opacity-90"
+                  >
+                  <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
+                    <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
+                      <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </span>
+                    <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
+                      Video Attached
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div class="p-6">
-                <div class="text-xs font-mono text-textDim mb-1.5">Etymology &amp; Pub Culture</div>
-                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                <div class="text-xs font-mono text-textDim mb-1.5">Etymology &amp; Pub Culture &bull; Video Lesson Included</div>
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                   Why Do English People Call It 'Beer' Instead of 'Cervoise'?
                 </h3>
                 <p class="text-sm text-textMuted mt-2 leading-relaxed">
@@ -331,32 +353,52 @@
             </div>
 
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-              <span class="text-xs font-medium text-textMuted">Interactive Lesson &amp; Quiz</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
-                <span>Read Article</span>
+              <span class="text-xs font-medium text-textMuted">Interactive Lesson + YouTube Video</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <span>Read &amp; Watch</span>
                 <span aria-hidden="true">&rarr;</span>
               </span>
             </div>
           </a>
 
-          <!-- Article 2: days_planets.html (days-planets-guide.jpg) -->
-          <a href="days_planets.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all overflow-hidden flex flex-col justify-between">
+          <!-- Article 2: days_planets.html (days-planets-guide.jpg + overlapping YouTube thumbnail) -->
+          <a href="days_planets.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-base border-b border-borderDark">
+              <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
                 <img
                   src="days-planets-guide.jpg"
                   alt="Days of the Week and Planets: Norse Gods Meet Roman Skies"
-                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/131720/F59E0B?text=Days+of+the+Week+%26+Planets';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Days+of+the+Week+%26+Planets';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-gold/60 font-mono text-xs font-bold text-gold">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
                   DID YOU KNOW? #02
                 </span>
+
+                <!-- Overlapping YouTube Video Thumbnail Inset -->
+                <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
+                  <img
+                    src="arabic-numerals.jpg"
+                    alt="Attached YouTube Video Preview"
+                    onerror="this.onerror=null;this.src='vieo.png';"
+                    class="w-full h-full object-cover opacity-90"
+                  >
+                  <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
+                    <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
+                      <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </span>
+                    <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
+                      Video Attached
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div class="p-6">
-                <div class="text-xs font-mono text-textDim mb-1.5">Calendar &amp; Mythology</div>
-                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                <div class="text-xs font-mono text-textDim mb-1.5">Calendar &amp; Mythology &bull; Video Lesson Included</div>
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                   Days of the Week &amp; Planets: Norse Gods Meet Roman Skies
                 </h3>
                 <p class="text-sm text-textMuted mt-2 leading-relaxed">
@@ -366,32 +408,52 @@
             </div>
 
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-              <span class="text-xs font-medium text-textMuted">Visual Comparison Guide</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
-                <span>Read Article</span>
+              <span class="text-xs font-medium text-textMuted">Visual Comparison + YouTube Video</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <span>Read &amp; Watch</span>
                 <span aria-hidden="true">&rarr;</span>
               </span>
             </div>
           </a>
 
-          <!-- Article 3: deja_vu.html (deja-vu-guide.jpg) -->
-          <a href="deja_vu.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all overflow-hidden flex flex-col justify-between">
+          <!-- Article 3: deja_vu.html (deja-vu-guide.jpg + overlapping YouTube thumbnail) -->
+          <a href="deja_vu.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-base border-b border-borderDark">
+              <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
                 <img
                   src="deja-vu-guide.jpg"
                   alt="Deja Vu and French Loanwords in Everyday English"
-                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/131720/F59E0B?text=Deja+Vu+%26+Loanwords';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Deja+Vu+%26+Loanwords';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-gold/60 font-mono text-xs font-bold text-gold">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
                   DID YOU KNOW? #03
                 </span>
+
+                <!-- Overlapping YouTube Video Thumbnail Inset -->
+                <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
+                  <img
+                    src="dV8-icCCwI.jpg"
+                    alt="Attached YouTube Video Preview"
+                    onerror="this.onerror=null;this.src='vieo.png';"
+                    class="w-full h-full object-cover opacity-90"
+                  >
+                  <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
+                    <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
+                      <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </span>
+                    <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
+                      Video Attached
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div class="p-6">
-                <div class="text-xs font-mono text-textDim mb-1.5">Loanwords &amp; Phrases</div>
-                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                <div class="text-xs font-mono text-textDim mb-1.5">Loanwords &amp; Phrases &bull; Video Lesson Included</div>
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                   Déjà Vu &amp; French Loanwords in Everyday English
                 </h3>
                 <p class="text-sm text-textMuted mt-2 leading-relaxed">
@@ -401,32 +463,52 @@
             </div>
 
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-              <span class="text-xs font-medium text-textMuted">Vocabulary Deep-Dive</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
-                <span>Read Article</span>
+              <span class="text-xs font-medium text-textMuted">Vocabulary Deep-Dive + YouTube Video</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <span>Read &amp; Watch</span>
                 <span aria-hidden="true">&rarr;</span>
               </span>
             </div>
           </a>
 
-          <!-- Article 4: spell_pron.html (spell-pron-guide.jpg) -->
-          <a href="spell_pron.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-gold transition-all overflow-hidden flex flex-col justify-between">
+          <!-- Article 4: spell_pron.html (spell-pron-guide.jpg + overlapping YouTube thumbnail) -->
+          <a href="spell_pron.html" class="group rounded-xl border border-borderDark bg-card hover:bg-cardHover hover:border-forestBright transition-all overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-base border-b border-borderDark">
+              <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-base border-b border-borderDark">
                 <img
                   src="spell-pron-guide.jpg"
                   alt="Why English Spelling Makes No Sense and How to Master It"
-                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/131720/F59E0B?text=Spelling+vs+Pronunciation';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x420/121715/269966?text=Spelling+vs+Pronunciation';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-gold/60 font-mono text-xs font-bold text-gold">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-md bg-base/90 border border-forestBright/60 font-mono text-xs font-bold text-forestBright">
                   DID YOU KNOW? #04
                 </span>
+
+                <!-- Overlapping YouTube Video Thumbnail Inset -->
+                <div class="absolute bottom-3 right-3 w-32 sm:w-36 aspect-video rounded-lg border-2 border-forestBright bg-base shadow-2xl overflow-hidden group-hover:scale-105 transition-transform">
+                  <img
+                    src="vieo.png"
+                    alt="Attached YouTube Video Preview"
+                    onerror="this.onerror=null;this.src='dV8-icCCwI.jpg';"
+                    class="w-full h-full object-cover opacity-90"
+                  >
+                  <div class="absolute inset-0 bg-black/35 flex flex-col items-center justify-center p-1">
+                    <span class="w-8 h-6 rounded-md bg-red-600 text-white flex items-center justify-center shadow-md">
+                      <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z"/>
+                      </svg>
+                    </span>
+                    <span class="mt-1 px-1.5 py-0.5 rounded bg-base/90 font-mono text-[9px] font-bold text-textMain uppercase tracking-tight">
+                      Video Attached
+                    </span>
+                  </div>
+                </div>
               </div>
 
               <div class="p-6">
-                <div class="text-xs font-mono text-textDim mb-1.5">Pronunciation Traps</div>
-                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-gold transition-colors">
+                <div class="text-xs font-mono text-textDim mb-1.5">Pronunciation Traps &bull; Video Lesson Included</div>
+                <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain group-hover:text-forestBright transition-colors">
                   Why English Spelling Makes No Sense (And How to Master It)
                 </h3>
                 <p class="text-sm text-textMuted mt-2 leading-relaxed">
@@ -436,9 +518,9 @@
             </div>
 
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-              <span class="text-xs font-medium text-textMuted">Audio &amp; Phonetics Guide</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-base font-bold text-xs group-hover:bg-goldHover transition-colors">
-                <span>Read Article</span>
+              <span class="text-xs font-medium text-textMuted">Phonetics Guide + YouTube Video</span>
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest group-hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <span>Read &amp; Watch</span>
                 <span aria-hidden="true">&rarr;</span>
               </span>
             </div>
@@ -448,13 +530,13 @@
       </div>
     </section>
 
-    <!-- SECTION 2: DOWNLOADABLE WORKSHEETS & STUDY PDFS -->
+    <!-- SECTION 2: DOWNLOADABLE WORKSHEETS & STUDY PDFS (WITH PDF ICONS INSIDE EVERY PDF CARD) -->
     <section id="worksheets" class="py-16 lg:py-20 border-b border-borderDark bg-card/40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+            <span class="inline-block px-3 py-1 rounded-md bg-forestTint border border-forestBright/40 font-mono text-xs font-semibold text-forestBright uppercase tracking-wider mb-3">
               Free Student Downloads
             </span>
             <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
@@ -467,7 +549,7 @@
 
           <!-- Filter Pills -->
           <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Worksheet Categories">
-            <button type="button" data-pdf-filter="all" class="pdf-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-gold text-base transition-colors">
+            <button type="button" data-pdf-filter="all" class="pdf-filter-btn px-4 py-2 rounded-lg text-xs font-bold bg-forest text-textMain border border-forestBright/40 transition-colors">
               All Materials (6)
             </button>
             <button type="button" data-pdf-filter="grammar" class="pdf-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-borderLight bg-card text-textMuted hover:text-textMain transition-colors">
@@ -483,12 +565,25 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
           <!-- Worksheet 1 -->
-          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR WORKSHEET 01</span>
-                <span class="font-mono text-xs text-textDim">PDF</span>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-forestTint border border-forestBright/40 flex items-center justify-center shrink-0 text-forestBright" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 14h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block font-mono text-[11px] text-forestBright font-bold uppercase">GRAMMAR WORKSHEET 01</span>
+                    <span class="block font-mono text-[11px] text-textDim">Printable PDF Document</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-700/60 font-mono text-[10px] font-bold text-red-300">PDF</span>
               </div>
+
               <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                 Missing "-s": Plurals &amp; Third-Person Verbs
               </h3>
@@ -497,22 +592,39 @@
               </p>
             </div>
             <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
-              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
-                Open PDF &nearr;
+              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Open PDF &nearr;</span>
               </a>
-              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+              <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
                 Download
               </a>
             </div>
           </article>
 
           <!-- Worksheet 2 -->
-          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR WORKSHEET 02</span>
-                <span class="font-mono text-xs text-textDim">PDF</span>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-forestTint border border-forestBright/40 flex items-center justify-center shrink-0 text-forestBright" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 14h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block font-mono text-[11px] text-forestBright font-bold uppercase">GRAMMAR WORKSHEET 02</span>
+                    <span class="block font-mono text-[11px] text-textDim">Printable PDF Document</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-700/60 font-mono text-[10px] font-bold text-red-300">PDF</span>
               </div>
+
               <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                 Essential Verbs: Be, Have, Do &amp; Go
               </h3>
@@ -521,22 +633,39 @@
               </p>
             </div>
             <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
-              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
-                Open PDF &nearr;
+              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Open PDF &nearr;</span>
               </a>
-              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+              <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
                 Download
               </a>
             </div>
           </article>
 
           <!-- Worksheet 3 -->
-          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+          <article data-category="grammar" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-gold font-semibold">GRAMMAR WORKSHEET 03</span>
-                <span class="font-mono text-xs text-textDim">PDF</span>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-forestTint border border-forestBright/40 flex items-center justify-center shrink-0 text-forestBright" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 14h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block font-mono text-[11px] text-forestBright font-bold uppercase">GRAMMAR WORKSHEET 03</span>
+                    <span class="block font-mono text-[11px] text-textDim">Printable PDF Document</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-700/60 font-mono text-[10px] font-bold text-red-300">PDF</span>
               </div>
+
               <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                 Zero Article: School, Home &amp; Work
               </h3>
@@ -545,22 +674,39 @@
               </p>
             </div>
             <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
-              <a href="worksheet-3-zero-article-school-home-work.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
-                Open PDF &nearr;
+              <a href="worksheet-3-zero-article-school-home-work.pdf" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Open PDF &nearr;</span>
               </a>
-              <a href="worksheet-3-zero-article-school-home-work.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+              <a href="worksheet-3-zero-article-school-home-work.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
                 Download
               </a>
             </div>
           </article>
 
           <!-- 2026 Course Blocks Sample -->
-          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-textMain font-semibold">COURSE BOOK SAMPLE</span>
-                <span class="font-mono text-xs text-textDim">PDF</span>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-forestTint border border-forestBright/40 flex items-center justify-center shrink-0 text-forestBright" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 14h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block font-mono text-[11px] text-forestBright font-bold uppercase">COURSE BOOK SAMPLE</span>
+                    <span class="block font-mono text-[11px] text-textDim">Printable PDF Document</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-700/60 font-mono text-[10px] font-bold text-red-300">PDF</span>
               </div>
+
               <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                 2026 Course Blocks 1 &amp; 2 (Sample)
               </h3>
@@ -569,22 +715,39 @@
               </p>
             </div>
             <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
-              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
-                Open PDF &nearr;
+              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Open PDF &nearr;</span>
               </a>
-              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" download="2026 BLOCKS 1_2_SAMPLE.pdf" class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" download="2026 BLOCKS 1_2_SAMPLE.pdf" class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
                 Download
               </a>
             </div>
           </article>
 
           <!-- Exam Checklist -->
-          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-textMain font-semibold">EXAM PREPARATION</span>
-                <span class="font-mono text-xs text-textDim">PDF</span>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-forestTint border border-forestBright/40 flex items-center justify-center shrink-0 text-forestBright" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 14h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block font-mono text-[11px] text-forestBright font-bold uppercase">EXAM PREPARATION</span>
+                    <span class="block font-mono text-[11px] text-textDim">Printable PDF Document</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-700/60 font-mono text-[10px] font-bold text-red-300">PDF</span>
               </div>
+
               <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                 Exam Checklist (Check List Esami)
               </h3>
@@ -593,22 +756,39 @@
               </p>
             </div>
             <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
-              <a href="check%20list%20esami.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
-                Open PDF &nearr;
+              <a href="check%20list%20esami.pdf" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Open PDF &nearr;</span>
               </a>
-              <a href="check%20list%20esami.pdf" download="check list esami.pdf" class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+              <a href="check%20list%20esami.pdf" download="check list esami.pdf" class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
                 Download
               </a>
             </div>
           </article>
 
           <!-- Work & Adjectives Reference -->
-          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-gold transition-colors p-6 flex flex-col justify-between">
+          <article data-category="course" class="pdf-card rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors p-6 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="px-2.5 py-1 rounded bg-base border border-borderLight font-mono text-[11px] text-textMain font-semibold">VOCABULARY GUIDE</span>
-                <span class="font-mono text-xs text-textDim">PDF</span>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-lg bg-forestTint border border-forestBright/40 flex items-center justify-center shrink-0 text-forestBright" aria-hidden="true">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                      <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 14h8M8 17h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block font-mono text-[11px] text-forestBright font-bold uppercase">VOCABULARY GUIDE</span>
+                    <span class="block font-mono text-[11px] text-textDim">Printable PDF Document</span>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-red-950/70 border border-red-700/60 font-mono text-[10px] font-bold text-red-300">PDF</span>
               </div>
+
               <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                 Work &amp; Descriptive Adjectives Guide
               </h3>
@@ -617,10 +797,14 @@
               </p>
             </div>
             <div class="pt-4 border-t border-borderDark flex items-center gap-2.5">
-              <a href="work_adj_ico.pdf" target="_blank" rel="noopener" class="flex-1 text-center py-2.5 px-4 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
-                Open PDF &nearr;
+              <a href="work_adj_ico.pdf" target="_blank" rel="noopener" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Open PDF &nearr;</span>
               </a>
-              <a href="work_adj_ico.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-textMain text-textMain font-semibold text-xs transition-colors">
+              <a href="work_adj_ico.pdf" download class="py-2.5 px-3.5 rounded-lg border border-borderLight hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
                 Download
               </a>
             </div>
@@ -633,35 +817,35 @@
           <div class="text-sm text-textMuted">
             Looking for even more grammar exercises, interactive quizzes, and study guides?
           </div>
-          <a href="resources.html" class="px-5 py-2.5 rounded-lg border border-gold text-gold hover:bg-gold hover:text-base font-bold text-xs transition-colors shrink-0">
+          <a href="resources.html" class="px-5 py-2.5 rounded-lg border border-forestBright/60 text-forestBright hover:bg-forest hover:text-textMain font-bold text-xs transition-colors shrink-0">
             Open Full Student Resource Library &rarr;
           </a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: ORGANIZED REFERENCE VIDEOS WITH ORIGINAL THUMBNAILS -->
+    <!-- SECTION 3: ORGANIZED REFERENCE VIDEOS WITH ORIGINAL THUMBNAILS & PDF ICONS -->
     <section id="videos" class="py-16 lg:py-20 border-b border-borderDark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+            <span class="inline-block px-3 py-1 rounded-md bg-forestTint border border-forestBright/40 font-mono text-xs font-semibold text-forestBright uppercase tracking-wider mb-3">
               Video Lessons &amp; Explanations
             </span>
             <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
               Reference Videos &amp; Video Vlog
             </h2>
             <p class="text-sm sm:text-base text-textMuted mt-2 max-w-2xl">
-              Watch short, focused video explanations paired directly with matching worksheets and study guides. Explore the full <a href="vlog.html" class="text-gold font-semibold underline underline-offset-4">Video Vlog</a> or subscribe on <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="text-gold font-semibold underline underline-offset-4">YouTube</a>.
+              Watch short, focused video explanations paired directly with matching worksheets and study guides. Explore the full <a href="vlog.html" class="text-forestBright font-semibold underline underline-offset-4">Video Vlog</a> or subscribe on <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="text-forestBright font-semibold underline underline-offset-4">YouTube</a>.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <a href="vlog.html" class="px-4 py-2.5 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+            <a href="vlog.html" class="px-4 py-2.5 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
               Open Full Vlog Page &rarr;
             </a>
-            <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg border border-borderLight bg-card hover:border-gold text-textMain font-semibold text-xs transition-colors">
+            <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg border border-borderLight bg-card hover:border-forestBright text-textMain font-semibold text-xs transition-colors">
               YouTube @jameswynne72 &nearr;
             </a>
           </div>
@@ -671,16 +855,16 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           
           <!-- Video Card 1: arabic-numerals.jpg -->
-          <div class="rounded-xl border border-borderDark bg-card hover:border-gold transition-colors overflow-hidden flex flex-col justify-between">
+          <div class="rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors overflow-hidden flex flex-col justify-between">
             <div>
               <a href="vlog.html" class="block relative h-48 bg-base border-b border-borderDark overflow-hidden group">
                 <img
                   src="arabic-numerals.jpg"
                   alt="Where Did Our Numbers Come From? English History and Etymology"
-                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/131720/F59E0B?text=English+History+Video';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/121715/269966?text=English+History+Video';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-base/90 border border-borderLight font-mono text-[11px] text-gold font-semibold">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-base/90 border border-borderLight font-mono text-[11px] text-forestBright font-semibold">
                   HISTORY &amp; ETYMOLOGY
                 </span>
               </a>
@@ -692,31 +876,31 @@
                   Explore the fascinating story behind Arabic numerals, counting systems, and how numbers shaped modern English expressions.
                 </p>
                 <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
-                  <strong class="text-textMain">Companion Guide:</strong> <a href="days_planets.html" class="text-gold hover:underline">Days &amp; Planets</a>
+                  <strong class="text-textMain">Companion Guide:</strong> <a href="days_planets.html" class="text-forestBright hover:underline">Days &amp; Planets</a>
                 </div>
               </div>
             </div>
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between gap-2">
-              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
                 Watch in Vlog &rarr;
               </a>
-              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="font-mono text-xs text-textMuted hover:text-gold">
+              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="font-mono text-xs text-textMuted hover:text-forestBright">
                 YouTube &nearr;
               </a>
             </div>
           </div>
 
-          <!-- Video Card 2: dV8-icCCwI.jpg -->
-          <div class="rounded-xl border border-borderDark bg-card hover:border-gold transition-colors overflow-hidden flex flex-col justify-between">
+          <!-- Video Card 2: dV8-icCCwI.jpg (Links to PDF -> includes PDF icon) -->
+          <div class="rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors overflow-hidden flex flex-col justify-between">
             <div>
               <a href="vlog.html" class="block relative h-48 bg-base border-b border-borderDark overflow-hidden group">
                 <img
                   src="dV8-icCCwI.jpg"
                   alt="Featured English Lesson and Pronunciation Vlog"
-                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/131720/F59E0B?text=Featured+English+Lesson';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/121715/269966?text=Featured+English+Lesson';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-base/90 border border-borderLight font-mono text-[11px] text-gold font-semibold">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-base/90 border border-borderLight font-mono text-[11px] text-forestBright font-semibold">
                   FEATURED LESSON
                 </span>
               </a>
@@ -727,32 +911,36 @@
                 <p class="text-sm text-textMuted leading-relaxed mb-4">
                   Clear, step-by-step explanations of everyday British pronunciation, common grammar traps for Italian speakers, and natural phrasing.
                 </p>
-                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
-                  <strong class="text-textMain">Companion PDF:</strong> <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" target="_blank" rel="noopener" class="text-gold hover:underline">Worksheet 1 (Missing -s)</a>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted flex items-center gap-2">
+                  <svg class="w-4 h-4 text-forestBright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                  </svg>
+                  <span><strong class="text-textMain">Companion PDF:</strong> <a href="worksheet-1-missing-s-plurals-and-verbs.pdf" target="_blank" rel="noopener" class="text-forestBright hover:underline">Worksheet 1 (Missing -s)</a></span>
                 </div>
               </div>
             </div>
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between gap-2">
-              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
                 Watch in Vlog &rarr;
               </a>
-              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="font-mono text-xs text-textMuted hover:text-gold">
+              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="font-mono text-xs text-textMuted hover:text-forestBright">
                 YouTube &nearr;
               </a>
             </div>
           </div>
 
-          <!-- Video Card 3: vieo.png -->
-          <div class="rounded-xl border border-borderDark bg-card hover:border-gold transition-colors overflow-hidden flex flex-col justify-between">
+          <!-- Video Card 3: vieo.png (Links to PDF -> includes PDF icon) -->
+          <div class="rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors overflow-hidden flex flex-col justify-between">
             <div>
               <a href="vlog.html" class="block relative h-48 bg-base border-b border-borderDark overflow-hidden group">
                 <img
                   src="vieo.png"
                   alt="More Video Lessons and Vlog Archive"
-                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/131720/F59E0B?text=Full+Video+Archive';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/121715/269966?text=Full+Video+Archive';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-base/90 border border-borderLight font-mono text-[11px] text-gold font-semibold">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-base/90 border border-borderLight font-mono text-[11px] text-forestBright font-semibold">
                   COMPLETE ARCHIVE
                 </span>
               </a>
@@ -763,16 +951,20 @@
                 <p class="text-sm text-textMuted leading-relaxed mb-4">
                   Browse the full collection of short video lessons covering essential verbs, zero articles, exam preparation tips, and cultural insights.
                 </p>
-                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted">
-                  <strong class="text-textMain">Companion PDF:</strong> <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" target="_blank" rel="noopener" class="text-gold hover:underline">Worksheet 2 (Essential Verbs)</a>
+                <div class="p-3 rounded-lg bg-base border border-borderDark text-xs text-textMuted flex items-center gap-2">
+                  <svg class="w-4 h-4 text-forestBright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                  </svg>
+                  <span><strong class="text-textMain">Companion PDF:</strong> <a href="worksheet-2-essential-verbs-be-have-do-go.pdf" target="_blank" rel="noopener" class="text-forestBright hover:underline">Worksheet 2 (Essential Verbs)</a></span>
                 </div>
               </div>
             </div>
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between gap-2">
-              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-xs transition-colors">
+              <a href="vlog.html" class="px-4 py-2 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-xs transition-colors">
                 Browse All Videos &rarr;
               </a>
-              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="font-mono text-xs text-textMuted hover:text-gold">
+              <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="font-mono text-xs text-textMuted hover:text-forestBright">
                 YouTube &nearr;
               </a>
             </div>
@@ -793,7 +985,7 @@
               <img
                 src="app_image.png"
                 alt="JW English Exclusive Student Interactive Web App"
-                onerror="this.onerror=null;this.src='https://placehold.co/800x520/131720/F59E0B?text=JW+English+Student+Web+App';"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x520/121715/269966?text=JW+English+Student+Web+App';"
                 class="w-full h-auto rounded-xl border border-borderDark object-cover"
               >
             </div>
@@ -801,7 +993,7 @@
 
           <!-- App Explanation -->
           <div class="lg:col-span-6 space-y-5">
-            <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider">
+            <span class="inline-block px-3 py-1 rounded-md bg-forestTint border border-forestBright/40 font-mono text-xs font-semibold text-forestBright uppercase tracking-wider">
               Exclusive Student Perk
             </span>
             <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
@@ -812,23 +1004,23 @@
             </p>
             <ul class="space-y-3 text-sm text-textMain">
               <li class="flex items-start gap-3">
-                <span class="mt-0.5 w-5 h-5 rounded-full bg-gold/20 text-gold flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-forestTint border border-forestBright/40 text-forestBright flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
                 <span>Interactive grammar drills, audio pronunciation checks, and vocabulary flashcards</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="mt-0.5 w-5 h-5 rounded-full bg-gold/20 text-gold flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-forestTint border border-forestBright/40 text-forestBright flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
                 <span>Works instantly in any browser on iPhone, Android, Mac, or Windows</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="mt-0.5 w-5 h-5 rounded-full bg-gold/20 text-gold flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-forestTint border border-forestBright/40 text-forestBright flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
                 <span>Included free when you study with James Wynne</span>
               </li>
             </ul>
             <div class="pt-2 flex flex-wrap gap-3">
-              <a href="#contact" class="px-6 py-3 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-sm transition-colors">
+              <a href="#contact" class="px-6 py-3 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-sm transition-colors">
                 Start Learning &amp; Get Access &rarr;
               </a>
-              <a href="resources.html" class="px-5 py-3 rounded-lg border border-borderLight bg-card hover:border-gold text-textMain font-semibold text-sm transition-colors">
+              <a href="resources.html" class="px-5 py-3 rounded-lg border border-borderLight bg-card hover:border-forestBright text-textMain font-semibold text-sm transition-colors">
                 Try Free Web Tools
               </a>
             </div>
@@ -843,7 +1035,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="max-w-3xl mb-10">
-          <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+          <span class="inline-block px-3 py-1 rounded-md bg-forestTint border border-forestBright/40 font-mono text-xs font-semibold text-forestBright uppercase tracking-wider mb-3">
             Lessons, Location &amp; Rates
           </span>
           <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
@@ -863,12 +1055,12 @@
                 <img
                   src="building.jpeg"
                   alt="Study in Ivrea or Online with James Wynne"
-                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/131720/F59E0B?text=Ivrea+%26+Online+Lessons';"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x360/121715/269966?text=Ivrea+%26+Online+Lessons';"
                   class="w-full h-full object-cover"
                 >
               </div>
               <div class="p-6">
-                <div class="text-xs font-mono text-gold uppercase mb-1">In-Person &amp; Online</div>
+                <div class="text-xs font-mono text-forestBright uppercase mb-1">In-Person &amp; Online</div>
                 <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                   Convenient Local &amp; Remote Study
                 </h3>
@@ -878,11 +1070,11 @@
               </div>
             </div>
             <div class="px-6 py-4 border-t border-borderDark">
-              <a href="#contact" class="text-xs font-bold text-gold hover:underline">Ask About Availability &rarr;</a>
+              <a href="#contact" class="text-xs font-bold text-forestBright hover:underline">Ask About Availability &rarr;</a>
             </div>
           </div>
 
-          <!-- Card 2: Practical Fluency Focus (no-qualifications.jpg) -->
+          <!-- Card 2: Practical Fluency Focus (no-qualifications.jpg - Links to PDF -> includes PDF icon) -->
           <div class="rounded-xl border border-borderDark bg-card overflow-hidden flex flex-col justify-between">
             <div>
               <div class="h-48 bg-base border-b border-borderDark overflow-hidden">
@@ -894,7 +1086,7 @@
                 >
               </div>
               <div class="p-6">
-                <div class="text-xs font-mono text-gold uppercase mb-1">Real Results</div>
+                <div class="text-xs font-mono text-forestBright uppercase mb-1">Real Results</div>
                 <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                   Beyond Memorizing Rules
                 </h3>
@@ -904,12 +1096,18 @@
               </div>
             </div>
             <div class="px-6 py-4 border-t border-borderDark">
-              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" target="_blank" rel="noopener" class="text-xs font-bold text-gold hover:underline">Preview 2026 Course Sample &nearr;</a>
+              <a href="2026%20BLOCKS%201_2_SAMPLE.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-forestBright hover:underline">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                  <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"/>
+                </svg>
+                <span>Preview 2026 Course Sample (PDF) &nearr;</span>
+              </a>
             </div>
           </div>
 
           <!-- Card 3: Transparent Price List (price list.jpg with Lightbox Zoom) -->
-          <div class="rounded-xl border border-gold/60 bg-card overflow-hidden flex flex-col justify-between">
+          <div class="rounded-xl border border-forestBright/60 bg-card overflow-hidden flex flex-col justify-between">
             <div>
               <button type="button" id="open-pricelist-btn" class="block w-full text-left relative h-48 bg-base border-b border-borderDark overflow-hidden group cursor-zoom-in">
                 <img
@@ -918,12 +1116,12 @@
                   onerror="this.onerror=null;this.src='price list.jpeg';"
                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 >
-                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-base/90 border border-gold text-gold font-mono text-[11px] font-bold">
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-base/90 border border-forestBright text-forestBright font-mono text-[11px] font-bold">
                   Click to Enlarge &#128269;
                 </span>
               </button>
               <div class="p-6">
-                <div class="text-xs font-mono text-gold uppercase mb-1">Transparent Rates</div>
+                <div class="text-xs font-mono text-forestBright uppercase mb-1">Transparent Rates</div>
                 <h3 class="font-heading text-xl font-bold text-textMain mb-2">
                   Lesson Packages &amp; Price List
                 </h3>
@@ -933,10 +1131,10 @@
               </div>
             </div>
             <div class="px-6 py-4 border-t border-borderDark flex items-center justify-between">
-              <button type="button" id="open-pricelist-link" class="text-xs font-bold text-gold hover:underline">
+              <button type="button" id="open-pricelist-link" class="text-xs font-bold text-forestBright hover:underline">
                 View Full Price List
               </button>
-              <a href="#contact" class="text-xs font-semibold text-textMain hover:text-gold">Book Now &rarr;</a>
+              <a href="#contact" class="text-xs font-semibold text-textMain hover:text-forestBright">Book Now &rarr;</a>
             </div>
           </div>
 
@@ -952,7 +1150,7 @@
           <!-- Left Column: Direct Contact Info -->
           <div class="lg:col-span-5 space-y-6">
             <div>
-              <span class="inline-block px-3 py-1 rounded-md bg-gold/15 border border-gold/40 font-mono text-xs font-semibold text-gold uppercase tracking-wider mb-3">
+              <span class="inline-block px-3 py-1 rounded-md bg-forestTint border border-forestBright/40 font-mono text-xs font-semibold text-forestBright uppercase tracking-wider mb-3">
                 Get in Touch
               </span>
               <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-textMain">
@@ -964,17 +1162,17 @@
             </div>
 
             <div class="space-y-3">
-              <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl border border-borderDark bg-card hover:border-gold transition-colors">
+              <a href="https://wa.me/393515316723" target="_blank" rel="noopener" class="flex items-center justify-between p-4 rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors">
                 <div>
-                  <div class="text-xs font-mono text-gold uppercase">Fastest Reply</div>
+                  <div class="text-xs font-mono text-forestBright uppercase">Fastest Reply</div>
                   <div class="font-heading font-bold text-textMain">Message on WhatsApp</div>
                 </div>
                 <span class="font-mono text-xs text-textMuted">+39 351 531 6723 &nearr;</span>
               </a>
 
-              <a href="mailto:jwenglish@outlook.it" class="flex items-center justify-between p-4 rounded-xl border border-borderDark bg-card hover:border-gold transition-colors">
+              <a href="mailto:jwenglish@outlook.it" class="flex items-center justify-between p-4 rounded-xl border border-borderDark bg-card hover:border-forestBright transition-colors">
                 <div>
-                  <div class="text-xs font-mono text-gold uppercase">Direct Email</div>
+                  <div class="text-xs font-mono text-forestBright uppercase">Direct Email</div>
                   <div class="font-heading font-bold text-textMain">jwenglish@outlook.it</div>
                 </div>
                 <span class="font-mono text-xs text-textMuted">Send Email &nearr;</span>
@@ -992,17 +1190,17 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="student-name" class="block text-xs font-semibold text-textMain mb-1.5">Your Name *</label>
-                    <input id="student-name" name="name" type="text" required placeholder="e.g. Marco Rossi" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-gold">
+                    <input id="student-name" name="name" type="text" required placeholder="e.g. Marco Rossi" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-forestBright">
                   </div>
                   <div>
                     <label for="student-email" class="block text-xs font-semibold text-textMain mb-1.5">Your Email *</label>
-                    <input id="student-email" name="email" type="email" required placeholder="e.g. marco@email.it" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-gold">
+                    <input id="student-email" name="email" type="email" required placeholder="e.g. marco@email.it" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-forestBright">
                   </div>
                 </div>
 
                 <div>
                   <label for="student-goal" class="block text-xs font-semibold text-textMain mb-1.5">Level / Main Goal</label>
-                  <select id="student-goal" name="goal" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain focus:outline-none focus:border-gold">
+                  <select id="student-goal" name="goal" class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain focus:outline-none focus:border-forestBright">
                     <option value="General English">General English</option>
                     <option value="Conversation & Fluency">Conversation &amp; Fluency</option>
                     <option value="Business English">Business English</option>
@@ -1013,17 +1211,17 @@
 
                 <div>
                   <label for="student-message" class="block text-xs font-semibold text-textMain mb-1.5">Your Message *</label>
-                  <textarea id="student-message" name="message" rows="4" required placeholder="Tell me a little about your current English level and what you would like to achieve..." class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-gold"></textarea>
+                  <textarea id="student-message" name="message" rows="4" required placeholder="Tell me a little about your current English level and what you would like to achieve..." class="w-full px-4 py-3 rounded-lg border border-borderLight bg-base text-sm text-textMain placeholder-textDim focus:outline-none focus:border-forestBright"></textarea>
                 </div>
 
                 <!-- Feedback Banner -->
-                <div id="contact-feedback" class="hidden rounded-lg border border-gold/50 bg-base p-4 text-xs text-textMain"></div>
+                <div id="contact-feedback" class="hidden rounded-lg border border-forestBright/50 bg-forestTint/40 p-4 text-xs text-textMain"></div>
 
                 <div class="pt-2 flex flex-wrap items-center gap-3">
-                  <button type="submit" class="px-6 py-3.5 rounded-lg bg-gold hover:bg-goldHover text-base font-bold text-sm transition-colors">
+                  <button type="submit" class="px-6 py-3.5 rounded-lg bg-forest hover:bg-forestHover border border-forestBright/40 text-textMain font-bold text-sm transition-colors">
                     Send via Email
                   </button>
-                  <button type="button" id="send-whatsapp-btn" class="px-5 py-3.5 rounded-lg border border-borderLight bg-base hover:border-gold text-textMain font-semibold text-sm transition-colors">
+                  <button type="button" id="send-whatsapp-btn" class="px-5 py-3.5 rounded-lg border border-borderLight bg-base hover:border-forestBright text-textMain font-semibold text-sm transition-colors">
                     Send via WhatsApp &nearr;
                   </button>
                 </div>
@@ -1041,7 +1239,7 @@
     <div class="relative max-w-3xl w-full rounded-2xl border border-borderLight bg-card p-4 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between gap-4 pb-3 mb-3 border-b border-borderDark">
         <h3 id="pricelist-modal-title" class="font-heading text-lg font-bold text-textMain">JW English Lesson Packages &amp; Price List</h3>
-        <button type="button" id="close-pricelist-btn" aria-label="Close Price List" class="px-3 py-1.5 rounded-lg border border-borderLight bg-base hover:border-gold text-xs font-bold text-textMain">
+        <button type="button" id="close-pricelist-btn" aria-label="Close Price List" class="px-3 py-1.5 rounded-lg border border-borderLight bg-base hover:border-forestBright text-xs font-bold text-textMain">
           Close &times;
         </button>
       </div>
@@ -1074,8 +1272,8 @@
       <nav aria-label="Footer Quick Links" class="flex flex-wrap items-center gap-3 sm:gap-5 text-xs font-medium text-textMuted">
         
         <!-- web -->
-        <a href="https://jiwynne72-tech.github.io/james/" class="inline-flex items-center gap-1.5 hover:text-gold transition-colors">
-          <svg class="footer-icon text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <a href="https://jiwynne72-tech.github.io/james/" class="inline-flex items-center gap-1.5 hover:text-forestBright transition-colors">
+          <svg class="footer-icon text-forestBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path>
           </svg>
@@ -1083,8 +1281,8 @@
         </a>
 
         <!-- email -->
-        <a href="mailto:jwenglish@outlook.it" class="inline-flex items-center gap-1.5 hover:text-gold transition-colors">
-          <svg class="footer-icon text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <a href="mailto:jwenglish@outlook.it" class="inline-flex items-center gap-1.5 hover:text-forestBright transition-colors">
+          <svg class="footer-icon text-forestBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"></rect>
             <path d="M22 6l-10 7L2 6"></path>
           </svg>
@@ -1092,7 +1290,7 @@
         </a>
 
         <!-- whatsapp (00393515316723) -->
-        <a href="https://wa.me/393515316723" target="_blank" rel="noopener" title="WhatsApp: 00393515316723" class="inline-flex items-center gap-1.5 hover:text-gold transition-colors">
+        <a href="https://wa.me/393515316723" target="_blank" rel="noopener" title="WhatsApp: 00393515316723" class="inline-flex items-center gap-1.5 hover:text-forestBright transition-colors">
           <img
             src="whatsapp.png"
             alt=""
@@ -1100,14 +1298,14 @@
             onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"
             class="footer-icon rounded-sm"
           >
-          <svg style="display:none" class="footer-icon text-gold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg style="display:none" class="footer-icon text-forestBright" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/>
           </svg>
           <span>whatsapp</span>
         </a>
 
         <!-- fb -->
-        <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-gold transition-colors">
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-forestBright transition-colors">
           <img
             src="FB.png"
             alt=""
@@ -1115,15 +1313,15 @@
             onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block';"
             class="footer-icon rounded-sm"
           >
-          <svg style="display:none" class="footer-icon text-gold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg style="display:none" class="footer-icon text-forestBright" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
           </svg>
           <span>fb</span>
         </a>
 
         <!-- linkedin -->
-        <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-gold transition-colors">
-          <svg class="footer-icon text-gold" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 hover:text-forestBright transition-colors">
+          <svg class="footer-icon text-forestBright" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
           </svg>
           <span>linkedin</span>
@@ -1155,11 +1353,11 @@
         btn.addEventListener('click', () => {
           const selected = btn.getAttribute('data-pdf-filter');
           pdfFilterBtns.forEach(b => {
-            b.classList.remove('bg-gold', 'text-base', 'font-bold');
+            b.classList.remove('bg-forest', 'text-textMain', 'font-bold', 'border-forestBright/40');
             b.classList.add('border', 'border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
           });
-          btn.classList.remove('border', 'border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
-          btn.classList.add('bg-gold', 'text-base', 'font-bold');
+          btn.classList.remove('border-borderLight', 'bg-card', 'text-textMuted', 'font-semibold');
+          btn.classList.add('bg-forest', 'text-textMain', 'font-bold', 'border-forestBright/40');
 
           pdfCards.forEach(card => {
             const cat = card.getAttribute('data-category');
